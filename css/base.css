@@ -290,7 +290,7 @@ html[data-motion="reduced"] *::after {
   .tb-medal { width: 30px; height: 30px; }
   .tb-medal svg { width: 19px; height: 19px; }
   .tb-btn { padding: 7px; }
-  .tb-sound, .tb-clock { display: none !important; }
+  .tb-sound, .tb-amb, .tb-clock { display: none !important; }
   .tb-copy { padding: 8px 10px; }
   .dock { padding-left: 12px; gap: 6px; bottom: max(10px, env(safe-area-inset-bottom)); max-width: calc(100vw - 16px); }
   .stats { gap: 10px; }
@@ -314,4 +314,10 @@ body[data-room="meu"] .tb-btn.only-m { display: flex; }
   .topbar { gap: 4px; }
   .tb-rooms .tb-medal { width: 28px; height: 28px; }
   .tb-tools { gap: 2px; }
+}
+
+/* telas médias: só a sala atual mostra o nome, para a barra caber */
+@media (max-width: 1400px) {
+  .tb-room:not([aria-current="page"]) .tb-name { display: none; }
+  .tb-home span { display: none; }
 }

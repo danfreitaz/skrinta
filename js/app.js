@@ -64,6 +64,7 @@
   const home = $('#home'), room = $('#room');
   const titleEl = $('#title'), textEl = $('#body');
   const statusEl = $('#status'), posEl = $('#pos');
+  const btnAmb = $('#btnAmb');
   const btnSound = $('#btnSound'), btnCopy = $('#btnCopy'), copyLabel = $('#copyLabel');
   const volumeEl = $('#volume'), soundSwitch = $('#soundSwitch');
   const dock = $('#dock'), goalFill = $('#goalFill'), goalLabel = $('#goalLabel');
@@ -93,6 +94,7 @@
     document.querySelectorAll('[data-icon]').forEach((u) => {
       let name = u.dataset.icon;
       if (name === 'sound' && !prefs.sound) name = 'mute';
+      if (name === 'amb' && !(prefs.sound && prefs.ambient)) name = 'amboff';
       u.setAttribute('href', `#${pre}-${name}`);
     });
     $('#favicon').setAttribute('href', current ? `assets/fav-${current}.svg` : 'assets/favicon.svg');
@@ -112,9 +114,19 @@
     applyIcons();
     SkrintaSound.setVolume(prefs.sound ? prefs.volume : 0);
     ambSwitch.checked = prefs.ambient; ambVolEl.value = prefs.ambVolume;
+    const ambOn = prefs.sound && prefs.ambient;
+    btnAmb.setAttribute('aria-pressed', String(ambOn));
+    btnAmb.title = ambOn ? 'Som ambiente ligado (clique para desligar)' : 'Som ambiente desligado (clique para ligar)';
+    btnAmb.querySelector('.tb-label').textContent = ambOn ? 'Ambiente' : 'Sem ambiente';
     SkrintaSound.setAmbientVolume(prefs.sound && prefs.ambient ? prefs.ambVolume : 0);
   }
   const ambSwitch = $('#ambSwitch'), ambVolEl = $('#ambVolume');
+  btnAmb.addEventListener('click', () => {
+    const on = !(prefs.sound && prefs.ambient);
+    prefs.ambient = on;
+    if (on) { prefs.sound = true; if (prefs.ambVolume < 0.05) prefs.ambVolume = 0.45; }
+    applySound(); savePrefs(); SkrintaSound.unlock();
+  });
   ambSwitch.addEventListener('change', () => {
     prefs.ambient = ambSwitch.checked;
     if (prefs.ambient && prefs.ambVolume < 0.05) prefs.ambVolume = 0.45;
