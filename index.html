@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-motion="full">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Skrinta · escrita imersiva</title>
+  <meta name="description" content="Skrinta: escolha uma sala e escreva com imersão. O visual e o som mudam; o seu texto, não.">
+  <meta name="theme-color" content="#120f14">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=IBM+Plex+Mono:wght@400;500&family=IM+Fell+English+SC&family=Inter:wght@400;500;600&family=Orbitron:wght@500;700&family=Share+Tech+Mono&family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/pergaminho.css">
+  <link rel="stylesheet" href="css/orbita.css">
+  <link rel="stylesheet" href="css/retro.css">
+</head>
+<body data-room="home">
+
+<!-- ===== Biblioteca de ícones e ornamentos (SVG) ===== -->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <defs>
+    <!-- Borda irregular do pergaminho -->
+    <filter id="f-rough" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="7" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="14" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <radialGradient id="g-flame" cx="50%" cy="70%" r="60%">
+      <stop offset="0" stop-color="#fffbe6"/>
+      <stop offset=".35" stop-color="#ffd36b"/>
+      <stop offset=".75" stop-color="#ff8a1f"/>
+      <stop offset="1" stop-color="#ff5a00" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="g-halo"><stop offset="0" stop-color="#ffc46b" stop-opacity=".45"/><stop offset=".5" stop-color="#ffa040" stop-opacity=".14"/><stop offset="1" stop-color="#ff8a1f" stop-opacity="0"/></radialGradient>
+    <linearGradient id="g-wax" x1="0" x2="1">
+      <stop offset="0" stop-color="#d9c9a3"/>
+      <stop offset=".45" stop-color="#f4ead2"/>
+      <stop offset="1" stop-color="#bfae86"/>
+    </linearGradient>
+    <radialGradient id="g-seal" cx="40%" cy="35%" r="70%">
+      <stop offset="0" stop-color="#c0322b"/>
+      <stop offset=".7" stop-color="#8e1a17"/>
+      <stop offset="1" stop-color="#5e0e0c"/>
+    </radialGradient>
+  </defs>
+
+  <symbol id="i-logo" viewBox="0 0 32 32">
+    <path d="M16 2.5 25.5 13.5 19.5 26.5h-7L6.5 13.5Z" fill="currentColor" fill-opacity=".12" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M16 15.5v9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    <circle cx="16" cy="13.2" r="2.1" fill="currentColor"/>
+    <path d="M8 29.5h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+  </symbol>
+
+  <symbol id="i-pergaminho" viewBox="0 0 48 48">
+    <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="6" y="6" width="27" height="7" rx="3.5"/>
+      <path d="M10 13v23a5 5 0 0 0 5 5h18"/>
+      <path d="M29.5 13v22.5"/>
+      <path d="M33 41a4 4 0 0 0 0-8h-6.5a2.5 2.5 0 0 0 0 5"/>
+      <path d="M15 19h9M15 24h10M15 29h6"/>
+      <path d="M45 3c-9 1-16 8-19 18l-2 7 6.5-2.5C39 22 44 14 45 3Z" fill="currentColor" fill-opacity=".18"/>
+      <path d="M38 10 28 22"/>
+    </g>
+  </symbol>
+
+  <symbol id="i-orbita" viewBox="0 0 48 48">
+    <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <circle cx="24" cy="24" r="9.5" fill="currentColor" fill-opacity=".15"/>
+      <path d="M16 20.5c5 2.5 11 3 16 1.5"/>
+      <ellipse cx="24" cy="24" rx="21" ry="7" transform="rotate(-22 24 24)" stroke-dasharray="3 3.2"/>
+      <circle cx="42.6" cy="15.6" r="2.6" fill="currentColor" stroke="none"/>
+      <path d="M7 7v3M5.5 8.5h3M40 38v2.6M38.7 39.3h2.6" stroke-width="1.5"/>
+    </g>
+  </symbol>
+
+  <symbol id="i-retro" viewBox="0 0 48 48">
+    <g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+      <rect x="5" y="4" width="38" height="29" rx="4"/>
+      <rect x="9.5" y="8.5" width="29" height="19" rx="3.5" fill="currentColor" fill-opacity=".14"/>
+      <path d="M13.5 13.5l3 2.5-3 2.5"/>
+      <path d="M18.5 22h6" stroke-width="2.6"/>
+      <path d="M18 33l-1.5 4h15L30 33"/>
+      <rect x="7" y="40" width="34" height="5" rx="1.5"/>
+      <path d="M11 42.5h2M16 42.5h2M21 42.5h6M30 42.5h2M35 42.5h2" stroke-width="1.4"/>
+    </g>
+  </symbol>
+
+  <symbol id="i-sound" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor" fill-opacity=".15"/>
+      <path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/>
+    </g>
+  </symbol>
+  <symbol id="i-mute" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor" fill-opacity=".15"/>
+      <path d="m16 9.5 5 5M21 9.5l-5 5"/>
+    </g>
+  </symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+      <path d="M4 7h9M17 7h3M4 17h3M11 17h9"/>
+      <circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/>
+    </g>
+  </symbol>
+  <symbol id="i-download" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/>
+    </g>
+  </symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24">
+    <path d="M5 12h13M13 6.5 18.5 12 13 17.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+
+  <!-- Ornamentos do Pergaminho -->
+  <symbol id="o-corner" viewBox="0 0 120 120">
+    <g fill="none" stroke="currentColor" stroke-linecap="round">
+      <path d="M6 114V40C6 20 20 6 40 6h74" stroke-width="2.4"/>
+      <path d="M15 114V44c0-16 13-29 29-29h70" stroke-width="1"/>
+      <path d="M38 38c6-14 26-15 30-3 3 9-6 15-12 11-5-3-3-10 2-9" stroke-width="1.8"/>
+      <path d="M38 38c-14 6-15 26-3 30 9 3 15-6 11-12-3-5-10-3-9 2" stroke-width="1.8"/>
+      <path d="M38 38 26 26" stroke-width="1.6"/>
+      <path d="M70 15c8 0 14 3 18 8M15 70c0 8 3 14 8 18" stroke-width="1.2"/>
+    </g>
+    <path d="M38 29l4 9-4 9-4-9z" fill="currentColor" transform="rotate(-45 38 38)"/>
+    <circle cx="24" cy="24" r="2.6" fill="currentColor"/>
+    <circle cx="92" cy="25" r="1.8" fill="currentColor"/>
+    <circle cx="25" cy="92" r="1.8" fill="currentColor"/>
+  </symbol>
+
+  <symbol id="o-divider" viewBox="0 0 400 28">
+    <g fill="none" stroke="currentColor" stroke-linecap="round">
+      <path d="M8 14h140M252 14h140" stroke-width="1.4"/>
+      <path d="M30 18h100M270 18h100" stroke-width=".7"/>
+      <path d="M148 14c8-11 24-12 30-3 4 6-2 12-7 9-4-2-3-7 1-6" stroke-width="1.6"/>
+      <path d="M252 14c-8-11-24-12-30-3-4 6 2 12 7 9 4-2 3-7-1-6" stroke-width="1.6"/>
+    </g>
+    <path d="M200 3l8 11-8 11-8-11z" fill="currentColor"/>
+    <circle cx="200" cy="14" r="2.4" fill="#e9d5a6"/>
+    <circle cx="138" cy="14" r="2.2" fill="currentColor"/><circle cx="262" cy="14" r="2.2" fill="currentColor"/>
+  </symbol>
+
+  <symbol id="o-seal" viewBox="0 0 100 100">
+    <path d="M50 6c9 0 12 6 19 7 8 2 13 6 15 14 2 7 9 11 8 20-1 8-6 11-7 19-1 8-8 12-15 15-8 3-12 9-21 8-8-1-11-6-19-9-7-2-13-7-15-15-2-7-8-11-7-19 1-9 7-12 9-20 3-8 9-12 17-14 6-2 9-6 16-6z" fill="url(#g-seal)"/>
+    <circle cx="50" cy="51" r="27" fill="none" stroke="#5b0c0a" stroke-width="2.5" opacity=".7"/>
+    <circle cx="50" cy="51" r="22" fill="none" stroke="#e46a5e" stroke-width="1" opacity=".35"/>
+    <text x="50" y="63" text-anchor="middle" font-family="IM Fell English SC, serif" font-size="34" fill="#5b0c0a" opacity=".85">S</text>
+    <text x="49" y="62" text-anchor="middle" font-family="IM Fell English SC, serif" font-size="34" fill="#e8776b" opacity=".35">S</text>
+  </symbol>
+
+  <symbol id="o-candle" viewBox="0 0 120 300">
+    <ellipse cx="60" cy="284" rx="52" ry="12" fill="#3a2414"/>
+    <ellipse cx="60" cy="278" rx="50" ry="11" fill="#8a6a3a"/>
+    <ellipse cx="60" cy="275" rx="40" ry="8" fill="#a98447"/>
+    <path d="M92 278c14 0 20-8 16-14" fill="none" stroke="#8a6a3a" stroke-width="6" stroke-linecap="round"/>
+    <rect x="38" y="120" width="44" height="156" rx="4" fill="url(#g-wax)"/>
+    <path d="M38 124c0 14 6 18 6 32 0 6 6 6 6 0v-20c0-6 6-8 8-14 3 8 10 8 12 2 2 10 8 12 12 4v-6z" fill="#f6eedb"/>
+    <ellipse cx="60" cy="121" rx="22" ry="5" fill="#fbf4e2"/>
+    <path d="M60 121v-12" stroke="#2a1a10" stroke-width="2.5" stroke-linecap="round"/>
+    <g class="flame">
+      <ellipse cx="60" cy="84" rx="30" ry="40" fill="url(#g-halo)"/>
+      <path d="M60 110c-14 0-18-14-13-28 4-12 11-20 13-34 3 14 10 22 13 34 4 14 0 28-13 28z" fill="url(#g-flame)"/>
+      <path d="M60 108c-6 0-8-6-6-12 2-5 4-8 6-14 2 6 4 9 6 14 2 6 0 12-6 12z" fill="#9fd3ff" opacity=".55"/>
+    </g>
+  </symbol>
+
+  <symbol id="o-inkwell" viewBox="0 0 200 260">
+    <path d="M186 6c-26 6-52 26-72 60-12 20-22 46-28 70l-4 22 14-14c20-22 40-46 58-76 16-26 26-46 32-62z" fill="#efe4c8" opacity=".9"/>
+    <path d="M186 6c-30 40-60 84-90 136" stroke="#7a6142" stroke-width="2" fill="none"/>
+    <path d="M150 40l-12-4M136 62l-14-3M122 86l-13-2M108 110l-12-1" stroke="#b9a57e" stroke-width="1.4"/>
+    <path d="M96 142l-14 40" stroke="#2a1a10" stroke-width="3" stroke-linecap="round"/>
+    <ellipse cx="80" cy="244" rx="70" ry="12" fill="#1a0f08" opacity=".6"/>
+    <path d="M30 238c-6-30-4-56 10-72h80c14 16 16 42 10 72z" fill="#1d2630"/>
+    <path d="M40 170c-6 20-6 44-2 64" stroke="#6f8aa3" stroke-width="4" fill="none" opacity=".35" stroke-linecap="round"/>
+    <rect x="52" y="150" width="56" height="18" rx="4" fill="#2c3946"/>
+    <ellipse cx="80" cy="150" rx="28" ry="6" fill="#0a0d12"/>
+  </symbol>
+</svg>
+
+<!-- ======================= HOME ======================= -->
+<section class="home" id="home" aria-labelledby="home-title">
+  <div class="home-bg" aria-hidden="true"></div>
+  <header class="home-head">
+    <div class="brand">
+      <svg class="brand-mark"><use href="#i-logo"/></svg>
+      <h1 id="home-title">Skrinta</h1>
+    </div>
+    <p class="tagline">Escolha a sala. <em>A história é sua.</em></p>
+    <p class="sub">O ambiente muda o visual e o som da escrita. O seu texto continua o mesmo, de sala em sala.</p>
+  </header>
+
+  <a class="resume" id="resume" href="#/pergaminho" hidden>
+    <span class="resume-label">Continuar escrevendo</span>
+    <strong class="resume-title" id="resumeTitle">Sem título</strong>
+    <span class="resume-meta" id="resumeMeta"></span>
+    <svg class="resume-arrow"><use href="#i-arrow"/></svg>
+  </a>
+
+  <div class="rooms-grid">
+    <a class="room-card card-p" href="#/pergaminho">
+      <div class="preview pv-p" aria-hidden="true">
+        <div class="pv-sheet">
+          <svg class="pv-corner tl"><use href="#o-corner"/></svg>
+          <svg class="pv-corner br"><use href="#o-corner"/></svg>
+          <i class="pv-title"></i><svg class="pv-div"><use href="#o-divider"/></svg>
+          <i></i><i></i><i class="s"></i><i></i><i class="xs"></i>
+        </div>
+        <svg class="pv-candle"><use href="#o-candle"/></svg>
+      </div>
+      <div class="card-body">
+        <svg class="card-icon"><use href="#i-pergaminho"/></svg>
+        <div>
+          <h2>Pergaminho</h2>
+          <p>Couro, cera e luz de vela. Escreva como um cronista do reino.</p>
+          <span class="card-sound">Som: pena riscando o papel</span>
+        </div>
+      </div>
+      <span class="card-go">Entrar <svg><use href="#i-arrow"/></svg></span>
+    </a>
+
+    <a class="room-card card-o" href="#/orbita">
+      <div class="preview pv-o" aria-hidden="true">
+        <div class="pv-planet"></div>
+        <div class="pv-holo">
+          <b>◉ ÓRBITA-7 // REGISTRO</b>
+          <i class="pv-title"></i><i></i><i></i><i class="s"></i><i></i>
+          <span class="pv-sweep"></span>
+        </div>
+      </div>
+      <div class="card-body">
+        <svg class="card-icon"><use href="#i-orbita"/></svg>
+        <div>
+          <h2>Órbita</h2>
+          <p>Tela holográfica em órbita baixa, com neon e pulsos de luz.</p>
+          <span class="card-sound">Som: pulsos e cliques digitais</span>
+        </div>
+      </div>
+      <span class="card-go">Entrar <svg><use href="#i-arrow"/></svg></span>
+    </a>
+
+    <a class="room-card card-r" href="#/retro">
+      <div class="preview pv-r" aria-hidden="true">
+        <div class="pv-monitor">
+          <div class="pv-screen">
+            <b>C:\TEXTOS&gt; EDIT</b>
+            <i class="pv-title"></i><i></i><i class="s"></i><i></i>
+            <span class="pv-cursor"></span>
+          </div>
+          <div class="pv-chin"><span class="pv-led"></span></div>
+        </div>
+      </div>
+      <div class="card-body">
+        <svg class="card-icon"><use href="#i-retro"/></svg>
+        <div>
+          <h2>Retrô</h2>
+          <p>Monitor de tubo dos anos 90, fósforo verde e linhas de varredura.</p>
+          <span class="card-sound">Som: teclado mecânico da época</span>
+        </div>
+      </div>
+      <span class="card-go">Entrar <svg><use href="#i-arrow"/></svg></span>
+    </a>
+  </div>
+
+  <footer class="home-foot">
+    <label class="switch">
+      <input type="checkbox" class="js-motion">
+      <span class="switch-ui" aria-hidden="true"></span>
+      Reduzir movimento
+    </label>
+    <span class="dot" aria-hidden="true">·</span>
+    <span>Seu texto fica salvo neste navegador. Sem login.</span>
+  </footer>
+</section>
+
+<!-- ======================= SALA ======================= -->
+<section class="room" id="room" hidden>
+
+  <!-- Cenários (fundo animado, nunca encosta no texto) -->
+  <div class="scene scene-p" aria-hidden="true">
+    <div class="wood"></div>
+    <div class="candle-glow"></div>
+    <svg class="candle"><use href="#o-candle"/></svg>
+    <svg class="inkwell"><use href="#o-inkwell"/></svg>
+    <div class="motes"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+
+  <div class="scene scene-o" aria-hidden="true">
+    <div class="stars s1"></div><div class="stars s2"></div>
+    <div class="nebula"></div>
+    <div class="planet"><div class="ring"></div></div>
+    <div class="grid-floor"></div>
+    <div class="hud hud-l">
+      <span>LAT <b data-hud="lat">23.441</b></span>
+      <span>LON <b data-hud="lon">118.02</b></span>
+      <span>VEL <b data-hud="vel">7.66</b> km/s</span>
+      <span>ALT <b data-hud="alt">408</b> km</span>
+    </div>
+    <div class="hud hud-r">
+      <span class="bars"><i></i><i></i><i></i><i></i><i></i></span>
+      <span>SINAL ESTÁVEL</span>
+      <span class="hud-clock" data-hud="clock">00:00:00</span>
+    </div>
+  </div>
+
+  <div class="scene scene-r" aria-hidden="true">
+    <div class="wall"></div>
+  </div>
+
+  <!-- Menu superior -->
+  <header class="topbar" id="topbar">
+    <a class="tb-home" href="#/" title="Voltar ao início">
+      <svg><use href="#i-logo"/></svg><span>Skrinta</span>
+    </a>
+    <nav class="tb-rooms" aria-label="Trocar de sala">
+      <a class="tb-room" href="#/pergaminho" data-room="pergaminho"><svg><use href="#i-pergaminho"/></svg><span>Pergaminho</span></a>
+      <a class="tb-room" href="#/orbita" data-room="orbita"><svg><use href="#i-orbita"/></svg><span>Órbita</span></a>
+      <a class="tb-room" href="#/retro" data-room="retro"><svg><use href="#i-retro"/></svg><span>Retrô</span></a>
+    </nav>
+    <div class="tb-tools">
+      <span class="tb-status" id="status" aria-live="polite"></span>
+      <button class="tb-btn" id="btnSound" type="button" aria-pressed="true" title="Som ligado">
+        <svg class="ico-on"><use href="#i-sound"/></svg><svg class="ico-off"><use href="#i-mute"/></svg><span class="tb-label">Som</span>
+      </button>
+      <button class="tb-btn" id="btnSettings" type="button" aria-expanded="false" aria-controls="settings" title="Ajustes">
+        <svg><use href="#i-sliders"/></svg><span class="tb-label">Ajustes</span>
+      </button>
+      <button class="tb-btn" id="btnExport" type="button" title="Exportar como .txt">
+        <svg><use href="#i-download"/></svg><span class="tb-label">.txt</span>
+      </button>
+    </div>
+    <div class="popover" id="settings" hidden>
+      <label class="pop-row">
+        <span>Volume</span>
+        <input type="range" id="volume" min="0" max="1" step="0.05">
+      </label>
+      <label class="pop-row switch">
+        <input type="checkbox" class="js-motion">
+        <span class="switch-ui" aria-hidden="true"></span>
+        Reduzir movimento
+      </label>
+      <p class="pop-note">Cada sala tem a própria família de sons. Espaço e Enter soam diferente.</p>
+    </div>
+  </header>
+
+  <!-- Folha -->
+  <main class="stage">
+    <article class="sheet" id="sheet">
+      <div class="sheet-bg" aria-hidden="true"></div>
+
+      <!-- Pergaminho -->
+      <svg class="corner c-tl only-p" aria-hidden="true"><use href="#o-corner"/></svg>
+      <svg class="corner c-tr only-p" aria-hidden="true"><use href="#o-corner"/></svg>
+      <svg class="corner c-bl only-p" aria-hidden="true"><use href="#o-corner"/></svg>
+      <svg class="corner c-br only-p" aria-hidden="true"><use href="#o-corner"/></svg>
+      <svg class="seal only-p" aria-hidden="true"><use href="#o-seal"/></svg>
+
+      <!-- Órbita -->
+      <span class="bracket b-tl only-o" aria-hidden="true"></span>
+      <span class="bracket b-tr only-o" aria-hidden="true"></span>
+      <span class="bracket b-bl only-o" aria-hidden="true"></span>
+      <span class="bracket b-br only-o" aria-hidden="true"></span>
+      <span class="beacon only-o" aria-hidden="true"></span>
+      <div class="holo-head only-o" aria-hidden="true">
+        <span class="blink">◉</span> CANAL ÓRBITA-7 <span class="sep">//</span> REGISTRO DE BORDO
+        <span class="holo-time" data-hud="clock">00:00:00</span>
+      </div>
+
+      <!-- Retrô -->
+      <div class="dos-head only-r" aria-hidden="true">
+        <span>SKRINTA-DOS 1.0 &nbsp;(C) 1995</span>
+        <span>C:\TEXTOS&gt; EDIT</span>
+      </div>
+
+      <input class="title" id="title" type="text" autocomplete="off" spellcheck="true" aria-label="Título" placeholder="Título">
+      <div class="divider" aria-hidden="true">
+        <svg class="only-p"><use href="#o-divider"/></svg>
+      </div>
+      <textarea class="body" id="body" spellcheck="true" aria-label="Texto" placeholder="Comece a escrever…"></textarea>
+
+      <footer class="sheet-foot" aria-hidden="true">
+        <span id="pos" class="only-r"></span>
+        <span id="count">0 palavras</span>
+      </footer>
+    </article>
+  </main>
+
+  <!-- Efeitos de tela por cima (não interceptam cliques) -->
+  <div class="fx fx-o" aria-hidden="true">
+    <div class="scanlines"></div>
+    <div class="sweep"></div>
+  </div>
+  <div class="fx fx-r" aria-hidden="true">
+    <div class="crt-hole">
+      <div class="crt-scan"></div>
+      <div class="crt-roll"></div>
+      <div class="crt-glass"></div>
+    </div>
+    <div class="crt-chin">
+      <span class="crt-badge"><i></i><i></i><i></i><i></i> Skrinta 95</span>
+      <span class="crt-vents"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      <span class="crt-knobs"><i></i><i></i></span>
+      <span class="crt-power"><b class="led"></b></span>
+    </div>
+  </div>
+
+  <div class="curtain" aria-hidden="true"></div>
+</section>
+
+<script src="js/sound.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

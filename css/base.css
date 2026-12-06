@@ -1,0 +1,196 @@
+/* ==========================================================
+   Skrinta · base
+   ========================================================== */
+*, *::before, *::after { box-sizing: border-box; }
+
+:root {
+  --tb-h: 60px;
+  --sheet-w: 760px;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+}
+
+html { -webkit-text-size-adjust: 100%; }
+html, body { margin: 0; min-height: 100%; }
+body {
+  font-family: "Inter", system-ui, sans-serif;
+  background: #120f14;
+  color: #eee6da;
+  overflow-x: hidden;
+}
+
+[hidden] { display: none !important; }
+
+.sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+button, input, textarea { font: inherit; color: inherit; }
+a { color: inherit; }
+
+:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
+/* ---------- Visibilidade por sala ---------- */
+.only-p, .only-o, .only-r, .scene, .fx { display: none; }
+[data-room="pergaminho"] .only-p,
+[data-room="orbita"] .only-o,
+[data-room="retro"] .only-r { display: block; }
+[data-room="pergaminho"] .scene-p,
+[data-room="orbita"] .scene-o,
+[data-room="retro"] .scene-r,
+[data-room="orbita"] .fx-o,
+[data-room="retro"] .fx-r { display: block; }
+
+/* ---------- Sala: estrutura comum ---------- */
+.room { position: relative; min-height: 100vh; min-height: 100dvh; }
+
+.scene, .fx {
+  position: fixed; inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.scene { z-index: 0; }
+.fx    { z-index: 20; }
+
+.stage {
+  position: relative; z-index: 10;
+  padding: calc(var(--tb-h) + 48px) 20px 45vh;
+  display: flex; justify-content: center;
+}
+
+.sheet {
+  position: relative;
+  width: 100%;
+  max-width: var(--sheet-w);
+  padding: 72px 84px 64px;
+}
+.sheet-bg { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+
+.title, .body {
+  display: block; width: 100%;
+  border: 0; outline: 0; background: transparent;
+  padding: 0; margin: 0;
+}
+.title { text-overflow: ellipsis; }
+.body {
+  resize: none; overflow: hidden;
+  min-height: 55vh;
+  white-space: pre-wrap; overflow-wrap: break-word;
+}
+.title::placeholder, .body::placeholder { color: inherit; opacity: .38; }
+
+.divider { margin: 18px 0 26px; }
+.divider svg { width: 100%; height: 26px; }
+[data-room="pergaminho"] .divider svg { display: block; }
+
+.sheet-foot {
+  display: flex; justify-content: flex-end; gap: 18px;
+  margin-top: 24px;
+  font-size: 12px; opacity: .55;
+}
+
+/* ---------- Menu superior ---------- */
+.topbar {
+  position: fixed; z-index: 40; top: 0; left: 0; right: 0;
+  height: var(--tb-h);
+  display: flex; align-items: center; gap: 12px;
+  padding: 0 14px;
+  padding-top: env(safe-area-inset-top);
+}
+.topbar > * { transition: opacity .5s var(--ease); }
+body.is-typing .topbar > * { opacity: .25; }
+body.is-typing .topbar:hover > *,
+body.is-typing .topbar:focus-within > * { opacity: 1; }
+
+.tb-home {
+  display: flex; align-items: center; gap: 8px;
+  text-decoration: none; font-weight: 600; letter-spacing: .02em;
+  padding: 6px 8px; border-radius: 8px;
+  flex-shrink: 0;
+}
+.tb-home svg { width: 24px; height: 24px; }
+
+.tb-rooms { display: flex; gap: 4px; margin: 0 auto; }
+.tb-room {
+  display: flex; align-items: center; gap: 7px;
+  padding: 7px 12px; border-radius: 9px;
+  text-decoration: none; font-size: 14px;
+  opacity: .7;
+  transition: opacity .2s, background-color .2s, color .2s;
+}
+.tb-room svg { width: 22px; height: 22px; flex-shrink: 0; }
+.tb-room:hover { opacity: 1; }
+.tb-room[aria-current="page"] { opacity: 1; }
+
+.tb-tools { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+.tb-status { font-size: 12px; opacity: .6; margin-right: 6px; white-space: nowrap; transition: opacity .4s; }
+.tb-btn {
+  display: flex; align-items: center; gap: 6px;
+  padding: 7px 10px; border-radius: 9px;
+  border: 0; background: transparent; cursor: pointer;
+  font-size: 13px; opacity: .8;
+}
+.tb-btn:hover { opacity: 1; }
+.tb-btn svg { width: 20px; height: 20px; }
+#btnSound .ico-off { display: none; }
+#btnSound[aria-pressed="false"] .ico-on { display: none; }
+#btnSound[aria-pressed="false"] .ico-off { display: block; }
+
+.popover {
+  position: absolute; top: calc(100% + 6px); right: 12px;
+  width: 260px; padding: 16px;
+  border-radius: 12px;
+  display: grid; gap: 14px;
+  font-size: 14px;
+}
+.pop-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.pop-row input[type="range"] { flex: 1; accent-color: currentColor; }
+.pop-note { margin: 0; font-size: 12px; opacity: .65; line-height: 1.45; }
+
+/* Interruptor */
+.switch { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; user-select: none; justify-content: flex-start; }
+.switch input { position: absolute; opacity: 0; pointer-events: none; }
+.switch-ui {
+  width: 34px; height: 20px; border-radius: 20px; flex-shrink: 0;
+  background: rgba(127,127,127,.35); position: relative; transition: background .2s;
+}
+.switch-ui::after {
+  content: ""; position: absolute; top: 3px; left: 3px;
+  width: 14px; height: 14px; border-radius: 50%; background: #fff;
+  transition: transform .2s var(--ease);
+}
+.switch input:checked + .switch-ui { background: currentColor; }
+.switch input:checked + .switch-ui::after { transform: translateX(14px); background: #111; }
+.switch input:focus-visible + .switch-ui { outline: 2px solid currentColor; outline-offset: 2px; }
+
+/* Cortina de transição entre salas */
+.curtain {
+  position: fixed; inset: 0; z-index: 60; pointer-events: none;
+  background: #000; opacity: 0;
+  transition: opacity .28s ease;
+}
+body.is-switching .curtain { opacity: .85; }
+
+/* ---------- Movimento reduzido ---------- */
+html[data-motion="reduced"] *,
+html[data-motion="reduced"] *::before,
+html[data-motion="reduced"] *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+
+/* ---------- Celular ---------- */
+@media (max-width: 760px) {
+  :root { --tb-h: 58px; }
+  .topbar { gap: 4px; padding: 0 6px; }
+  .tb-home span, .tb-label, .tb-status { display: none; }
+  .tb-home { padding: 6px; }
+  .tb-rooms { gap: 2px; }
+  .tb-room {
+    flex-direction: column; gap: 2px;
+    padding: 5px 8px; font-size: 10.5px; letter-spacing: .02em;
+  }
+  .tb-room svg { width: 21px; height: 21px; }
+  .tb-btn { padding: 7px; }
+  .stage { padding: calc(var(--tb-h) + 22px) 10px 45vh; }
+  .sheet { padding: 48px 26px 40px; }
+  .popover { right: 6px; }
+}

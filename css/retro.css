@@ -1,0 +1,170 @@
+/* ==========================================================
+   Sala · Retrô (monitor CRT dos anos 90)
+   ========================================================== */
+body[data-room="retro"] {
+  --bezel: #d8cfb6;
+  --phosphor: #9dff9f;
+  --crt-top: calc(var(--tb-h) + 26px);
+  --crt-side: max(26px, 4vw);
+  --crt-bottom: 92px;
+  background: #06140a;
+  color: var(--phosphor);
+  scrollbar-width: thin;
+  scrollbar-color: #3e7a47 #06140a;
+}
+
+/* A sala inteira é a tela: o texto rola por baixo da moldura fixa */
+.scene-r .wall {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at center, #0e2a15 0%, #06140a 65%, #030a05 100%);
+}
+
+[data-room="retro"] .stage {
+  padding: calc(var(--crt-top) + 34px) calc(var(--crt-side) + 18px) 50vh;
+}
+[data-room="retro"] .sheet { --sheet-w: 880px; padding: 0 8px; }
+
+.dos-head {
+  display: flex !important; justify-content: space-between; flex-wrap: wrap; gap: 4px 20px;
+  margin-bottom: 18px;
+  font: 20px/1.2 "VT323", monospace;
+  color: #6fd27a; opacity: .85;
+}
+[data-room]:not([data-room="retro"]) .dos-head { display: none !important; }
+
+[data-room="retro"] .title {
+  font: 30px/1.2 "VT323", monospace;
+  text-transform: uppercase; letter-spacing: .04em;
+  color: #031a07;
+  background: var(--phosphor);
+  padding: 2px 10px;
+  box-shadow: 0 0 14px rgba(120,255,140,.45);
+}
+[data-room="retro"] .title::placeholder { color: #031a07; opacity: .55; }
+[data-room="retro"] .divider {
+  height: 0; margin: 14px 0 22px;
+  border-top: 4px double rgba(157,255,159,.6);
+}
+[data-room="retro"] .body {
+  font: 26px/1.3 "VT323", "Courier New", monospace;
+  color: var(--phosphor);
+  text-shadow: 0 0 2px rgba(157,255,159,.9), 0 0 9px rgba(90,255,120,.45);
+  caret-color: var(--phosphor);
+}
+[data-room="retro"] ::selection { background: var(--phosphor); color: #031a07; text-shadow: none; }
+[data-room="retro"] .sheet-foot {
+  justify-content: space-between;
+  font: 20px "VT323", monospace; opacity: .75;
+  border-top: 1px dashed rgba(157,255,159,.35); padding-top: 6px;
+}
+
+/* ---------- Moldura do monitor ---------- */
+.fx-r { z-index: 30; }
+.crt-hole {
+  position: absolute;
+  top: var(--crt-top); left: var(--crt-side); right: var(--crt-side); bottom: var(--crt-bottom);
+  border-radius: 34px / 46px;
+  overflow: hidden;
+  /* tudo que fica fora do buraco vira plástico bege */
+  box-shadow:
+    0 0 0 3px #161616,
+    0 0 0 9px #b9b099,
+    0 0 0 100vmax var(--bezel),
+    inset 0 0 0 2px rgba(0,0,0,.9),
+    inset 0 0 50px 14px rgba(0,0,0,.85),
+    inset 0 0 160px 30px rgba(0,0,0,.45);
+}
+/* curvatura: vinheta e reflexo de vidro */
+.crt-glass {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(120% 90% at 50% 50%, transparent 58%, rgba(0,0,0,.55) 100%),
+    linear-gradient(155deg, rgba(255,255,255,.09) 0%, rgba(255,255,255,.02) 22%, transparent 40%);
+}
+.crt-scan {
+  position: absolute; inset: 0;
+  background: repeating-linear-gradient(rgba(0,0,0,.42) 0 1px, transparent 1px 3px);
+  animation: flicker .12s steps(2) infinite;
+}
+@keyframes flicker { 50% { opacity: .86; } }
+.crt-roll {
+  position: absolute; left: 0; right: 0; top: -20%; height: 16%;
+  background: linear-gradient(transparent, rgba(157,255,159,.06), transparent);
+  animation: roll 9s linear infinite;
+}
+@keyframes roll { to { transform: translateY(800%); } }
+
+.crt-hole { z-index: 2; }
+
+.crt-chin {
+  position: absolute; z-index: 3;
+  left: var(--crt-side); right: var(--crt-side); bottom: 0; height: var(--crt-bottom);
+  display: flex; align-items: center; gap: 22px;
+  padding: 0 10px 6px;
+  color: #6b634f;
+}
+.crt-badge {
+  display: inline-flex; align-items: center; gap: 3px;
+  font: italic 600 14px "Inter", sans-serif; letter-spacing: .04em; color: #5c5543;
+  padding: 4px 10px; border-radius: 4px;
+  background: linear-gradient(#cfc6ad, #c4bba1);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.5), inset 0 -1px 0 rgba(0,0,0,.15);
+}
+.crt-badge i { width: 6px; height: 11px; display: inline-block; transform: skewX(-12deg); }
+.crt-badge i:nth-child(1) { background: #e0402f; }
+.crt-badge i:nth-child(2) { background: #f2b51d; }
+.crt-badge i:nth-child(3) { background: #3aa14a; }
+.crt-badge i:nth-child(4) { background: #2f6fd1; margin-right: 6px; }
+.crt-vents { display: flex; gap: 5px; margin-left: auto; }
+.crt-vents i { width: 22px; height: 4px; border-radius: 2px; background: rgba(0,0,0,.22); box-shadow: 0 1px 0 rgba(255,255,255,.4); }
+.crt-knobs { display: flex; gap: 10px; }
+.crt-knobs i {
+  width: 18px; height: 18px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #efe8d4, #b0a78d);
+  box-shadow: 0 2px 3px rgba(0,0,0,.3), inset 0 -2px 2px rgba(0,0,0,.15);
+}
+.crt-power {
+  width: 34px; height: 24px; border-radius: 4px;
+  background: linear-gradient(#cfc6ad, #b8af95);
+  box-shadow: 0 2px 3px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.5);
+  display: grid; place-items: center;
+}
+.led { width: 7px; height: 7px; border-radius: 50%; background: #3dff62; box-shadow: 0 0 8px #3dff62, 0 0 2px #fff inset; }
+
+/* Menu: barra cinza com relevo */
+[data-room="retro"] .topbar {
+  z-index: 45;
+  color: #111;
+  background: #c3c3c3;
+  border-bottom: 2px solid #7b7b7b;
+  box-shadow: inset 0 2px 0 #fff, inset 0 -1px 0 #9a9a9a;
+  font-family: "Inter", "Tahoma", sans-serif;
+}
+[data-room="retro"] .tb-home { font-weight: 700; font-style: italic; }
+[data-room="retro"] .tb-room, [data-room="retro"] .tb-btn { border-radius: 0; opacity: 1; }
+[data-room="retro"] .tb-room:hover, [data-room="retro"] .tb-btn:hover {
+  box-shadow: inset 1px 1px 0 #fff, inset -1px -1px 0 #555;
+}
+[data-room="retro"] .tb-room[aria-current="page"] {
+  background: #b0b0b0;
+  box-shadow: inset 1px 1px 0 #555, inset -1px -1px 0 #fff;
+}
+[data-room="retro"] .tb-status { color: #222; }
+[data-room="retro"] .popover {
+  border-radius: 0; background: #c3c3c3; color: #111;
+  box-shadow: inset 1px 1px 0 #fff, inset -1px -1px 0 #555, 4px 4px 0 rgba(0,0,0,.35);
+}
+[data-room="retro"] .popover .switch input:checked + .switch-ui { background: #000080; }
+[data-room="retro"] .popover .switch input:checked + .switch-ui::after { background: #fff; }
+
+@media (max-width: 760px) {
+  body[data-room="retro"] { --crt-top: calc(var(--tb-h) + 10px); --crt-side: 10px; --crt-bottom: 46px; }
+  .crt-hole { border-radius: 18px / 24px; }
+  [data-room="retro"] .stage { padding: calc(var(--crt-top) + 22px) 24px 50vh; }
+  [data-room="retro"] .body { font-size: 22px; }
+  [data-room="retro"] .title { font-size: 24px; }
+  .dos-head { font-size: 16px; }
+  .crt-vents, .crt-knobs { display: none; }
+  .crt-badge { font-size: 11px; padding: 2px 8px; }
+  .crt-power { margin-left: auto; width: 26px; height: 18px; }
+}

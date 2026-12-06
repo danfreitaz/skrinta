@@ -1,0 +1,207 @@
+/* ==========================================================
+   Sala · Órbita
+   ========================================================== */
+body[data-room="orbita"] { background: #02040b; color: #c8fbff; }
+
+/* Cenário: espaço profundo */
+.scene-o .stars {
+  position: absolute; inset: -50% 0 0 0;
+  background-repeat: repeat;
+}
+.scene-o .s1 {
+  background-image:
+    radial-gradient(1px 1px at 20px 30px, #fff, transparent),
+    radial-gradient(1px 1px at 120px 80px, #cfe8ff, transparent),
+    radial-gradient(1px 1px at 200px 150px, #fff, transparent),
+    radial-gradient(1px 1px at 60px 190px, #a9e6ff, transparent),
+    radial-gradient(1.5px 1.5px at 250px 40px, #fff, transparent),
+    radial-gradient(1px 1px at 160px 230px, #fff, transparent);
+  background-size: 280px 260px;
+  opacity: .75;
+  animation: drift 120s linear infinite;
+}
+.scene-o .s2 {
+  background-image:
+    radial-gradient(2px 2px at 50px 90px, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 330px 210px, #bdf6ff, transparent),
+    radial-gradient(2px 2px at 420px 40px, #e5d4ff, transparent);
+  background-size: 480px 340px;
+  animation: drift 70s linear infinite, twinkle 4s ease-in-out infinite;
+}
+@keyframes drift { to { transform: translateY(50%); } }
+@keyframes twinkle { 50% { opacity: .45; } }
+.scene-o .nebula {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(50% 40% at 85% 10%, rgba(140,60,255,.28), transparent 70%),
+    radial-gradient(45% 45% at 5% 80%, rgba(0,180,255,.18), transparent 70%),
+    radial-gradient(30% 25% at 40% 35%, rgba(0,255,210,.06), transparent 70%);
+}
+.planet {
+  position: absolute; right: -12vmin; bottom: -22vmin;
+  width: 62vmin; height: 62vmin; border-radius: 50%;
+  background:
+    radial-gradient(circle at 70% 75%, rgba(0,0,0,.75), transparent 55%),
+    repeating-linear-gradient(-18deg, rgba(255,255,255,.06) 0 6px, transparent 6px 22px),
+    radial-gradient(circle at 32% 30%, #6be4ff, #2b6fd6 45%, #0b1e5c 75%, #040a24);
+  box-shadow: 0 0 80px rgba(70,180,255,.35), inset -20px -30px 60px rgba(0,0,0,.6);
+  animation: spin 160s linear infinite;
+}
+.planet .ring {
+  position: absolute; left: -30%; right: -30%; top: 42%; height: 18%;
+  border-radius: 50%;
+  border: 3px solid rgba(140,230,255,.35);
+  box-shadow: 0 0 20px rgba(120,220,255,.25), inset 0 0 12px rgba(120,220,255,.2);
+  transform: rotate(-14deg);
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.grid-floor {
+  position: absolute; left: -50%; right: -50%; bottom: -10vh; height: 45vh;
+  background-image:
+    linear-gradient(rgba(0,240,255,.22) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,240,255,.22) 1px, transparent 1px);
+  background-size: 60px 60px;
+  transform: perspective(400px) rotateX(64deg);
+  transform-origin: bottom;
+  mask-image: linear-gradient(transparent, #000 60%);
+  -webkit-mask-image: linear-gradient(transparent, #000 60%);
+  animation: floor 4s linear infinite;
+  opacity: .55;
+}
+@keyframes floor { to { background-position: 0 60px, 0 0; } }
+
+.hud {
+  position: absolute; top: calc(var(--tb-h) + 40px);
+  display: grid; gap: 8px;
+  font: 11px/1 "Share Tech Mono", monospace; letter-spacing: .14em;
+  color: rgba(110,246,255,.6);
+}
+.hud b { font-weight: 400; color: #8ffaff; }
+.hud-l { left: 22px; }
+.hud-r { right: 22px; text-align: right; justify-items: end; }
+.bars { display: flex; gap: 3px; align-items: flex-end; height: 14px; }
+.bars i { width: 4px; background: #6ff6ff; box-shadow: 0 0 6px #6ff6ff; animation: bar 1.6s ease-in-out infinite; }
+.bars i:nth-child(1) { height: 30%; }
+.bars i:nth-child(2) { height: 50%; animation-delay: -.3s; }
+.bars i:nth-child(3) { height: 70%; animation-delay: -.6s; }
+.bars i:nth-child(4) { height: 85%; animation-delay: -.9s; }
+.bars i:nth-child(5) { height: 100%; animation-delay: -1.2s; }
+@keyframes bar { 50% { opacity: .35; } }
+
+/* Painel holográfico */
+[data-room="orbita"] .sheet { --sheet-w: 820px; padding: 86px 76px 64px; }
+[data-room="orbita"] .sheet-bg {
+  background:
+    linear-gradient(rgba(0,255,255,.035) 1px, transparent 1px) 0 0 / 100% 28px,
+    linear-gradient(160deg, rgba(10,40,70,.62), rgba(4,14,30,.7));
+  border: 1px solid rgba(0,240,255,.45);
+  box-shadow:
+    0 0 0 1px rgba(0,240,255,.08),
+    0 0 34px rgba(0,220,255,.22),
+    inset 0 0 60px rgba(0,200,255,.09);
+}
+@keyframes holo-pulse { 50% { opacity: .45; } }
+/* Pulso de luz a cada tecla: só nos cantos e no farol (barato, não redesenha a folha) */
+.bracket, .beacon { transition: filter .3s ease, transform .3s ease; }
+body.key-pulse .bracket { filter: drop-shadow(0 0 4px #fff) drop-shadow(0 0 14px #00f0ff); transition-duration: .03s; }
+body.key-pulse .beacon { transform: scale(1.5); transition-duration: .03s; }
+
+.bracket { animation: holo-pulse 2.6s ease-in-out infinite; position: absolute; width: 26px; height: 26px; border: 0 solid #6ff6ff; filter: drop-shadow(0 0 6px #00f0ff); pointer-events: none; }
+.b-tl { top: -6px; left: -6px; border-top-width: 3px; border-left-width: 3px; }
+.b-tr { top: -6px; right: -6px; border-top-width: 3px; border-right-width: 3px; }
+.b-bl { bottom: -6px; left: -6px; border-bottom-width: 3px; border-left-width: 3px; }
+.b-br { bottom: -6px; right: -6px; border-bottom-width: 3px; border-right-width: 3px; }
+
+.beacon {
+  position: absolute; top: 30px; right: 30px; width: 10px; height: 10px; border-radius: 50%;
+  background: #6ff6ff; box-shadow: 0 0 10px #00f0ff;
+}
+.beacon::before, .beacon::after {
+  content: ""; position: absolute; inset: -2px; border-radius: 50%;
+  border: 1px solid #6ff6ff;
+  animation: ring 2.6s ease-out infinite;
+}
+.beacon::after { animation-delay: 1.3s; }
+@keyframes ring { from { transform: scale(1); opacity: .9; } to { transform: scale(5); opacity: 0; } }
+
+.holo-head {
+  position: absolute; top: 24px; left: 32px; right: 60px;
+  font: 12px/1 "Share Tech Mono", monospace; letter-spacing: .18em;
+  color: rgba(110,246,255,.75);
+  display: flex !important; gap: 8px; align-items: center;
+}
+[data-room]:not([data-room="orbita"]) .holo-head { display: none !important; }
+.holo-head .sep { opacity: .45; }
+.holo-time { margin-left: auto; opacity: .8; }
+.blink { animation: blink 1.2s steps(1) infinite; color: #ff4fd8; text-shadow: 0 0 8px #ff4fd8; }
+
+[data-room="orbita"] .title {
+  font-family: "Orbitron", "Share Tech Mono", sans-serif; font-weight: 700;
+  font-size: clamp(22px, 3.4vw, 32px);
+  letter-spacing: .1em; text-transform: uppercase;
+  color: #9ffbff;
+  text-shadow: 0 0 10px rgba(0,240,255,.6);
+}
+[data-room="orbita"] .divider {
+  height: 2px; margin: 18px 0 30px;
+  background: linear-gradient(90deg, #00f0ff, rgba(0,240,255,.25) 60%, transparent);
+  box-shadow: 0 0 10px rgba(0,240,255,.6);
+  position: relative;
+}
+[data-room="orbita"] .divider::after {
+  content: ""; position: absolute; left: 0; top: -4px; width: 40px; height: 10px;
+  background: repeating-linear-gradient(90deg, #00f0ff 0 3px, transparent 3px 7px);
+}
+[data-room="orbita"] .body {
+  font-family: "IBM Plex Mono", "Share Tech Mono", monospace;
+  font-size: 17px; line-height: 1.85;
+  color: #d4fcff;
+  text-shadow: 0 0 6px rgba(0,220,255,.35);
+  caret-color: #ff4fd8;
+}
+[data-room="orbita"] ::selection { background: rgba(255,79,216,.35); color: #fff; }
+[data-room="orbita"] .sheet-foot { font: 11px "Share Tech Mono", monospace; letter-spacing: .16em; color: #6ff6ff; text-transform: uppercase; }
+
+/* Efeitos de tela */
+.fx-o .scanlines {
+  position: absolute; inset: 0;
+  background: repeating-linear-gradient(rgba(0,255,255,.035) 0 1px, transparent 1px 3px);
+}
+.fx-o .sweep {
+  position: absolute; left: 0; right: 0; top: -30vh; height: 26vh;
+  background: linear-gradient(transparent, rgba(0,255,255,.07) 45%, rgba(160,255,255,.12) 50%, rgba(0,255,255,.07) 55%, transparent);
+  animation: sweepv 7s linear infinite;
+}
+@keyframes sweepv { to { transform: translateY(160vh); } }
+
+/* Menu: vidro com linha neon */
+[data-room="orbita"] .topbar {
+  color: #9ffbff;
+  background: rgba(3,10,22,.72);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(0,240,255,.35);
+  box-shadow: 0 0 22px rgba(0,220,255,.15);
+  font-family: "Share Tech Mono", monospace; letter-spacing: .08em;
+}
+[data-room="orbita"] .tb-home { font-family: "Orbitron", sans-serif; letter-spacing: .14em; text-transform: uppercase; font-size: 14px; }
+[data-room="orbita"] .tb-room { text-transform: uppercase; font-size: 13px; letter-spacing: .12em; }
+[data-room="orbita"] .tb-room[aria-current="page"] {
+  color: #e9feff; background: rgba(0,240,255,.12);
+  box-shadow: inset 0 0 0 1px rgba(0,240,255,.55), 0 0 14px rgba(0,240,255,.3);
+  text-shadow: 0 0 8px #00f0ff;
+}
+[data-room="orbita"] .popover {
+  background: rgba(3,12,26,.92); border: 1px solid rgba(0,240,255,.45); color: #9ffbff;
+  box-shadow: 0 0 30px rgba(0,220,255,.2);
+  backdrop-filter: blur(10px);
+}
+
+@media (max-width: 1100px) { .hud { display: none; } }
+@media (max-width: 760px) {
+  [data-room="orbita"] .sheet { padding: 64px 22px 40px; }
+  .holo-head { left: 18px; right: 40px; top: 20px; font-size: 10px; letter-spacing: .12em; }
+  .holo-head .sep, .holo-time { display: none; }
+  .beacon { top: 22px; right: 18px; }
+  [data-room="orbita"] .body { font-size: 16px; }
+  [data-room="orbita"] .tb-room { font-size: 10px; letter-spacing: .06em; }
+}
