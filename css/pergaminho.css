@@ -131,7 +131,7 @@ body[data-room="pergaminho"] .sheet-foot { font-family: "EB Garamond", serif; fo
    ========================================================== */
 body[data-room="pergaminho"] {
   --accent: #e7c27d; --accent-ink: #2a180d; --ok: #9cc47a;
-  --pop-accent: #8e1f1a; --pop-accent-ink: #f6e7c4;
+  --pop-accent: #8e1f1a; --pop-accent-ink: #f6e7c4; --danger: #a3161a;
 }
 
 /* Menu: correia de couro costurada, com rebites de latão */
@@ -242,7 +242,7 @@ body[data-room="pergaminho"] .goal-candle { display: block; position: relative; 
 .gc-plate { position: absolute; left: 0; bottom: 0; width: 16px; height: 5px; border-radius: 50%; background: radial-gradient(#a98447, #6d4c1c); }
 .gc-wax {
   position: absolute; left: 4px; bottom: 3px; width: 8px;
-  height: calc(22px - 18px * var(--pct));
+  height: calc(22px - 18px * var(--burn, 0));
   background: linear-gradient(90deg, #d9c9a3, #f6eedb 45%, #bfae86);
   border-radius: 2px 2px 1px 1px;
   transition: height .5s var(--ease);
@@ -250,7 +250,7 @@ body[data-room="pergaminho"] .goal-candle { display: block; position: relative; 
 .gc-wax::before { content: ""; position: absolute; left: -1px; top: 0; width: 4px; height: 6px; border-radius: 0 0 3px 3px; background: #f6eedb; }
 .gc-flame {
   position: absolute; left: 2px; width: 12px; height: 16px;
-  bottom: calc(23px - 18px * var(--pct));
+  bottom: calc(23px - 18px * var(--burn, 0));
   transform-origin: 50% 100%; animation: flame 2.2s ease-in-out infinite;
   transition: bottom .5s var(--ease);
   filter: drop-shadow(0 0 4px rgba(255,170,60,.9));
@@ -270,3 +270,19 @@ body[data-room="pergaminho"] .pop-goal { font-size: 16px; }
   body[data-room="pergaminho"] .st em[data-short]::after { font-size: 13px; }
   body[data-room="pergaminho"] .stats { gap: 6px; }
 }
+
+/* Limite estourado: a vela se apaga e a fita ganha uma mancha de lacre */
+body[data-room="pergaminho"] .dock.limit-over .gc-flame { opacity: 0; }
+body[data-room="pergaminho"] .dock.limit-over .gc-wax::after {
+  content: ""; position: absolute; left: 50%; top: -10px; width: 2px; height: 8px; transform: translateX(-50%);
+  background: linear-gradient(transparent, rgba(80,70,60,.6)); border-radius: 2px;
+  animation: smoke 2.4s ease-out infinite;
+}
+@keyframes smoke { from { opacity: .8; transform: translate(-50%, 0) scaleY(1); } to { opacity: 0; transform: translate(-30%, -8px) scaleY(1.6); } }
+body[data-room="pergaminho"] .dock.limit-over::before {
+  background:
+    radial-gradient(ellipse 22% 140% at 92% 50%, rgba(163,22,26,.28), transparent 70%),
+    linear-gradient(rgba(110,64,22,.35), transparent 3px, transparent calc(100% - 3px), rgba(110,64,22,.35)),
+    radial-gradient(ellipse 70% 120% at 50% 50%, #f3e2b6, #dcbd80);
+}
+body[data-room="pergaminho"] .dock.limit-over .goal-text { font-weight: 700; }

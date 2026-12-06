@@ -96,6 +96,11 @@
         tone(t + i * 0.12, { freq: f * 2.76, gain: 0.025, dur: 0.6, attack: 0.002 });
       });
     },
+    limit(t) {  // sino grave e abafado: chega, escriba
+      tone(t, { freq: 196, gain: 0.16, dur: 1.4, attack: 0.004 });
+      tone(t, { freq: 196 * 2.76, gain: 0.04, dur: 0.7, attack: 0.002 });
+      tone(t + 0.5, { freq: 174.6, gain: 0.12, dur: 1.4, attack: 0.004 });
+    },
     del(t) {
       noise(t, { type: 'lowpass', freq: 1400, gain: 0.12, dur: 0.05, attack: 0.008 });
       noise(t + 0.045, { type: 'lowpass', freq: 1200, gain: 0.09, dur: 0.05, attack: 0.008 });
@@ -126,6 +131,12 @@
         tone(t + i * 0.07, { freq: f, gain: 0.09, dur: 0.18 }));
       tone(t + 0.36, { type: 'sine', freq: 196, freqEnd: 392, gain: 0.12, dur: 0.5, attack: 0.02 });
     },
+    limit(t) {  // alarme de dois tons
+      [0, 0.22, 0.44].forEach((d) => {
+        tone(t + d, { type: 'square', freq: 880, gain: 0.05, dur: 0.1, lowpass: 2500 });
+        tone(t + d + 0.11, { type: 'square', freq: 622, gain: 0.05, dur: 0.1, lowpass: 2500 });
+      });
+    },
     del(t) {
       tone(t, { type: 'square', freq: 1100, freqEnd: 520, gain: 0.05, dur: 0.07, lowpass: 2400 });
     }
@@ -155,6 +166,9 @@
     goal(t) {   // bipe do alto-falante do PC
       tone(t, { type: 'square', freq: 1046.5, gain: 0.05, dur: 0.11, lowpass: 3000 });
       tone(t + 0.15, { type: 'square', freq: 1568, gain: 0.05, dur: 0.2, lowpass: 3000 });
+    },
+    limit(t) {  // bipe de erro do PC
+      tone(t, { type: 'square', freq: 220, gain: 0.07, dur: 0.35, lowpass: 2000 });
     },
     del(t) {
       clack(t, r(240, 300), 0.24);

@@ -246,35 +246,61 @@
     }
   });
 
-  /* ---------------- Meta ---------------- */
+  /* ---------------- Meta ou limite ---------------- */
+  // Meta: o indicador começa vazio e enche até a meta (comemora ao cruzar).
+  // Limite: o indicador começa cheio e esvazia; ao zerar fica vermelho e conta o excesso em negativo.
   const GOAL = {
-    words:   { label: 'palavras',   short: 'pal.',    quick: [250, 500, 1000, 2000] },
-    chars:   { label: 'caracteres', short: 'car.',    quick: [1000, 2500, 5000, 10000] },
-    nospace: { label: 'caracteres sem espaço', short: 's/ esp.', quick: [800, 2000, 4000, 8000] }
+    words:   { label: 'palavras',   quick: { goal: [250, 500, 1000, 2000],   limit: [100, 280, 500, 1000] } },
+    chars:   { label: 'caracteres', quick: { goal: [1000, 2500, 5000, 10000], limit: [280, 500, 2200, 5000] } },
+    nospace: { label: 'caracteres sem espaço', quick: { goal: [800, 2000, 4000, 8000], limit: [240, 400, 1800, 4000] } }
   };
-  let goalWasDone = false;
+  let goalWasDone = false, limitWasOver = false;
   const goalRadios = document.querySelectorAll('input[name="goalType"]');
+  const modeRadios = document.querySelectorAll('input[name="goalMode"]');
   const chosenType = () => [...goalRadios].find((r) => r.checked)?.value || 'words';
+  const chosenMode = () => [...modeRadios].find((r) => r.checked)?.value || 'goal';
+  const btnGoal = $('#btnGoal');
 
   function renderGoal() {
     const g = doc.goal;
+    const isLimit = g?.mode === 'limit';
     dock.classList.toggle('no-goal', !g);
-    const frac = g ? Math.min(1, stats[g.type] / g.target) : 0;
-    dock.style.setProperty('--pct', frac.toFixed(3));
-    dock.style.setProperty('--pct10', (Math.floor(frac * 10) / 10).toFixed(1));
+    dock.classList.toggle('is-limit', !!isLimit);
     if (!g) {
+      dock.style.setProperty('--pct', 0); dock.style.setProperty('--pct10', 0); dock.style.setProperty('--burn', 0);
+      goalFill.setAttribute('stroke-dasharray', '0 100');
       goalLabel.textContent = 'Meta';
-      $('#btnGoal').title = 'Definir uma meta';
-      dock.classList.remove('goal-done');
-      goalWasDone = false;
+      btnGoal.title = 'Definir uma meta ou um limite';
+      dock.classList.remove('goal-done', 'limit-over');
+      goalWasDone = limitWasOver = false;
       return;
     }
     const value = stats[g.type];
-    const pct = Math.min(100, (value / g.target) * 100);
-    goalFill.setAttribute('stroke-dasharray', `${pct.toFixed(1)} 100`);
+    const used = Math.min(1, value / g.target);        // quanto do alvo já foi escrito
+    const fill = isLimit ? 1 - used : used;            // o que o indicador mostra
+    dock.style.setProperty('--pct', fill.toFixed(3));
+    dock.style.setProperty('--pct10', (isLimit ? Math.ceil(fill * 10) : Math.floor(fill * 10)) / 10);
+    dock.style.setProperty('--burn', used.toFixed(3)); // a vela queima conforme se escreve, nos dois modos
+    goalFill.setAttribute('stroke-dasharray', `${(fill * 100).toFixed(1)} 100`);
+
+    if (isLimit) {
+      const left = g.target - value;
+      const over = left <= 0;
+      goalLabel.textContent = left < 0 ? `−${fmt(-left)}` : fmt(left);
+      btnGoal.title = over
+        ? `Limite estourado: ${fmt(-left)} ${GOAL[g.type].label} além de ${fmt(g.target)}`
+        : `Limite: restam ${fmt(left)} de ${fmt(g.target)} ${GOAL[g.type].label}`;
+      dock.classList.remove('goal-done');
+      dock.classList.toggle('limit-over', over);
+      if (over && !limitWasOver && goalArmed) { playFor('limit'); setStatus('Limite atingido'); }
+      limitWasOver = over;
+      return;
+    }
+
+    dock.classList.remove('limit-over');
     const done = value >= g.target;
-    goalLabel.textContent = done ? `${fmt(value)} ✓` : `${Math.floor(pct)}%`;
-    $('#btnGoal').title = `Meta: ${fmt(value)} de ${fmt(g.target)} ${GOAL[g.type].label}`;
+    goalLabel.textContent = done ? `${fmt(value)} ✓` : `${Math.floor(used * 100)}%`;
+    btnGoal.title = `Meta: ${fmt(value)} de ${fmt(g.target)} ${GOAL[g.type].label}`;
     dock.classList.toggle('goal-done', done);
     if (done && !goalWasDone && goalArmed) {
       playFor('goal');
@@ -285,25 +311,30 @@
     }
     goalWasDone = done;
   }
-  // a comemoração só acontece quando a meta é cruzada escrevendo, não ao abrir a página
+  // comemoração e alerta só acontecem escrevendo, nunca ao abrir a página
   let goalArmed = false;
 
   function renderQuick() {
-    const type = chosenType();
+    const type = chosenType(), mode = chosenMode();
     goalQuick.innerHTML = '';
-    GOAL[type].quick.forEach((n) => {
+    GOAL[type].quick[mode].forEach((n) => {
       const b = document.createElement('button');
       b.type = 'button'; b.textContent = fmt(n);
       b.addEventListener('click', () => { goalTarget.value = n; goalTarget.focus(); });
       goalQuick.appendChild(b);
     });
-    const now = stats[type];
-    goalNote.textContent = `Agora: ${fmt(now)} ${GOAL[type].label}. Conta só o texto, sem o título.`;
+    $('#goalSave').textContent = mode === 'limit' ? 'Definir limite' : 'Definir meta';
+    $('#goalModeHint').textContent = mode === 'limit'
+      ? 'Começa cheio e esvazia. Passou do limite, fica vermelho e conta o excesso.'
+      : 'Começa vazio e enche. Ao chegar lá, a sala comemora.';
+    goalNote.textContent = `Agora: ${fmt(stats[type])} ${GOAL[type].label}. Conta só o texto, sem o título.`;
   }
   goalRadios.forEach((r) => r.addEventListener('change', renderQuick));
+  modeRadios.forEach((r) => r.addEventListener('change', renderQuick));
   $('#goalPop').addEventListener('pop:open', () => {
     const g = doc.goal;
     goalRadios.forEach((r) => (r.checked = r.value === (g ? g.type : 'words')));
+    modeRadios.forEach((r) => (r.checked = r.value === (g?.mode || 'goal')));
     goalTarget.value = g ? g.target : '';
     renderQuick();
     setTimeout(() => goalTarget.focus(), 30);
@@ -311,8 +342,10 @@
   function saveGoal() {
     const target = Math.round(Number(goalTarget.value));
     if (!target || target < 1) { goalTarget.focus(); return; }
-    doc.goal = { type: chosenType(), target };
-    goalWasDone = stats[doc.goal.type] >= target;   // meta já batida não comemora de novo
+    doc.goal = { mode: chosenMode(), type: chosenType(), target };
+    // estado atual não dispara comemoração nem alerta
+    goalWasDone = stats[doc.goal.type] >= target;
+    limitWasOver = stats[doc.goal.type] >= target;
     saveNow(); renderGoal(); closePops();
   }
   $('#goalSave').addEventListener('click', saveGoal);

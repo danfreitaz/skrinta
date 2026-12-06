@@ -526,8 +526,13 @@
     </button>
 
     <div class="popover pop-goal" id="goalPop" hidden>
-      <div class="pop-head"><span class="pop-title">Meta da escrita</span><button class="pop-x" type="button" aria-label="Fechar">×</button></div>
+      <div class="pop-head"><span class="pop-title">Meta ou limite</span><button class="pop-x" type="button" aria-label="Fechar">×</button></div>
       <div class="pop-body">
+        <div class="seg seg-mode" role="radiogroup" aria-label="Tipo">
+          <label><input type="radio" name="goalMode" value="goal" checked><span>Meta</span></label>
+          <label><input type="radio" name="goalMode" value="limit"><span>Limite</span></label>
+        </div>
+        <p class="pop-note pop-hint" id="goalModeHint">Começa vazio e enche. Ao chegar lá, a sala comemora.</p>
         <div class="seg" role="radiogroup" aria-label="Medir por">
           <label><input type="radio" name="goalType" value="words" checked><span>Palavras</span></label>
           <label><input type="radio" name="goalType" value="chars"><span>Caracteres</span></label>

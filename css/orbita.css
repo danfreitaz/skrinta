@@ -189,7 +189,7 @@ body[data-room="orbita"] .sheet-foot { font: 11px "Share Tech Mono", monospace; 
    ========================================================== */
 body[data-room="orbita"] {
   --accent: #00f0ff; --accent-ink: #02121a; --ok: #ff4fd8;
-  --pop-accent: #00f0ff; --pop-accent-ink: #02121a;
+  --pop-accent: #00f0ff; --pop-accent-ink: #02121a; --danger: #ff3b4e;
   --chamfer: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
 }
 
@@ -316,3 +316,10 @@ body[data-room="orbita"] .pop-goal { text-transform: none; }
   body[data-room="orbita"] .goal-ring { width: 32px; height: 32px; }
   body[data-room="orbita"] .goal-text { font-size: 11px; }
 }
+
+/* Limite estourado: reator em alerta vermelho */
+body[data-room="orbita"] .dock.limit-over .goal-track { stroke: #ff3b4e; opacity: .95; filter: drop-shadow(0 0 4px #ff3b4e); }
+body[data-room="orbita"] .dock.limit-over .goal-spin { stroke: #ff3b4e; animation-duration: 1.4s; }
+body[data-room="orbita"] .dock.limit-over .goal-text { text-shadow: 0 0 10px #ff3b4e; animation: alarm 1s steps(2) infinite; }
+body[data-room="orbita"] .dock.limit-over::before { box-shadow: inset 0 0 0 1px rgba(255,59,78,.8), inset 0 0 22px rgba(255,59,78,.25); }
+@keyframes alarm { 50% { opacity: .45; } }

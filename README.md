@@ -9,9 +9,9 @@
 
 | | Menu | Janelas | Estatísticas | Meta |
 | --- | --- | --- | --- | --- |
-| **Pergaminho** | Correia de couro costurada, com rebites. As salas são moedas de latão e a sala atual vira um lacre de cera. | Bilhetes de pergaminho | Fita de pergaminho | Vela que derrete |
-| **Órbita** | Console de nave com régua neon | Hologramas projetados | Painel de instrumentos | Reator que carrega |
-| **Retrô** | Barra de tarefas com botão Iniciar, bandeja e relógio | Caixas de diálogo | Visor de LCD no monitor | Barra de instalação em blocos |
+| **Pergaminho** | Correia de couro costurada, com rebites. As salas são moedas de latão e a sala atual vira um lacre de cera. | Bilhetes de pergaminho | Fita de pergaminho | Vela que derrete (no limite, ela se apaga) |
+| **Órbita** | Console de nave com régua neon | Hologramas projetados | Painel de instrumentos | Reator que carrega (no limite, alerta vermelho) |
+| **Retrô** | Barra de tarefas com botão Iniciar, bandeja e relógio | Caixas de diálogo | Visor de LCD no monitor | Barra de instalação em blocos (no limite, LCD vermelho) |
 
 - Ícones temáticos por sala (traço de pena, linhas neon, pixel art) e favicon próprio de cada sala.
 
@@ -29,7 +29,9 @@ Todos os sons são **sintetizados no navegador** (Web Audio). Não há arquivos 
 
 - Uma folha só (título e texto) que **cresce indefinidamente** a cada Enter. A página inteira rola, sem caixa de rolagem interna.
 - **Estatísticas ao vivo**: palavras, caracteres com espaço, caracteres sem espaço, parágrafos e tempo de leitura (as duas últimas aparecem em telas largas).
-- **Meta** de palavras, caracteres ou caracteres sem espaço, com anel de progresso, atalhos de valor e uma comemoração com som próprio de cada sala ao cruzar a meta.
+- **Meta ou limite**, medidos em palavras, caracteres ou caracteres sem espaço, com atalhos de valor.
+  - **Meta**: o indicador começa vazio e vai enchendo. Ao chegar lá, a sala comemora com som próprio.
+  - **Limite**: o indicador começa cheio e vai esvaziando, mostrando quanto resta. Ao zerar, fica vermelho, toca um alerta e passa a contar o excesso em negativo (ex.: `−23`).
 - **Copiar** título e texto com um clique (botão principal do menu).
 - Exportação em `.txt` e `.md` (o título vira cabeçalho `#`).
 - Salvamento automático no navegador (`localStorage`). Sem login.

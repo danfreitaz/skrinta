@@ -148,7 +148,7 @@ body[data-room="retro"] .sheet-foot {
    ========================================================== */
 body[data-room="retro"] {
   --accent: #000080; --accent-ink: #fff; --ok: #3dff62;
-  --pop-accent: #000080; --pop-accent-ink: #fff;
+  --pop-accent: #000080; --pop-accent-ink: #fff; --danger: #ff5a4a;
   --raised: inset 1px 1px 0 #fff, inset -1px -1px 0 #000, inset 2px 2px 0 #dfdfdf, inset -2px -2px 0 #808080;
   --pressed: inset 1px 1px 0 #000, inset -1px -1px 0 #fff, inset 2px 2px 0 #808080, inset -2px -2px 0 #dfdfdf;
   --sunken: inset 1px 1px 0 #808080, inset -1px -1px 0 #fff;
@@ -278,3 +278,8 @@ body.is-typing[data-room="retro"] .dock { opacity: .75; }
   body[data-room="retro"] .goal-blocks { width: 50px; height: 14px; }
   body[data-room="retro"] .st em[data-short]::after { font-size: 17px; }
 }
+
+/* Limite estourado: LCD em vermelho piscando */
+body[data-room="retro"] .dock.limit-over .goal-blocks { border-color: #ff5a4a; box-shadow: 0 0 8px rgba(255,90,74,.5); }
+body[data-room="retro"] .dock.limit-over .goal-text { text-shadow: 0 0 6px rgba(255,90,74,.8); animation: blink 1s steps(1) infinite; }
+body[data-room="retro"] .dock.limit-over { box-shadow: inset 0 2px 6px rgba(0,0,0,.85), 0 0 0 2px #ff5a4a, 0 0 16px rgba(255,90,74,.5); }
