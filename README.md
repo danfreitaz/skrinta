@@ -2,6 +2,19 @@
 
 **Skin + escrita.** Um site para escrever com imersão: você escolhe uma sala, e o visual e o som da escrita mudam. O texto continua o mesmo de sala em sala.
 
+## Interface
+
+- **Home**: três portais ilustrados, cada um no formato do seu mundo (arco de pedra, escotilha de nave, monitor de tubo), com plaquinhas temáticas. No celular, os portais viram um carrossel.
+- **Cada sala tem a própria interface**, além do cenário:
+
+| | Menu | Janelas | Estatísticas | Meta |
+| --- | --- | --- | --- | --- |
+| **Pergaminho** | Correia de couro costurada, com rebites. As salas são moedas de latão e a sala atual vira um lacre de cera. | Bilhetes de pergaminho | Fita de pergaminho | Vela que derrete |
+| **Órbita** | Console de nave com régua neon | Hologramas projetados | Painel de instrumentos | Reator que carrega |
+| **Retrô** | Barra de tarefas com botão Iniciar, bandeja e relógio | Caixas de diálogo | Visor de LCD no monitor | Barra de instalação em blocos |
+
+- Ícones temáticos por sala (traço de pena, linhas neon, pixel art) e favicon próprio de cada sala.
+
 ## Salas
 
 | Sala | Visual | Som das teclas |

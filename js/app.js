@@ -38,6 +38,18 @@
   titleEl.value = doc.title;
   textEl.value = doc.body;
 
+  /* ---------------- Ícones e favicon temáticos ---------------- */
+  const ICON_SET = { pergaminho: 'p', orbita: 'i', retro: 'r' };
+  function applyIcons() {
+    const pre = ICON_SET[current] || 'i';
+    document.querySelectorAll('[data-icon]').forEach((u) => {
+      let name = u.dataset.icon;
+      if (name === 'sound' && !prefs.sound) name = 'mute';
+      u.setAttribute('href', `#${pre}-${name}`);
+    });
+    $('#favicon').setAttribute('href', current ? `assets/fav-${current}.svg` : 'assets/favicon.svg');
+  }
+
   /* ---------------- Preferências ---------------- */
   function applyMotion() {
     document.documentElement.dataset.motion = prefs.reducedMotion ? 'reduced' : 'full';
@@ -49,6 +61,7 @@
     btnSound.querySelector('.tb-label').textContent = prefs.sound ? 'Som' : 'Mudo';
     volumeEl.value = prefs.volume;
     soundSwitch.checked = prefs.sound;
+    applyIcons();
     SkrintaSound.setVolume(prefs.sound ? prefs.volume : 0);
   }
   motionBoxes.forEach((b) => b.addEventListener('change', () => {
@@ -93,6 +106,7 @@
       if (!pop.hidden && !pop.contains(e.target)) { pop.hidden = true; b.setAttribute('aria-expanded', 'false'); }
     });
   });
+  document.querySelectorAll('.pop-x').forEach((x) => x.addEventListener('click', (e) => { e.stopPropagation(); closePops(); }));
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape') return;
     popBtns.forEach((b) => {
@@ -245,6 +259,9 @@
   function renderGoal() {
     const g = doc.goal;
     dock.classList.toggle('no-goal', !g);
+    const frac = g ? Math.min(1, stats[g.type] / g.target) : 0;
+    dock.style.setProperty('--pct', frac.toFixed(3));
+    dock.style.setProperty('--pct10', (Math.floor(frac * 10) / 10).toFixed(1));
     if (!g) {
       goalLabel.textContent = 'Meta';
       $('#btnGoal').title = 'Definir uma meta';
@@ -323,12 +340,12 @@
     const ok = await copyText(fullText('txt'));
     btnCopy.classList.toggle('is-done', ok);
     copyLabel.textContent = ok ? 'Copiado!' : 'Não copiou';
-    btnCopy.querySelector('use').setAttribute('href', ok ? '#i-check' : '#i-copy');
+    if (ok) btnCopy.querySelector('use').setAttribute('href', '#i-check');
     if (ok) playFor('enter');
     clearTimeout(copyTimer);
     copyTimer = setTimeout(() => {
       btnCopy.classList.remove('is-done'); copyLabel.textContent = 'Copiar';
-      btnCopy.querySelector('use').setAttribute('href', '#i-copy');
+      applyIcons();
     }, 1800);
   });
 
@@ -355,6 +372,13 @@
   const hud = {};
   document.querySelectorAll('[data-hud]').forEach((el) => (hud[el.dataset.hud] ||= []).push(el));
   const base = { lat: 23.441, lon: 118.02, vel: 7.66, alt: 408 };
+  const clocks = document.querySelectorAll('[data-clock]');
+  function tickClock() {
+    const hm = new Date().toTimeString().slice(0, 5);
+    clocks.forEach((c) => (c.textContent = hm));
+  }
+  tickClock(); setInterval(tickClock, 15000);
+
   setInterval(() => {
     if (current !== 'orbita') return;
     const d = new Date();
@@ -387,6 +411,7 @@
     body.dataset.room = 'home';
     room.hidden = true; home.hidden = false;
     document.title = 'Skrinta · escrita imersiva';
+    applyIcons();
     updateResume();
     window.scrollTo(0, 0);
   }
@@ -403,6 +428,7 @@
       document.querySelectorAll('.tb-room').forEach((a) =>
         a.dataset.room === id ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
       document.title = `${ROOMS[id].name} · Skrinta`;
+      applyIcons();
       prefs.lastRoom = id; savePrefs();
       setStatus(doc.updated ? 'Salvo' : '');
       autoGrow(); renderStats();

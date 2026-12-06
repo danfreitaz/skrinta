@@ -59,12 +59,12 @@ body[data-room="pergaminho"] { background: #1f130b; color: #3b2412; }
 }
 
 /* Folha envelhecida */
-[data-room="pergaminho"] .sheet { --sheet-w: 780px; padding: 96px 104px 84px; }
-[data-room="pergaminho"] .sheet-bg {
+body[data-room="pergaminho"] .sheet { --sheet-w: 780px; padding: 96px 104px 84px; }
+body[data-room="pergaminho"] .sheet-bg {
   inset: -6px;
   filter: url(#f-rough) drop-shadow(0 18px 30px rgba(0,0,0,.6));
 }
-[data-room="pergaminho"] .sheet-bg::before {
+body[data-room="pergaminho"] .sheet-bg::before {
   content: ""; position: absolute; inset: 0;
   background:
     url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='320' height='320'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .36  0 0 0 0 .22  0 0 0 0 .07  0 0 0 .42 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),
@@ -80,7 +80,7 @@ body[data-room="pergaminho"] { background: #1f130b; color: #3b2412; }
     inset 0 0 18px rgba(70,35,8,.7);
 }
 /* Moldura interna dupla */
-[data-room="pergaminho"] .sheet-bg::after {
+body[data-room="pergaminho"] .sheet-bg::after {
   content: ""; position: absolute; inset: 30px;
   border: 1.5px solid rgba(110,64,22,.55);
   outline: 1px solid rgba(110,64,22,.35); outline-offset: 5px;
@@ -97,68 +97,176 @@ body[data-room="pergaminho"] { background: #1f130b; color: #3b2412; }
   pointer-events: none;
 }
 
-[data-room="pergaminho"] .title {
+body[data-room="pergaminho"] .title {
   font-family: "IM Fell English SC", "EB Garamond", serif;
   font-size: clamp(30px, 4.4vw, 44px);
   text-align: center; color: #4a2a10;
   letter-spacing: .01em;
 }
-[data-room="pergaminho"] .divider { color: #7a4a1c; margin: 14px auto 30px; max-width: 420px; }
-[data-room="pergaminho"] .body {
+body[data-room="pergaminho"] .divider { color: #7a4a1c; margin: 14px auto 30px; max-width: 420px; }
+body[data-room="pergaminho"] .body {
   font-family: "EB Garamond", Georgia, serif;
   font-size: 21px; line-height: 1.72;
   color: #3a2210;
   caret-color: #6b1a12;
 }
-[data-room="pergaminho"] ::selection { background: rgba(140,40,20,.22); }
-[data-room="pergaminho"] .sheet-foot { font-family: "EB Garamond", serif; font-style: italic; font-size: 14px; color: #6a4019; }
-
-/* Menu: faixa de couro com ouro */
-[data-room="pergaminho"] .topbar {
-  color: #ecd3a0;
-  background: linear-gradient(#2a180d, #20120a);
-  border-bottom: 1px solid #8a6326;
-  box-shadow: 0 1px 0 #3a2412, 0 8px 22px rgba(0,0,0,.45);
-  font-family: "EB Garamond", serif;
-}
-[data-room="pergaminho"] .topbar::after {
-  content: ""; position: absolute; left: 0; right: 0; bottom: 3px; height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(231,194,125,.45), transparent);
-}
-[data-room="pergaminho"] .tb-home { font-family: "IM Fell English SC", serif; font-size: 20px; font-weight: 400; }
-[data-room="pergaminho"] .tb-room { font-size: 16px; }
-[data-room="pergaminho"] .tb-room[aria-current="page"] {
-  color: #f6dc9f; background: rgba(231,194,125,.12);
-  box-shadow: inset 0 0 0 1px rgba(231,194,125,.4);
-}
-[data-room="pergaminho"] .popover {
-  background: #2a180d; border: 1px solid #8a6326; color: #ecd3a0;
-  box-shadow: 0 16px 40px rgba(0,0,0,.6);
-}
+body[data-room="pergaminho"] ::selection { background: rgba(140,40,20,.22); }
+body[data-room="pergaminho"] .sheet-foot { font-family: "EB Garamond", serif; font-style: italic; font-size: 14px; color: #6a4019; }
 
 @media (max-width: 1180px) { .scene-p .candle, .scene-p .inkwell { opacity: .35; } }
 @media (max-width: 760px) {
-  [data-room="pergaminho"] .sheet { padding: 64px 30px 52px; }
-  [data-room="pergaminho"] .sheet-bg::after { inset: 14px; }
+  body[data-room="pergaminho"] .sheet { padding: 64px 30px 52px; }
+  body[data-room="pergaminho"] .sheet-bg::after { inset: 14px; }
   .corner { width: 52px; height: 52px; }
   .c-tl, .c-tr { top: 8px; } .c-bl, .c-br { bottom: 8px; }
   .c-tl, .c-bl { left: 8px; } .c-tr, .c-br { right: 8px; }
   .seal { width: 60px; height: 60px; right: 22px; top: -18px; }
-  [data-room="pergaminho"] .body { font-size: 19px; }
-  [data-room="pergaminho"] .tb-room { font-size: 11px; }
+  body[data-room="pergaminho"] .body { font-size: 19px; }
+  body[data-room="pergaminho"] .tb-room { font-size: 11px; }
   .scene-p .candle, .scene-p .inkwell { display: none; }
 }
 
-/* Cores de ação, dock e meta */
-body[data-room="pergaminho"] { --accent: #e7c27d; --accent-ink: #2a180d; --ok: #9cc47a; }
-[data-room="pergaminho"] .tb-copy { font-family: "EB Garamond", serif; font-size: 15px; box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 2px 0 #7a5420; }
-[data-room="pergaminho"] .dock {
-  color: #ecd3a0;
-  background: linear-gradient(#2a180d, #1f120a);
-  border: 1px solid #8a6326;
-  box-shadow: 0 10px 30px rgba(0,0,0,.55), inset 0 1px 0 rgba(231,194,125,.15);
-  font-family: "EB Garamond", serif; font-size: 15px;
+/* ==========================================================
+   Pergaminho · interface
+   ========================================================== */
+body[data-room="pergaminho"] {
+  --accent: #e7c27d; --accent-ink: #2a180d; --ok: #9cc47a;
+  --pop-accent: #8e1f1a; --pop-accent-ink: #f6e7c4;
 }
-[data-room="pergaminho"] .dock.goal-done { box-shadow: 0 0 0 2px var(--ok), 0 10px 30px rgba(0,0,0,.55); }
-[data-room="pergaminho"] .goal { font-family: "EB Garamond", serif; font-size: 15px; }
-[data-room="pergaminho"] .pop-goal, [data-room="pergaminho"] .pop-export { font-family: "EB Garamond", serif; }
+
+/* Menu: correia de couro costurada, com rebites de latão */
+body[data-room="pergaminho"] .topbar {
+  padding: 0 30px;
+  color: #ecd3a0; font-family: "EB Garamond", serif;
+  background:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='l'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .1  0 0 0 0 .05  0 0 0 0 .02  0 0 0 .5 0'/></filter><rect width='100%' height='100%' filter='url(%23l)'/></svg>"),
+    linear-gradient(#422817, #2c190d 55%, #1f1108);
+  border-bottom: 2px solid #120a05;
+  box-shadow: 0 8px 22px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,220,170,.14);
+}
+body[data-room="pergaminho"] .topbar::before {   /* costura */
+  content: ""; position: absolute; inset: 5px 12px; pointer-events: none;
+  border-top: 1.5px dashed rgba(231,194,125,.38);
+  border-bottom: 1.5px dashed rgba(231,194,125,.38);
+}
+body[data-room="pergaminho"] .topbar::after {    /* rebites */
+  content: ""; position: absolute; left: 10px; right: 10px; top: 50%; height: 12px; transform: translateY(-50%);
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 6px 6px, #fbe3a6 0 1.5px, #c99a45 2.5px, #6d4c1c 5px, transparent 6px) left / 12px 12px no-repeat,
+    radial-gradient(circle at 6px 6px, #fbe3a6 0 1.5px, #c99a45 2.5px, #6d4c1c 5px, transparent 6px) right / 12px 12px no-repeat;
+}
+body[data-room="pergaminho"] .tb-home { font-family: "IM Fell English SC", serif; font-size: 22px; font-weight: 400; color: #f3d9a6; }
+body[data-room="pergaminho"] .tb-home svg { color: #e7c27d; }
+body[data-room="pergaminho"] .tb-room { color: #e0c48d; font-size: 17px; font-variant: small-caps; letter-spacing: .03em; opacity: .85; }
+body[data-room="pergaminho"] .tb-room:hover { opacity: 1; }
+body[data-room="pergaminho"] .tb-medal {      /* moeda de latão */
+  border-radius: 50%; color: #3a240f;
+  background: radial-gradient(circle at 35% 30%, #fbe3a6, #c99a45 50%, #6d4c1c 100%);
+  box-shadow: inset 0 1px 1px rgba(255,255,255,.55), inset 0 -2px 3px rgba(0,0,0,.35), 0 0 0 1px #3a240f, 0 2px 4px rgba(0,0,0,.6);
+  transition: transform .3s var(--ease), border-radius .3s;
+}
+body[data-room="pergaminho"] .tb-room[aria-current="page"] { color: #fbe3a6; opacity: 1; }
+body[data-room="pergaminho"] .tb-room[aria-current="page"] .tb-medal {   /* lacre de cera */
+  color: #ffd9cf;
+  border-radius: 46% 54% 50% 50% / 52% 46% 54% 48%;
+  background: radial-gradient(circle at 38% 32%, #d8463d, #9b2420 55%, #5e0e0c);
+  box-shadow: inset 0 1px 2px rgba(255,190,180,.5), inset 0 -3px 4px rgba(0,0,0,.4), 0 0 0 3px rgba(155,36,32,.35), 0 3px 6px rgba(0,0,0,.6);
+  transform: scale(1.1) rotate(-8deg);
+}
+body[data-room="pergaminho"] .tb-btn { color: #ecd3a0; border-radius: 6px; font-size: 15px; }
+body[data-room="pergaminho"] .tb-btn:hover { background: rgba(231,194,125,.12); }
+body[data-room="pergaminho"] .tb-copy {           /* placa de latão */
+  color: #3a240f; font-size: 16px; font-variant: small-caps; letter-spacing: .04em;
+  border-radius: 4px;
+  background:
+    radial-gradient(circle 2.5px at 7px 50%, #6d4c1c 70%, transparent 80%),
+    radial-gradient(circle 2.5px at calc(100% - 7px) 50%, #6d4c1c 70%, transparent 80%),
+    linear-gradient(#f6dc9f, #d0a356 55%, #a87d34);
+  box-shadow: inset 0 1px 0 rgba(255,250,230,.75), inset 0 -2px 0 rgba(90,60,20,.45), 0 2px 0 #3a240f, 0 5px 12px rgba(0,0,0,.45);
+  text-shadow: 0 1px 0 rgba(255,240,200,.6);
+  padding: 7px 20px;
+}
+body[data-room="pergaminho"] .tb-copy:hover { background-color: transparent; filter: brightness(1.07); }
+body[data-room="pergaminho"] .tb-copy.is-done { color: #2f5d1e; }
+body[data-room="pergaminho"] .tb-status { font-style: italic; color: #c9ad7a; }
+
+/* Janelas: bilhete de pergaminho */
+body[data-room="pergaminho"] .popover {
+  color: #3a2210; font-family: "EB Garamond", serif; font-size: 16px;
+  filter: drop-shadow(0 14px 22px rgba(0,0,0,.6));
+}
+body[data-room="pergaminho"] .popover::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .36  0 0 0 0 .22  0 0 0 0 .07  0 0 0 .35 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),
+    radial-gradient(ellipse 70% 60% at 50% 45%, #f3e2b6, #e2c58a 80%, #c9a25e);
+  box-shadow: inset 0 0 30px rgba(110,58,12,.5);
+  filter: url(#f-rough);
+}
+body[data-room="pergaminho"] .pop-head { margin: 0 14px; padding: 14px 0 8px; border-bottom: 1px solid rgba(110,64,22,.35); }
+body[data-room="pergaminho"] .pop-title { font-family: "IM Fell English SC", serif; font-size: 19px; letter-spacing: .02em; text-transform: none; color: #4a2a10; }
+body[data-room="pergaminho"] .pop-x { color: #6b1a12; font-size: 22px; }
+body[data-room="pergaminho"] .pop-item { background: rgba(110,64,22,.08); border: 1px dashed rgba(110,64,22,.4); border-radius: 3px; }
+body[data-room="pergaminho"] .pop-item:hover { border-color: #8e1f1a; background: rgba(142,31,26,.06); }
+body[data-room="pergaminho"] .pop-item b { font-family: "IM Fell English SC", serif; font-size: 19px; color: #6b1a12; }
+body[data-room="pergaminho"] .pop-item span { font-size: 14px; font-style: italic; }
+body[data-room="pergaminho"] .seg { background: rgba(110,64,22,.12); border-radius: 4px; }
+body[data-room="pergaminho"] .seg span { font-size: 15px; border-radius: 3px; }
+body[data-room="pergaminho"] .pop-main { border-radius: 4px; font-size: 15px; box-shadow: inset 0 1px 0 rgba(255,180,170,.4), 0 2px 0 #4a0c0a; }
+body[data-room="pergaminho"] .pop-ghost { border-radius: 4px; font-size: 15px; border-color: rgba(110,64,22,.5); }
+body[data-room="pergaminho"] .pop-row input[type="number"] { border-radius: 3px; background: rgba(255,250,235,.55); border-color: rgba(110,64,22,.5); font-size: 16px; }
+body[data-room="pergaminho"] .goal-quick button { border-radius: 3px; font-size: 14px; border-color: rgba(110,64,22,.45); }
+body[data-room="pergaminho"] .switch-ui { background: rgba(110,64,22,.3); }
+body[data-room="pergaminho"] .pop-note { font-style: italic; font-size: 14px; }
+
+/* Rodapé: fita de pergaminho com vela da meta */
+body[data-room="pergaminho"] .dock {
+  color: #3a2210; font-family: "EB Garamond", serif; font-size: 16px;
+  padding: 6px 34px 6px 38px;
+  filter: drop-shadow(0 10px 16px rgba(0,0,0,.6));
+}
+body[data-room="pergaminho"] .dock::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background:
+    linear-gradient(rgba(110,64,22,.35), transparent 3px, transparent calc(100% - 3px), rgba(110,64,22,.35)),
+    radial-gradient(ellipse 70% 120% at 50% 50%, #f3e2b6, #dcbd80);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 18px) 50%, 100% 100%, 0 100%, 18px 50%);
+}
+body[data-room="pergaminho"] .stats { gap: 12px; }
+body[data-room="pergaminho"] .st + .st::before { content: "❦"; color: #8e1f1a; opacity: .7; font-size: 13px; margin-right: 7px; }
+body[data-room="pergaminho"] .st b { font-weight: 600; color: #2a180d; }
+body[data-room="pergaminho"] .st em { font-style: italic; }
+body[data-room="pergaminho"] .goal { color: #4a2a10; font-size: 16px; padding-left: 10px; border-left: 1px solid rgba(110,64,22,.35); }
+body[data-room="pergaminho"] .goal-candle { display: block; position: relative; width: 16px; height: 34px; }
+.gc-plate { position: absolute; left: 0; bottom: 0; width: 16px; height: 5px; border-radius: 50%; background: radial-gradient(#a98447, #6d4c1c); }
+.gc-wax {
+  position: absolute; left: 4px; bottom: 3px; width: 8px;
+  height: calc(22px - 18px * var(--pct));
+  background: linear-gradient(90deg, #d9c9a3, #f6eedb 45%, #bfae86);
+  border-radius: 2px 2px 1px 1px;
+  transition: height .5s var(--ease);
+}
+.gc-wax::before { content: ""; position: absolute; left: -1px; top: 0; width: 4px; height: 6px; border-radius: 0 0 3px 3px; background: #f6eedb; }
+.gc-flame {
+  position: absolute; left: 2px; width: 12px; height: 16px;
+  bottom: calc(23px - 18px * var(--pct));
+  transform-origin: 50% 100%; animation: flame 2.2s ease-in-out infinite;
+  transition: bottom .5s var(--ease);
+  filter: drop-shadow(0 0 4px rgba(255,170,60,.9));
+}
+.no-goal .gc-flame { opacity: .35; filter: none; }
+body[data-room="pergaminho"] .dock.goal-done .goal-text { color: #2f5d1e; }
+body[data-room="pergaminho"] .dock.goal-done .gc-flame { filter: drop-shadow(0 0 8px rgba(255,200,90,1)); }
+body[data-room="pergaminho"] .pop-goal { font-size: 16px; }
+
+@media (max-width: 760px) {
+  body[data-room="pergaminho"] .topbar { padding: 0 20px; }
+  body[data-room="pergaminho"] .topbar::before { inset: 4px 8px; }
+  body[data-room="pergaminho"] .tb-room { font-size: 11px; }
+  body[data-room="pergaminho"] .tb-copy { padding: 7px 10px; }
+  body[data-room="pergaminho"] .dock { font-size: 14px; padding: 4px 26px 4px 28px; }
+  body[data-room="pergaminho"] .st + .st::before { margin-right: 4px; font-size: 11px; }
+  body[data-room="pergaminho"] .st em[data-short]::after { font-size: 13px; }
+  body[data-room="pergaminho"] .stats { gap: 6px; }
+}

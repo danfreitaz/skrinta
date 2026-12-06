@@ -6,7 +6,7 @@
   <title>Skrinta · escrita imersiva</title>
   <meta name="description" content="Skrinta: escolha uma sala e escreva com imersão. O visual e o som mudam; o seu texto, não.">
   <meta name="theme-color" content="#120f14">
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" id="favicon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=IBM+Plex+Mono:wght@400;500&family=IM+Fell+English+SC&family=Inter:wght@400;500;600&family=Orbitron:wght@500;700&family=Share+Tech+Mono&family=VT323&display=swap" rel="stylesheet">
@@ -122,6 +122,78 @@
     <path d="M5 12h13M13 6.5 18.5 12 13 17.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
   </symbol>
 
+
+  <!-- Ícones temáticos do Pergaminho -->
+  <symbol id="p-copy" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M8.5 3.5h8l3 3V16a1.5 1.5 0 0 1-1.5 1.5"/>
+      <path d="M4.5 7.5h9l2.5 2.5v10a1 1 0 0 1-1 1H5.5a1 1 0 0 1-1-1z" fill="currentColor" fill-opacity=".16"/>
+      <path d="M7 12.5h6M7 15h6M7 17.5h3"/>
+    </g>
+    <circle cx="13" cy="18" r="2.2" fill="#9b2420"/>
+  </symbol>
+  <symbol id="p-download" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+      <rect x="4.5" y="2.5" width="14" height="4.5" rx="2.25" fill="currentColor" fill-opacity=".16"/>
+      <path d="M6.5 7v11a3 3 0 0 0 3 3h9.5"/><path d="M16.5 7v10.5"/>
+      <path d="M19 21a2 2 0 0 0 0-4h-3"/>
+      <path d="M11.5 9.5v6M9 13l2.5 2.5L14 13"/>
+    </g>
+  </symbol>
+  <symbol id="p-sliders" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor">
+      <circle cx="12" cy="12" r="8" stroke-width="3.2" stroke-dasharray="2.3 1.89"/>
+      <circle cx="12" cy="12" r="5.8" stroke-width="1.6" fill="currentColor" fill-opacity=".16"/>
+      <circle cx="12" cy="12" r="2" stroke-width="1.6"/>
+    </g>
+  </symbol>
+  <symbol id="p-sound" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.6 2.2H4.4z" fill="currentColor" fill-opacity=".16"/>
+      <path d="M10 21a2 2 0 0 0 4 0M12 5V3"/>
+      <path d="M20.5 6.5c.8 1 1.2 2.2 1.2 3.5M3.5 6.5c-.8 1-1.2 2.2-1.2 3.5"/>
+    </g>
+  </symbol>
+  <symbol id="p-mute" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.6 2.2H4.4z" fill="currentColor" fill-opacity=".16"/>
+      <path d="M10 21a2 2 0 0 0 4 0M12 5V3M3.5 3.5l17 17"/>
+    </g>
+  </symbol>
+
+  <!-- Ícones temáticos do Retrô (pixel art) -->
+  <symbol id="r-copy" viewBox="0 0 16 16" shape-rendering="crispEdges">
+    <rect x="1" y="1" width="9" height="11" fill="#000"/><rect x="2" y="2" width="7" height="9" fill="#fff"/>
+    <rect x="3" y="4" width="5" height="1" fill="#808080"/><rect x="3" y="6" width="5" height="1" fill="#808080"/>
+    <rect x="6" y="5" width="9" height="11" fill="#000"/><rect x="7" y="6" width="7" height="9" fill="#fff"/>
+    <rect x="8" y="8" width="5" height="1" fill="#000080"/><rect x="8" y="10" width="5" height="1" fill="#000080"/><rect x="8" y="12" width="3" height="1" fill="#000080"/>
+  </symbol>
+  <symbol id="r-download" viewBox="0 0 16 16" shape-rendering="crispEdges">
+    <rect x="1" y="1" width="14" height="14" fill="#000"/><rect x="2" y="2" width="12" height="12" fill="#2a2aa8"/>
+    <rect x="4" y="2" width="8" height="5" fill="#d4d4d4"/><rect x="9" y="3" width="2" height="3" fill="#2a2aa8"/>
+    <rect x="3" y="9" width="10" height="5" fill="#fff"/>
+    <rect x="4" y="10" width="8" height="1" fill="#a0a0a0"/><rect x="4" y="12" width="6" height="1" fill="#a0a0a0"/>
+  </symbol>
+  <symbol id="r-sliders" viewBox="0 0 16 16" shape-rendering="crispEdges">
+    <rect x="1" y="2" width="14" height="12" fill="#000"/><rect x="2" y="3" width="12" height="10" fill="#d4d4d4"/>
+    <rect x="3" y="5" width="10" height="1" fill="#404040"/><rect x="5" y="4" width="2" height="3" fill="#000080"/>
+    <rect x="3" y="10" width="10" height="1" fill="#404040"/><rect x="9" y="9" width="2" height="3" fill="#008000"/>
+  </symbol>
+  <symbol id="r-sound" viewBox="0 0 16 16" shape-rendering="crispEdges">
+    <rect x="2" y="6" width="3" height="4" fill="#000"/><rect x="5" y="4" width="2" height="8" fill="#000"/><rect x="7" y="2" width="2" height="12" fill="#000"/>
+    <rect x="11" y="6" width="1" height="4" fill="#000080"/><rect x="13" y="4" width="1" height="8" fill="#000080"/>
+  </symbol>
+  <symbol id="r-mute" viewBox="0 0 16 16" shape-rendering="crispEdges">
+    <rect x="2" y="6" width="3" height="4" fill="#000"/><rect x="5" y="4" width="2" height="8" fill="#000"/><rect x="7" y="2" width="2" height="12" fill="#000"/>
+    <path d="M10 5h2v2h-2zM12 7h2v2h-2zM14 9h1v2h-1zM14 5h1v2h-1zM10 9h2v2h-2z" fill="#c00000"/>
+  </symbol>
+
+  <!-- Vela da meta (Pergaminho) -->
+  <symbol id="o-goal-candle" viewBox="0 0 12 18">
+    <path d="M6 0C4 4 1.5 6.5 1.5 10.5a4.5 4.5 0 0 0 9 0C10.5 6.5 8 4 6 0z" fill="url(#g-flame)"/>
+    <path d="M6 9c-1 1.6-1.6 2.6-1.6 3.8a1.6 1.6 0 0 0 3.2 0C7.6 11.6 7 10.6 6 9z" fill="#9fd3ff" opacity=".6"/>
+  </symbol>
+
   <!-- Ornamentos do Pergaminho -->
   <symbol id="o-corner" viewBox="0 0 120 120">
     <g fill="none" stroke="currentColor" stroke-linecap="round">
@@ -189,85 +261,94 @@
 
 <!-- ======================= HOME ======================= -->
 <section class="home" id="home" aria-labelledby="home-title">
-  <div class="home-bg" aria-hidden="true"></div>
+  <div class="home-bg" aria-hidden="true">
+    <div class="hb-glow g1"></div><div class="hb-glow g2"></div><div class="hb-glow g3"></div>
+    <div class="hb-dust"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+
   <header class="home-head">
     <div class="brand">
-      <svg class="brand-mark"><use href="#i-logo"/></svg>
+      <svg class="brand-mark" aria-hidden="true"><use href="#i-logo"/></svg>
       <h1 id="home-title">Skrinta</h1>
     </div>
-    <p class="tagline">Escolha a sala. <em>A história é sua.</em></p>
-    <p class="sub">O ambiente muda o visual e o som da escrita. O seu texto continua o mesmo, de sala em sala.</p>
+    <p class="tagline">Atravesse um portal. <em>A história é sua.</em></p>
+    <p class="sub">Cada sala muda o visual e o som da escrita. Seu texto atravessa com você, intacto.</p>
   </header>
 
   <a class="resume" id="resume" href="#/pergaminho" hidden>
-    <span class="resume-label">Continuar escrevendo</span>
-    <strong class="resume-title" id="resumeTitle">Sem título</strong>
-    <span class="resume-meta" id="resumeMeta"></span>
-    <svg class="resume-arrow"><use href="#i-arrow"/></svg>
+    <svg class="resume-ico" aria-hidden="true"><use href="#i-logo"/></svg>
+    <span class="resume-txt">
+      <span class="resume-label">Continuar escrevendo</span>
+      <strong class="resume-title" id="resumeTitle">Sem título</strong>
+      <span class="resume-meta" id="resumeMeta"></span>
+    </span>
+    <svg class="resume-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
   </a>
 
-  <div class="rooms-grid">
-    <a class="room-card card-p" href="#/pergaminho">
-      <div class="preview pv-p" aria-hidden="true">
-        <div class="pv-sheet">
-          <svg class="pv-corner tl"><use href="#o-corner"/></svg>
-          <svg class="pv-corner br"><use href="#o-corner"/></svg>
-          <i class="pv-title"></i><svg class="pv-div"><use href="#o-divider"/></svg>
-          <i></i><i></i><i class="s"></i><i></i><i class="xs"></i>
-        </div>
-        <svg class="pv-candle"><use href="#o-candle"/></svg>
-      </div>
-      <div class="card-body">
-        <svg class="card-icon"><use href="#i-pergaminho"/></svg>
-        <div>
-          <h2>Pergaminho</h2>
-          <p>Couro, cera e luz de vela. Escreva como um cronista do reino.</p>
-          <span class="card-sound">Som: pena riscando o papel</span>
-        </div>
-      </div>
-      <span class="card-go">Entrar <svg><use href="#i-arrow"/></svg></span>
-    </a>
-
-    <a class="room-card card-o" href="#/orbita">
-      <div class="preview pv-o" aria-hidden="true">
-        <div class="pv-planet"></div>
-        <div class="pv-holo">
-          <b>◉ ÓRBITA-7 // REGISTRO</b>
-          <i class="pv-title"></i><i></i><i></i><i class="s"></i><i></i>
-          <span class="pv-sweep"></span>
-        </div>
-      </div>
-      <div class="card-body">
-        <svg class="card-icon"><use href="#i-orbita"/></svg>
-        <div>
-          <h2>Órbita</h2>
-          <p>Tela holográfica em órbita baixa, com neon e pulsos de luz.</p>
-          <span class="card-sound">Som: pulsos e cliques digitais</span>
-        </div>
-      </div>
-      <span class="card-go">Entrar <svg><use href="#i-arrow"/></svg></span>
-    </a>
-
-    <a class="room-card card-r" href="#/retro">
-      <div class="preview pv-r" aria-hidden="true">
-        <div class="pv-monitor">
-          <div class="pv-screen">
-            <b>C:\TEXTOS&gt; EDIT</b>
-            <i class="pv-title"></i><i></i><i class="s"></i><i></i>
-            <span class="pv-cursor"></span>
+  <div class="portals" id="portals">
+    <!-- Pergaminho: arco de pedra -->
+    <a class="portal portal-p" href="#/pergaminho">
+      <div class="portal-frame" aria-hidden="true">
+        <div class="portal-view pv-p">
+          <div class="pv-glow"></div>
+          <div class="pv-sheet">
+            <svg class="pv-corner tl"><use href="#o-corner"/></svg>
+            <svg class="pv-corner br"><use href="#o-corner"/></svg>
+            <i class="pv-title"></i><svg class="pv-div"><use href="#o-divider"/></svg>
+            <i></i><i></i><i class="s"></i><i></i><i></i><i class="xs"></i>
+            <svg class="pv-seal"><use href="#o-seal"/></svg>
           </div>
-          <div class="pv-chin"><span class="pv-led"></span></div>
+          <svg class="pv-candle"><use href="#o-candle"/></svg>
         </div>
+        <span class="keystone"></span>
       </div>
-      <div class="card-body">
-        <svg class="card-icon"><use href="#i-retro"/></svg>
-        <div>
-          <h2>Retrô</h2>
-          <p>Monitor de tubo dos anos 90, fósforo verde e linhas de varredura.</p>
-          <span class="card-sound">Som: teclado mecânico da época</span>
+      <div class="plaque">
+        <svg class="plaque-icon" aria-hidden="true"><use href="#i-pergaminho"/></svg>
+        <h2>Pergaminho</h2>
+        <p>Couro, cera e luz de vela. Escreva como um cronista do reino.</p>
+        <span class="plaque-sound">♪ pena riscando o papel</span>
+      </div>
+    </a>
+
+    <!-- Órbita: escotilha -->
+    <a class="portal portal-o" href="#/orbita">
+      <div class="portal-frame" aria-hidden="true">
+        <div class="portal-view pv-o">
+          <div class="pv-stars"></div>
+          <div class="pv-planet"></div>
+          <div class="pv-holo">
+            <b>◉ ÓRBITA-7 // REGISTRO</b>
+            <i class="pv-title"></i><i></i><i></i><i class="s"></i><i></i><i class="xs"></i>
+            <span class="pv-sweep"></span>
+          </div>
         </div>
+        <span class="hatch-bolt b1"></span><span class="hatch-bolt b2"></span><span class="hatch-bolt b3"></span><span class="hatch-bolt b4"></span>
       </div>
-      <span class="card-go">Entrar <svg><use href="#i-arrow"/></svg></span>
+      <div class="plaque">
+        <svg class="plaque-icon" aria-hidden="true"><use href="#i-orbita"/></svg>
+        <h2>Órbita</h2>
+        <p>Painel holográfico em órbita baixa, com neon e pulsos de luz.</p>
+        <span class="plaque-sound">♪ pulsos e bipes digitais</span>
+      </div>
+    </a>
+
+    <!-- Retrô: monitor -->
+    <a class="portal portal-r" href="#/retro">
+      <div class="portal-frame" aria-hidden="true">
+        <div class="portal-view pv-r">
+          <b>SKRINTA-DOS 1.0</b>
+          <b>C:\TEXTOS&gt; EDIT</b>
+          <i class="pv-title"></i><i></i><i class="s"></i><i></i><i></i><i class="xs"></i>
+          <span class="pv-cursor"></span>
+        </div>
+        <span class="pv-chin"><span class="pv-badge">Skrinta 95</span><span class="pv-led"></span></span>
+      </div>
+      <div class="plaque">
+        <svg class="plaque-icon" aria-hidden="true"><use href="#i-retro"/></svg>
+        <h2>Retrô</h2>
+        <p>Monitor de tubo dos anos 90, fósforo verde e linhas de varredura.</p>
+        <span class="plaque-sound">♪ teclado mecânico da época</span>
+      </div>
     </a>
   </div>
 
@@ -277,7 +358,7 @@
       <span class="switch-ui" aria-hidden="true"></span>
       Reduzir movimento
     </label>
-    <span class="dot" aria-hidden="true">·</span>
+    <span class="dot" aria-hidden="true">✦</span>
     <span>Seu texto fica salvo neste navegador. Sem login.</span>
   </footer>
 </section>
@@ -318,56 +399,64 @@
 
   <!-- Menu superior -->
   <header class="topbar" id="topbar">
-    <a class="tb-home" href="#/" title="Voltar ao início">
+    <a class="tb-home" href="#/" title="Voltar aos portais">
       <svg><use href="#i-logo"/></svg><span>Skrinta</span>
     </a>
     <nav class="tb-rooms" aria-label="Trocar de sala">
-      <a class="tb-room" href="#/pergaminho" data-room="pergaminho"><svg><use href="#i-pergaminho"/></svg><span>Pergaminho</span></a>
-      <a class="tb-room" href="#/orbita" data-room="orbita"><svg><use href="#i-orbita"/></svg><span>Órbita</span></a>
-      <a class="tb-room" href="#/retro" data-room="retro"><svg><use href="#i-retro"/></svg><span>Retrô</span></a>
+      <a class="tb-room" href="#/pergaminho" data-room="pergaminho"><span class="tb-medal"><svg><use href="#i-pergaminho"/></svg></span><span class="tb-name">Pergaminho</span></a>
+      <a class="tb-room" href="#/orbita" data-room="orbita"><span class="tb-medal"><svg><use href="#i-orbita"/></svg></span><span class="tb-name">Órbita</span></a>
+      <a class="tb-room" href="#/retro" data-room="retro"><span class="tb-medal"><svg><use href="#i-retro"/></svg></span><span class="tb-name">Retrô</span></a>
     </nav>
     <div class="tb-tools">
       <span class="tb-status" id="status" aria-live="polite"></span>
       <button class="tb-btn tb-copy" id="btnCopy" type="button" title="Copiar título e texto">
-        <svg><use href="#i-copy"/></svg><span class="tb-label" id="copyLabel">Copiar</span>
+        <svg><use data-icon="copy" href="#i-copy"/></svg><span class="tb-label" id="copyLabel">Copiar</span>
       </button>
-      <button class="tb-btn" id="btnExport" type="button" data-pop="exportMenu" aria-expanded="false" aria-controls="exportMenu" title="Exportar">
-        <svg><use href="#i-download"/></svg><span class="tb-label">Exportar</span>
+      <button class="tb-btn tb-export" id="btnExport" type="button" data-pop="exportMenu" aria-expanded="false" aria-controls="exportMenu" title="Exportar">
+        <svg><use data-icon="download" href="#i-download"/></svg><span class="tb-label">Exportar</span>
       </button>
-      <button class="tb-btn tb-sound" id="btnSound" type="button" aria-pressed="true" title="Som ligado">
-        <svg class="ico-on"><use href="#i-sound"/></svg><svg class="ico-off"><use href="#i-mute"/></svg><span class="tb-label">Som</span>
-      </button>
-      <button class="tb-btn" id="btnSettings" type="button" data-pop="settings" aria-expanded="false" aria-controls="settings" title="Ajustes">
-        <svg><use href="#i-sliders"/></svg><span class="tb-label">Ajustes</span>
-      </button>
+      <span class="tray">
+        <button class="tb-btn tb-sound" id="btnSound" type="button" aria-pressed="true" title="Som ligado">
+          <svg><use data-icon="sound" href="#i-sound"/></svg><span class="tb-label">Som</span>
+        </button>
+        <button class="tb-btn tb-settings" id="btnSettings" type="button" data-pop="settings" aria-expanded="false" aria-controls="settings" title="Ajustes">
+          <svg><use data-icon="sliders" href="#i-sliders"/></svg><span class="tb-label">Ajustes</span>
+        </button>
+        <span class="tb-clock" data-clock aria-hidden="true">00:00</span>
+      </span>
     </div>
 
     <div class="popover pop-export" id="exportMenu" hidden>
-      <span class="pop-title">Exportar como</span>
-      <button class="pop-item" type="button" data-export="txt">
-        <b>.txt</b><span>Texto simples, abre em qualquer lugar</span>
-      </button>
-      <button class="pop-item" type="button" data-export="md">
-        <b>.md</b><span>Markdown, com o título como cabeçalho</span>
-      </button>
+      <div class="pop-head"><span class="pop-title">Exportar como</span><button class="pop-x" type="button" aria-label="Fechar">×</button></div>
+      <div class="pop-body">
+        <button class="pop-item" type="button" data-export="txt">
+          <b>.txt</b><span>Texto simples, abre em qualquer lugar</span>
+        </button>
+        <button class="pop-item" type="button" data-export="md">
+          <b>.md</b><span>Markdown, com o título como cabeçalho</span>
+        </button>
+      </div>
     </div>
 
-    <div class="popover" id="settings" hidden>
-      <label class="pop-row switch">
-        <input type="checkbox" id="soundSwitch">
-        <span class="switch-ui" aria-hidden="true"></span>
-        Som das teclas
-      </label>
-      <label class="pop-row">
-        <span>Volume</span>
-        <input type="range" id="volume" min="0" max="1" step="0.05">
-      </label>
-      <label class="pop-row switch">
-        <input type="checkbox" class="js-motion">
-        <span class="switch-ui" aria-hidden="true"></span>
-        Reduzir movimento
-      </label>
-      <p class="pop-note">Cada sala tem a própria família de sons. Espaço e Enter soam diferente.</p>
+    <div class="popover pop-settings" id="settings" hidden>
+      <div class="pop-head"><span class="pop-title">Ajustes</span><button class="pop-x" type="button" aria-label="Fechar">×</button></div>
+      <div class="pop-body">
+        <label class="pop-row switch">
+          <input type="checkbox" id="soundSwitch">
+          <span class="switch-ui" aria-hidden="true"></span>
+          Som das teclas
+        </label>
+        <label class="pop-row">
+          <span>Volume</span>
+          <input type="range" id="volume" min="0" max="1" step="0.05">
+        </label>
+        <label class="pop-row switch">
+          <input type="checkbox" class="js-motion">
+          <span class="switch-ui" aria-hidden="true"></span>
+          Reduzir movimento
+        </label>
+        <p class="pop-note">Cada sala tem a própria família de sons. Espaço e Enter soam diferente.</p>
+      </div>
     </div>
   </header>
 
@@ -415,37 +504,46 @@
   <!-- Estatísticas e meta -->
   <div class="dock" id="dock">
     <div class="stats" aria-live="off">
-      <span class="st"><b id="stWords">0</b> <em data-full="palavras" data-short="pal.">palavras</em></span>
-      <span class="st"><b id="stChars">0</b> <em data-full="caracteres" data-short="car.">caracteres</em></span>
-      <span class="st"><b id="stNoSp">0</b> <em data-full="sem espaço" data-short="s/ esp.">sem espaço</em></span>
+      <span class="st"><b id="stWords">0</b> <em data-short="pal.">palavras</em></span>
+      <span class="st"><b id="stChars">0</b> <em data-short="car.">caracteres</em></span>
+      <span class="st"><b id="stNoSp">0</b> <em data-short="s/ esp.">sem espaço</em></span>
       <span class="st st-extra"><b id="stParas">0</b> <em>parágrafos</em></span>
       <span class="st st-extra"><b id="stRead">0 min</b> <em>de leitura</em></span>
     </div>
     <button class="goal" id="btnGoal" type="button" data-pop="goalPop" aria-expanded="false" aria-controls="goalPop">
       <svg class="goal-ring" viewBox="0 0 36 36" aria-hidden="true">
         <circle class="goal-track" cx="18" cy="18" r="15"/>
+        <circle class="goal-spin" cx="18" cy="18" r="11" pathLength="100" stroke-dasharray="6 6.5"/>
         <circle class="goal-fill" id="goalFill" cx="18" cy="18" r="15" pathLength="100" stroke-dasharray="0 100"/>
       </svg>
+      <span class="goal-candle" aria-hidden="true">
+        <svg class="gc-flame"><use href="#o-goal-candle"/></svg>
+        <span class="gc-wax"></span>
+        <span class="gc-plate"></span>
+      </span>
+      <span class="goal-blocks" aria-hidden="true"><i></i></span>
       <span class="goal-text" id="goalLabel">Meta</span>
     </button>
 
     <div class="popover pop-goal" id="goalPop" hidden>
-      <span class="pop-title">Meta da escrita</span>
-      <div class="seg" role="radiogroup" aria-label="Medir por">
-        <label><input type="radio" name="goalType" value="words" checked><span>Palavras</span></label>
-        <label><input type="radio" name="goalType" value="chars"><span>Caracteres</span></label>
-        <label><input type="radio" name="goalType" value="nospace"><span>Sem espaço</span></label>
+      <div class="pop-head"><span class="pop-title">Meta da escrita</span><button class="pop-x" type="button" aria-label="Fechar">×</button></div>
+      <div class="pop-body">
+        <div class="seg" role="radiogroup" aria-label="Medir por">
+          <label><input type="radio" name="goalType" value="words" checked><span>Palavras</span></label>
+          <label><input type="radio" name="goalType" value="chars"><span>Caracteres</span></label>
+          <label><input type="radio" name="goalType" value="nospace"><span>Sem espaço</span></label>
+        </div>
+        <label class="pop-row">
+          <span>Quantidade</span>
+          <input type="number" id="goalTarget" min="1" step="1" inputmode="numeric" placeholder="ex.: 1000">
+        </label>
+        <div class="goal-quick" id="goalQuick"></div>
+        <div class="pop-actions">
+          <button type="button" class="pop-ghost" id="goalClear">Remover</button>
+          <button type="button" class="pop-main" id="goalSave">Definir meta</button>
+        </div>
+        <p class="pop-note" id="goalNote">Conta só o texto, sem o título.</p>
       </div>
-      <label class="pop-row">
-        <span>Quantidade</span>
-        <input type="number" id="goalTarget" min="1" step="1" inputmode="numeric" placeholder="ex.: 1000">
-      </label>
-      <div class="goal-quick" id="goalQuick"></div>
-      <div class="pop-actions">
-        <button type="button" class="pop-ghost" id="goalClear">Remover meta</button>
-        <button type="button" class="pop-main" id="goalSave">Definir meta</button>
-      </div>
-      <p class="pop-note" id="goalNote">Conta só o texto, sem o título.</p>
     </div>
   </div>
 

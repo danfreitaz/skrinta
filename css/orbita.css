@@ -89,8 +89,8 @@ body[data-room="orbita"] { background: #02040b; color: #c8fbff; }
 @keyframes bar { 50% { opacity: .35; } }
 
 /* Painel holográfico */
-[data-room="orbita"] .sheet { --sheet-w: 820px; padding: 86px 76px 64px; }
-[data-room="orbita"] .sheet-bg {
+body[data-room="orbita"] .sheet { --sheet-w: 820px; padding: 86px 76px 64px; }
+body[data-room="orbita"] .sheet-bg {
   background:
     linear-gradient(rgba(0,255,255,.035) 1px, transparent 1px) 0 0 / 100% 28px,
     linear-gradient(160deg, rgba(10,40,70,.62), rgba(4,14,30,.7));
@@ -130,37 +130,37 @@ body.key-pulse .beacon { transform: scale(1.5); transition-duration: .03s; }
   color: rgba(110,246,255,.75);
   display: flex !important; gap: 8px; align-items: center;
 }
-[data-room]:not([data-room="orbita"]) .holo-head { display: none !important; }
+body:not([data-room="orbita"]) .holo-head { display: none !important; }
 .holo-head .sep { opacity: .45; }
 .holo-time { margin-left: auto; opacity: .8; }
 .blink { animation: blink 1.2s steps(1) infinite; color: #ff4fd8; text-shadow: 0 0 8px #ff4fd8; }
 
-[data-room="orbita"] .title {
+body[data-room="orbita"] .title {
   font-family: "Orbitron", "Share Tech Mono", sans-serif; font-weight: 700;
   font-size: clamp(22px, 3.4vw, 32px);
   letter-spacing: .1em; text-transform: uppercase;
   color: #9ffbff;
   text-shadow: 0 0 10px rgba(0,240,255,.6);
 }
-[data-room="orbita"] .divider {
+body[data-room="orbita"] .divider {
   height: 2px; margin: 18px 0 30px;
   background: linear-gradient(90deg, #00f0ff, rgba(0,240,255,.25) 60%, transparent);
   box-shadow: 0 0 10px rgba(0,240,255,.6);
   position: relative;
 }
-[data-room="orbita"] .divider::after {
+body[data-room="orbita"] .divider::after {
   content: ""; position: absolute; left: 0; top: -4px; width: 40px; height: 10px;
   background: repeating-linear-gradient(90deg, #00f0ff 0 3px, transparent 3px 7px);
 }
-[data-room="orbita"] .body {
+body[data-room="orbita"] .body {
   font-family: "IBM Plex Mono", "Share Tech Mono", monospace;
   font-size: 17px; line-height: 1.85;
   color: #d4fcff;
   text-shadow: 0 0 6px rgba(0,220,255,.35);
   caret-color: #ff4fd8;
 }
-[data-room="orbita"] ::selection { background: rgba(255,79,216,.35); color: #fff; }
-[data-room="orbita"] .sheet-foot { font: 11px "Share Tech Mono", monospace; letter-spacing: .16em; color: #6ff6ff; text-transform: uppercase; }
+body[data-room="orbita"] ::selection { background: rgba(255,79,216,.35); color: #fff; }
+body[data-room="orbita"] .sheet-foot { font: 11px "Share Tech Mono", monospace; letter-spacing: .16em; color: #6ff6ff; text-transform: uppercase; }
 
 /* Efeitos de tela */
 .fx-o .scanlines {
@@ -174,50 +174,145 @@ body.key-pulse .beacon { transform: scale(1.5); transition-duration: .03s; }
 }
 @keyframes sweepv { to { transform: translateY(160vh); } }
 
-/* Menu: vidro com linha neon */
-[data-room="orbita"] .topbar {
-  color: #9ffbff;
-  background: rgba(3,10,22,.72);
-  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-  border-bottom: 1px solid rgba(0,240,255,.35);
-  box-shadow: 0 0 22px rgba(0,220,255,.15);
-  font-family: "Share Tech Mono", monospace; letter-spacing: .08em;
-}
-[data-room="orbita"] .tb-home { font-family: "Orbitron", sans-serif; letter-spacing: .14em; text-transform: uppercase; font-size: 14px; }
-[data-room="orbita"] .tb-room { text-transform: uppercase; font-size: 13px; letter-spacing: .12em; }
-[data-room="orbita"] .tb-room[aria-current="page"] {
-  color: #e9feff; background: rgba(0,240,255,.12);
-  box-shadow: inset 0 0 0 1px rgba(0,240,255,.55), 0 0 14px rgba(0,240,255,.3);
-  text-shadow: 0 0 8px #00f0ff;
-}
-[data-room="orbita"] .popover {
-  background: rgba(3,12,26,.92); border: 1px solid rgba(0,240,255,.45); color: #9ffbff;
-  box-shadow: 0 0 30px rgba(0,220,255,.2);
-  backdrop-filter: blur(10px);
-}
-
 @media (max-width: 1100px) { .hud { display: none; } }
 @media (max-width: 760px) {
-  [data-room="orbita"] .sheet { padding: 64px 22px 40px; }
+  body[data-room="orbita"] .sheet { padding: 64px 22px 40px; }
   .holo-head { left: 18px; right: 40px; top: 20px; font-size: 10px; letter-spacing: .12em; }
   .holo-head .sep, .holo-time { display: none; }
   .beacon { top: 22px; right: 18px; }
-  [data-room="orbita"] .body { font-size: 16px; }
-  [data-room="orbita"] .tb-room { font-size: 10px; letter-spacing: .06em; }
+  body[data-room="orbita"] .body { font-size: 16px; }
+  body[data-room="orbita"] .tb-room { font-size: 10px; letter-spacing: .06em; }
 }
 
-/* Cores de ação, dock e meta */
-body[data-room="orbita"] { --accent: #00f0ff; --accent-ink: #02121a; --ok: #ff4fd8; }
-[data-room="orbita"] .tb-copy { box-shadow: 0 0 16px rgba(0,240,255,.55); text-transform: uppercase; letter-spacing: .1em; font-size: 12px; }
-[data-room="orbita"] .dock {
-  color: #9ffbff;
-  background: rgba(3,12,26,.82);
-  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(0,240,255,.45);
-  box-shadow: 0 0 24px rgba(0,220,255,.22);
-  font-family: "Share Tech Mono", monospace; letter-spacing: .06em; text-transform: uppercase; font-size: 12px;
+/* ==========================================================
+   Órbita · interface
+   ========================================================== */
+body[data-room="orbita"] {
+  --accent: #00f0ff; --accent-ink: #02121a; --ok: #ff4fd8;
+  --pop-accent: #00f0ff; --pop-accent-ink: #02121a;
+  --chamfer: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
 }
-[data-room="orbita"] .dock.goal-done { box-shadow: 0 0 0 1px var(--ok), 0 0 30px rgba(255,79,216,.55); }
-[data-room="orbita"] .goal-fill { filter: drop-shadow(0 0 3px #00f0ff); }
-[data-room="orbita"] .goal { font-family: "Share Tech Mono", monospace; letter-spacing: .08em; font-size: 12px; }
-[data-room="orbita"] .pop-goal, [data-room="orbita"] .pop-export { font-family: "Share Tech Mono", monospace; letter-spacing: .04em; }
+
+/* Menu: console de nave */
+body[data-room="orbita"] .topbar {
+  color: #9ffbff; font-family: "Share Tech Mono", monospace; letter-spacing: .1em;
+  background: linear-gradient(rgba(2,5,12,.95), rgba(2,5,12,.72));
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+}
+body[data-room="orbita"] .topbar::after {   /* régua com marcações */
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 6px; pointer-events: none;
+  background:
+    linear-gradient(90deg, transparent, rgba(0,240,255,.8) 15%, rgba(0,240,255,.8) 85%, transparent) top / 100% 1px no-repeat,
+    repeating-linear-gradient(90deg, rgba(0,240,255,.55) 0 1px, transparent 1px 22px) bottom / 100% 4px no-repeat;
+  -webkit-mask: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent);
+          mask: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent);
+}
+body[data-room="orbita"] .tb-home { font-family: "Orbitron", sans-serif; font-size: 14px; letter-spacing: .24em; text-transform: uppercase; color: #e9feff; }
+body[data-room="orbita"] .tb-home svg { color: #00f0ff; filter: drop-shadow(0 0 6px #00f0ff); }
+body[data-room="orbita"] .tb-rooms {
+  padding: 5px 22px; gap: 4px;
+  background: linear-gradient(rgba(0,240,255,.1), rgba(0,240,255,.03));
+  clip-path: polygon(16px 0, calc(100% - 16px) 0, 100% 50%, calc(100% - 16px) 100%, 16px 100%, 0 50%);
+}
+body[data-room="orbita"] .tb-room {
+  padding: 3px 18px 3px 10px;
+  clip-path: polygon(9px 0, 100% 0, calc(100% - 9px) 100%, 0 100%);
+  font-size: 12px; letter-spacing: .16em; text-transform: uppercase;
+  color: rgba(159,251,255,.6);
+}
+body[data-room="orbita"] .tb-room:hover { color: #c9fdff; background: rgba(0,240,255,.07); }
+body[data-room="orbita"] .tb-medal { width: 28px; height: 28px; }
+body[data-room="orbita"] .tb-room[aria-current="page"] {
+  color: #f2ffff; text-shadow: 0 0 8px #00f0ff;
+  background: linear-gradient(90deg, rgba(0,240,255,.34), rgba(0,240,255,.08));
+}
+body[data-room="orbita"] .tb-room[aria-current="page"] .tb-medal svg { filter: drop-shadow(0 0 6px #00f0ff); }
+body[data-room="orbita"] .tb-btn { color: #9ffbff; clip-path: var(--chamfer); font-size: 12px; text-transform: uppercase; letter-spacing: .12em; }
+body[data-room="orbita"] .tb-btn:hover { background: rgba(0,240,255,.12); }
+body[data-room="orbita"] .tb-copy {
+  color: #02121a; background: #00f0ff;
+  font-family: "Orbitron", sans-serif; font-size: 12px; letter-spacing: .16em;
+  padding: 9px 18px;
+}
+body[data-room="orbita"] .tb-copy:hover { background: #7ff8ff; }
+body[data-room="orbita"] .tb-copy.is-done { background: #ff4fd8; }
+body[data-room="orbita"] .tb-status { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: rgba(110,246,255,.7); }
+
+/* Janelas: holograma projetado */
+body[data-room="orbita"] .popover {
+  color: #bff8ff; font-family: "Share Tech Mono", monospace; letter-spacing: .03em;
+  background:
+    repeating-linear-gradient(rgba(0,255,255,.05) 0 1px, transparent 1px 4px),
+    rgba(3,14,30,.94);
+  clip-path: polygon(18px 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%, 0 18px);
+  box-shadow: inset 0 0 0 1px rgba(0,240,255,.55), inset 0 0 36px rgba(0,220,255,.14);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  transform-origin: 50% 0;
+  animation: holo-open .32s var(--ease);
+}
+body[data-room="orbita"] .pop-goal { transform-origin: 50% 100%; }
+@keyframes holo-open {
+  0% { opacity: 0; transform: scaleY(.04); }
+  55% { opacity: 1; transform: scaleY(1.03); }
+  70% { opacity: .55; }
+  85% { opacity: 1; }
+  100% { transform: scaleY(1); }
+}
+body[data-room="orbita"] .pop-head { margin: 0 14px; padding: 14px 0 8px; border-bottom: 1px solid rgba(0,240,255,.28); }
+body[data-room="orbita"] .pop-title { color: #00f0ff; letter-spacing: .2em; text-shadow: 0 0 8px rgba(0,240,255,.7); }
+body[data-room="orbita"] .pop-title::before { content: "▸ "; }
+body[data-room="orbita"] .pop-x { color: #ff8fe6; }
+body[data-room="orbita"] .pop-item { background: rgba(0,240,255,.06); border: 1px solid rgba(0,240,255,.25); clip-path: var(--chamfer); }
+body[data-room="orbita"] .pop-item b { font-family: "Orbitron", sans-serif; color: #9ffbff; letter-spacing: .08em; }
+body[data-room="orbita"] .seg { background: rgba(0,240,255,.08); clip-path: var(--chamfer); }
+body[data-room="orbita"] .seg span { font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; }
+body[data-room="orbita"] .seg input:checked + span { box-shadow: 0 0 12px rgba(0,240,255,.6); }
+body[data-room="orbita"] .pop-main, body[data-room="orbita"] .pop-ghost { clip-path: var(--chamfer); letter-spacing: .12em; text-transform: uppercase; font-size: 12px; }
+body[data-room="orbita"] .pop-ghost { border-color: rgba(0,240,255,.45); }
+body[data-room="orbita"] .pop-row input[type="number"] { background: rgba(0,0,0,.45); border-color: rgba(0,240,255,.45); color: #e9feff; }
+body[data-room="orbita"] .goal-quick button { border-color: rgba(0,240,255,.35); }
+body[data-room="orbita"] .pop-note { color: rgba(159,251,255,.7); }
+
+/* Rodapé: painel de instrumentos com reator da meta */
+body[data-room="orbita"] .dock {
+  color: #9ffbff; font-family: "Share Tech Mono", monospace;
+  padding: 7px 8px 7px 20px; gap: 14px;
+  filter: drop-shadow(0 0 14px rgba(0,220,255,.28));
+}
+body[data-room="orbita"] .dock::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background:
+    linear-gradient(rgba(0,240,255,.12), transparent 40%),
+    rgba(3,12,26,.92);
+  clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 14px 100%, 0 50%);
+  box-shadow: inset 0 0 0 1px rgba(0,240,255,.5);
+}
+body[data-room="orbita"] .dock::after {   /* linha neon de cima */
+  content: ""; position: absolute; left: 14px; right: 14px; top: 0; height: 1px; z-index: -1;
+  background: linear-gradient(90deg, transparent, #00f0ff, transparent);
+}
+body[data-room="orbita"] .stats { gap: 0; }
+body[data-room="orbita"] .st { flex-direction: column-reverse; align-items: flex-start; gap: 1px; padding: 0 14px; border-left: 1px solid rgba(0,240,255,.22); }
+body[data-room="orbita"] .st:first-child { border-left: 0; padding-left: 0; }
+body[data-room="orbita"] .st b { font-family: "Orbitron", sans-serif; font-size: 16px; font-weight: 500; color: #eaffff; text-shadow: 0 0 8px rgba(0,240,255,.6); letter-spacing: .04em; }
+body[data-room="orbita"] .st em { font-size: 9.5px; letter-spacing: .22em; text-transform: uppercase; color: rgba(110,246,255,.6); }
+body[data-room="orbita"] .goal { color: #9ffbff; padding: 2px 10px 2px 4px; }
+body[data-room="orbita"] .goal-ring { display: block; width: 38px; height: 38px; }
+body[data-room="orbita"] .goal-fill { filter: drop-shadow(0 0 3px #00f0ff); }
+body[data-room="orbita"] .goal-spin { transform-box: fill-box; transform-origin: center; animation: spin 7s linear infinite; }
+body[data-room="orbita"] .goal-text { font-family: "Orbitron", sans-serif; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; }
+body[data-room="orbita"] .dock.goal-done .goal-fill { stroke: #ff4fd8; filter: drop-shadow(0 0 5px #ff4fd8); }
+body[data-room="orbita"] .dock.goal-done .goal-text { color: #ff8fe6; text-shadow: 0 0 8px #ff4fd8; }
+body[data-room="orbita"] .pop-goal { text-transform: none; }
+
+@media (max-width: 760px) {
+  body[data-room="orbita"] .tb-rooms { padding: 3px 14px; gap: 0; }
+  body[data-room="orbita"] .tb-room { padding: 2px 8px; font-size: 9.5px; letter-spacing: .08em; clip-path: none; }
+  body[data-room="orbita"] .tb-copy { padding: 9px 12px; }
+  body[data-room="orbita"] .dock { padding-left: 16px; gap: 6px; }
+  body[data-room="orbita"] .st { padding: 0 8px; }
+  body[data-room="orbita"] .st b { font-size: 13px; }
+  body[data-room="orbita"] .st em[data-short]::after { font-size: 9px; }
+  body[data-room="orbita"] .goal-ring { width: 32px; height: 32px; }
+  body[data-room="orbita"] .goal-text { font-size: 11px; }
+}
