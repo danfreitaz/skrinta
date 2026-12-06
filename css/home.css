@@ -90,9 +90,9 @@
 
 /* ---------- Portais ---------- */
 .portals {
-  width: 100%; max-width: 1140px;
+  width: 100%; max-width: 1360px;
   margin-top: clamp(30px, 6vh, 54px);
-  display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(22px, 3.5vw, 48px);
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(20px, 2.6vw, 40px);
 }
 .portal {
   display: flex; flex-direction: column; align-items: center;
@@ -198,7 +198,7 @@
 .portal-p .plaque p { font-family: "EB Garamond", serif; font-size: 16px; }
 .portal-p .plaque-sound { font-family: "EB Garamond", serif; font-style: italic; font-size: 14px; }
 .portal-p .plaque-icon { color: #5a3814; }
-.portal-p .plaque::after { content: "❧ Entrar no escritório"; font-family: "EB Garamond", serif; font-size: 16px; color: #6b1a12; }
+.portal-p .plaque::after { content: "❧ Entrar no scriptorium"; font-family: "EB Garamond", serif; font-size: 16px; color: #6b1a12; }
 .portal-p:hover .portal-frame { filter: drop-shadow(0 0 28px rgba(231,170,80,.35)); }
 
 /* ===== Órbita: escotilha ===== */
@@ -348,6 +348,65 @@
 }
 .portal-r:hover .portal-frame { filter: drop-shadow(0 0 24px rgba(110,255,140,.28)); }
 
+/* ===== Escritório: janela da cafeteria com laptop ===== */
+.portal-e .portal-frame {
+  border-radius: 22px;
+  background: #2a1e17;
+  box-shadow: inset 0 0 0 6px #3a2a20, inset 0 0 0 7px rgba(255,220,170,.15), 0 30px 50px -20px rgba(0,0,0,.8);
+}
+.pv-e {
+  inset: 7px; border-radius: 16px;
+  background:
+    radial-gradient(60% 40% at 80% 15%, rgba(255,200,130,.55), transparent 70%),
+    linear-gradient(#6a4c3a, #4a3427 60%, #2e2119);
+}
+.pv-bokeh i {
+  position: absolute; margin: 0; border-radius: 50%; height: auto; aspect-ratio: 1;
+  background: radial-gradient(circle, rgba(255,214,150,.85), rgba(255,190,110,.3) 55%, transparent 70%);
+  filter: blur(2px);
+  animation: bokeh 6s ease-in-out infinite;
+}
+.pv-bokeh i:nth-child(1) { left: 8%;  top: 10%; width: 14%; }
+.pv-bokeh i:nth-child(2) { left: 70%; top: 8%;  width: 18%; animation-delay: -2s; }
+.pv-bokeh i:nth-child(3) { left: 40%; top: 4%;  width: 9%;  animation-delay: -4s; }
+.pv-bokeh i:nth-child(4) { left: 84%; top: 32%; width: 11%; animation-delay: -1s; }
+.pv-bokeh i:nth-child(5) { left: 4%;  top: 38%; width: 10%; animation-delay: -3s; }
+.pv-bokeh i:nth-child(6) { left: 58%; top: 26%; width: 7%;  animation-delay: -5s; }
+@keyframes bokeh { 50% { opacity: .5; transform: scale(.9); } }
+.pv-laptop { position: absolute; left: 12%; right: 12%; bottom: 23%; }
+.pv-screen-e {
+  aspect-ratio: 16 / 11; padding: 6px; border-radius: 9px 9px 2px 2px;
+  background: #0f0f11; box-shadow: 0 0 0 1.5px #a9adb5;
+}
+.pv-doc {
+  height: 100%; border-radius: 4px; padding: 14% 14% 0;
+  background: linear-gradient(135deg, #ffe3cf, #f8dbe6 50%, #dbe4f7);
+}
+.pv-e .pv-doc i { background: #cfc6bf; height: 4px; margin-top: 7px; }
+.pv-e .pv-doc i.pv-title { background: #1d1d1f; height: 8px; width: 60%; margin-top: 0; }
+.pv-e .pv-doc i:nth-child(2) { width: 18%; background: #d9622b; height: 3px; margin: 7px 0 10px; }
+.pv-deck { display: block; height: 7px; margin: 0 -8%; border-radius: 1px 1px 8px 8px; background: linear-gradient(#e3e5e9, #9a9ea5); box-shadow: 0 6px 10px rgba(0,0,0,.5); }
+.pv-table { position: absolute; left: 0; right: 0; bottom: 0; height: 25%; background: linear-gradient(rgba(255,220,170,.25), transparent 40%), linear-gradient(#a8724a, #6e4529); }
+.pv-cup { position: absolute; right: 4%; bottom: 10%; width: 22%; height: 22%; filter: drop-shadow(0 4px 5px rgba(0,0,0,.4)); }
+.pv-e .pv-steam { left: auto; right: 10%; top: auto; bottom: 30%; width: 10%; height: 14%; }
+.pv-e .pv-steam i { margin: 0; width: 5px; height: 100%; border-radius: 50%; background: linear-gradient(transparent, rgba(255,255,255,.6)); filter: blur(3px); }
+.portal-e .plaque {
+  margin-top: -30px; border-radius: 18px;
+  background: rgba(255,250,244,.82); color: #1d1d1f;
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 18px 40px -14px rgba(0,0,0,.6);
+  font-family: "Inter", system-ui, sans-serif;
+}
+.portal-e .plaque-icon { color: #d9622b; }
+.portal-e .plaque h2 { font-family: "Inter", sans-serif; font-weight: 700; font-size: 22px; letter-spacing: -.02em; }
+.portal-e .plaque p { font-family: "Newsreader", Georgia, serif; font-size: 15px; color: #48484d; }
+.portal-e .plaque-sound { color: #8a6a55; opacity: 1; }
+.portal-e .plaque::after {
+  content: "Abrir o laptop →"; display: inline-block;
+  padding: 7px 16px; border-radius: 999px; background: #1d1d1f; color: #fff; font-size: 13px;
+}
+.portal-e:hover .portal-frame { filter: drop-shadow(0 0 26px rgba(255,180,110,.35)); }
+
 /* Rodapé */
 .home-foot {
   margin-top: auto; padding-top: 44px;
@@ -372,6 +431,10 @@
   25% { transform: scale(.96, 1.05) skewX(1.5deg); }
   50% { transform: scale(1.03, .96) skewX(-1deg); }
   75% { transform: scale(.98, 1.03) skewX(1deg); }
+}
+
+@media (max-width: 1200px) and (min-width: 901px) {
+  .portals { grid-template-columns: repeat(2, 1fr); max-width: 760px; row-gap: 48px; }
 }
 
 /* ---------- Celular: carrossel de portais ---------- */

@@ -28,13 +28,16 @@ a { color: inherit; }
 :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 
 /* ---------- Visibilidade por sala ---------- */
-.only-p, .only-o, .only-r, .scene, .fx { display: none; }
+.only-p, .only-o, .only-r, .only-e, .scene, .fx { display: none; }
 body[data-room="pergaminho"] .only-p,
 body[data-room="orbita"] .only-o,
-body[data-room="retro"] .only-r { display: block; }
+body[data-room="retro"] .only-r,
+body[data-room="escritorio"] .only-e { display: block; }
 body[data-room="pergaminho"] .scene-p,
 body[data-room="orbita"] .scene-o,
 body[data-room="retro"] .scene-r,
+body[data-room="escritorio"] .scene-e,
+body[data-room="escritorio"] .fx-e,
 body[data-room="orbita"] .fx-o,
 body[data-room="retro"] .fx-r { display: block; }
 

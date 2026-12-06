@@ -176,7 +176,30 @@
     }
   };
 
-  const families = { pergaminho, orbita, retro };
+  /* ---------------- Escritório: teclado de laptop, toc toc macio ---------------- */
+  function toc(t, body, gain, bright) {
+    noise(t, { freq: bright * r(0.9, 1.1), Q: 1.2, gain: gain * 0.45, dur: 0.008, attack: 0.0006 });
+    tone(t, { type: 'sine', freq: body * r(0.95, 1.05), freqEnd: body * 0.78, gain, dur: 0.028, attack: 0.001 });
+    noise(t, { type: 'lowpass', freq: 600, gain: gain * 0.35, dur: 0.02, attack: 0.001 });
+  }
+  const escritorio = {
+    key(t) { toc(t, r(320, 420), r(0.16, 0.22), r(1800, 2500)); },
+    space(t) { toc(t, 220, 0.24, 1400); noise(t + 0.012, { type: 'lowpass', freq: 380, gain: 0.08, dur: 0.04 }); },
+    enter(t) { toc(t, 260, 0.24, 1700); toc(t + 0.05, 200, 0.2, 1300); },
+    del(t) { toc(t, r(460, 520), 0.15, 2800); },
+    goal(t) {   // marimba suave
+      [[659.25, 0], [987.77, 0.13]].forEach(([f, d]) => {
+        tone(t + d, { freq: f, gain: 0.14, dur: 0.55, attack: 0.002 });
+        tone(t + d, { freq: f * 4, gain: 0.02, dur: 0.12, attack: 0.001 });
+      });
+    },
+    limit(t) {  // "bonk" grave e educado
+      tone(t, { freq: 233, freqEnd: 196, gain: 0.18, dur: 0.4, attack: 0.003 });
+      tone(t, { freq: 466, gain: 0.03, dur: 0.15, attack: 0.002 });
+    }
+  };
+
+  const families = { pergaminho, orbita, retro, escritorio };
   let last = 0;
 
   window.SkrintaSound = {

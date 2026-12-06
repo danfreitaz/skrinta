@@ -7,7 +7,8 @@
   const ROOMS = {
     pergaminho: { name: 'Pergaminho', title: 'Título da obra', body: 'Era uma vez…', words: ['palavra', 'palavras'] },
     orbita:     { name: 'Órbita',     title: 'Nome do registro', body: '> registro iniciado. Comece a transmitir…', words: ['palavra', 'palavras'] },
-    retro:      { name: 'Retrô',      title: 'SEM_TITULO.TXT', body: 'C:\\> digite sua história_', words: ['PALAVRA', 'PALAVRAS'] }
+    retro:      { name: 'Retrô',      title: 'SEM_TITULO.TXT', body: 'C:\\> digite sua história_', words: ['PALAVRA', 'PALAVRAS'] },
+    escritorio: { name: 'Escritório', title: 'Sem título', body: 'Pegue um café e comece a escrever…', words: ['palavra', 'palavras'] }
   };
   const DOC_KEY = 'skrinta:doc';
   const PREF_KEY = 'skrinta:prefs';
@@ -39,7 +40,7 @@
   textEl.value = doc.body;
 
   /* ---------------- Ícones e favicon temáticos ---------------- */
-  const ICON_SET = { pergaminho: 'p', orbita: 'i', retro: 'r' };
+  const ICON_SET = { pergaminho: 'p', orbita: 'i', retro: 'r', escritorio: 'i' };
   function applyIcons() {
     const pre = ICON_SET[current] || 'i';
     document.querySelectorAll('[data-icon]').forEach((u) => {
@@ -285,7 +286,7 @@
 
     if (isLimit) {
       const left = g.target - value;
-      const over = left <= 0;
+      const over = left < 0;      // bater exatamente no limite ainda está ok
       goalLabel.textContent = left < 0 ? `−${fmt(-left)}` : fmt(left);
       btnGoal.title = over
         ? `Limite estourado: ${fmt(-left)} ${GOAL[g.type].label} além de ${fmt(g.target)}`
@@ -345,7 +346,7 @@
     doc.goal = { mode: chosenMode(), type: chosenType(), target };
     // estado atual não dispara comemoração nem alerta
     goalWasDone = stats[doc.goal.type] >= target;
-    limitWasOver = stats[doc.goal.type] >= target;
+    limitWasOver = stats[doc.goal.type] > target;
     saveNow(); renderGoal(); closePops();
   }
   $('#goalSave').addEventListener('click', saveGoal);

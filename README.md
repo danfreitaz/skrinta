@@ -12,6 +12,7 @@
 | **Pergaminho** | Correia de couro costurada, com rebites. As salas são moedas de latão e a sala atual vira um lacre de cera. | Bilhetes de pergaminho | Fita de pergaminho | Vela que derrete (no limite, ela se apaga) |
 | **Órbita** | Console de nave com régua neon | Hologramas projetados | Painel de instrumentos | Reator que carrega (no limite, alerta vermelho) |
 | **Retrô** | Barra de tarefas com botão Iniciar, bandeja e relógio | Caixas de diálogo | Visor de LCD no monitor | Barra de instalação em blocos (no limite, LCD vermelho) |
+| **Escritório** | Barra de vidro fosco com abas segmentadas | Cartões de vidro | Pílula de vidro dentro da tela do laptop | Xícara de café que enche (meta) ou esvazia (limite); no limite, a xícara fica vermelha |
 
 - Ícones temáticos por sala (traço de pena, linhas neon, pixel art) e favicon próprio de cada sala.
 
@@ -22,6 +23,7 @@
 | **Pergaminho** | Pergaminho envelhecido com bordas irregulares, manchas, molduras ornamentadas, selo de cera, vela e tinteiro sobre a mesa. | Pena riscando o papel. O espaço é um traço longo e o Enter, um floreio com a pena tocando o tinteiro. |
 | **Órbita** | Painel holográfico no espaço, com neon, varredura, farol pulsante, HUD e planeta. Os cantos pulsam a cada tecla. | Bipes digitais numa escala musical. O espaço é um pulso grave e o Enter, um chirp com eco. |
 | **Retrô** | Monitor CRT bege dos anos 90, com tela curva, fósforo verde, linhas de varredura e cintilação. | Teclado mecânico. O espaço tem o chacoalho do estabilizador e o Enter é a tecla mais pesada. |
+| **Escritório** | Laptop numa cafeteria no fim da tarde: janela, luminárias, bokeh, planta e café fumegando na mesa. | Teclado de laptop macio, toc toc. Espaço mais grave, Enter com toque duplo e marimba ao bater a meta. |
 
 Todos os sons são **sintetizados no navegador** (Web Audio). Não há arquivos de áudio, cada tecla soa um pouco diferente e não há questão de licença.
 
@@ -56,7 +58,7 @@ Depois abra `http://localhost:8000`.
 index.html        páginas, ícones e ornamentos (SVG)
 css/base.css      estrutura comum, menu, celular, movimento reduzido
 css/home.css      página inicial e prévias das salas
-css/pergaminho.css · css/orbita.css · css/retro.css
+css/pergaminho.css · css/orbita.css · css/retro.css · css/escritorio.css
 js/sound.js       famílias de som por sala
 js/app.js         navegação, salvamento, folha que cresce, estatísticas, meta, copiar e exportar
 ```
