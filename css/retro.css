@@ -283,3 +283,56 @@ body.is-typing[data-room="retro"] .dock { opacity: .75; }
 body[data-room="retro"] .dock.limit-over .goal-blocks { border-color: #ff5a4a; box-shadow: 0 0 8px rgba(255,90,74,.5); }
 body[data-room="retro"] .dock.limit-over .goal-text { text-shadow: 0 0 6px rgba(255,90,74,.8); animation: blink 1s steps(1) infinite; }
 body[data-room="retro"] .dock.limit-over { box-shadow: inset 0 2px 6px rgba(0,0,0,.85), 0 0 0 2px #ff5a4a, 0 0 16px rgba(255,90,74,.5); }
+
+/* ==========================================================
+   Retrô · painéis do DOS, bilhetes e adesivos
+   ========================================================== */
+.r-panel {
+  position: absolute; top: calc(var(--crt-top) + 150px); margin: 0;
+  font: 17px/1.18 "VT323", monospace; white-space: pre;
+  color: var(--phosphor); opacity: .5;
+  text-shadow: 0 0 2px rgba(157,255,159,.8), 0 0 8px rgba(90,255,120,.4);
+}
+.r-files { left: calc(var(--crt-side) + 26px); }
+.r-sys { right: calc(var(--crt-side) + 26px); top: calc(var(--crt-top) + 40px); }
+.r-sel { background: var(--phosphor); color: #031a07; text-shadow: none; }
+.r-cur { animation: blink 1s steps(1) infinite; }
+@media (max-width: 1320px) { .r-panel { display: none; } }
+
+.postit {
+  position: absolute; z-index: 4; width: 124px; padding: 18px 12px 14px;
+  font: 600 21px/1.05 "Caveat", "Segoe Print", cursive; color: #233a8f;
+  background: linear-gradient(170deg, #fff8a8, #f6e66a 70%, #ecd94f);
+  border-bottom-right-radius: 26px 6px;
+  box-shadow: 0 10px 14px -8px rgba(0,0,0,.55), inset 0 -10px 18px -12px rgba(140,110,0,.35);
+}
+.postit small { display: block; margin-top: 6px; font-size: 15px; opacity: .75; }
+.postit u { text-decoration-thickness: 2px; text-underline-offset: 2px; }
+.tape {
+  position: absolute; left: 50%; top: -10px; width: 58px; height: 20px; transform: translateX(-50%) rotate(-4deg);
+  background: rgba(255,255,240,.55); box-shadow: 0 1px 2px rgba(0,0,0,.15);
+}
+.pi1 { left: calc(var(--crt-side) - 24px); top: calc(var(--crt-top) - 14px); transform: rotate(-7deg); }
+.pi2 { right: calc(var(--crt-side) - 28px); bottom: calc(var(--crt-bottom) + 36px); transform: rotate(5deg); background: linear-gradient(170deg, #ffd3e2, #ffb3cb 70%, #f59ab7); color: #5a1a3a; }
+.pi3 { left: calc(var(--crt-side) - 20px); bottom: calc(var(--crt-bottom) + 28px); transform: rotate(-3deg); width: 112px; background: linear-gradient(170deg, #d7f1ff, #b3e1fb 70%, #9bd3f3); padding-top: 12px; }
+@media (max-width: 1200px) { .postit { display: none; } }
+
+.sticker { display: inline-grid; place-items: center; flex-shrink: 0; }
+.st-turbo {
+  font: italic 800 11px "Inter", sans-serif; letter-spacing: .08em; color: #fff;
+  padding: 3px 8px; border-radius: 3px; transform: rotate(-4deg);
+  background: linear-gradient(#e94a35, #a8281c);
+  box-shadow: 0 0 0 2px #f4efe2, 0 2px 3px rgba(0,0,0,.35);
+}
+.st-smile svg { width: 26px; height: 26px; transform: rotate(10deg); filter: drop-shadow(0 0 0 #fff) drop-shadow(0 2px 2px rgba(0,0,0,.3)); }
+@media (max-width: 760px) { .sticker { display: none; } }
+
+/* reflexo de uma janela no vidro */
+.crt-glass::after {
+  content: ""; position: absolute; left: 7%; top: 5%; width: 16%; height: 30%;
+  background:
+    linear-gradient(90deg, transparent 47%, rgba(0,0,0,.6) 47% 53%, transparent 53%),
+    linear-gradient(transparent 47%, rgba(0,0,0,.6) 47% 53%, transparent 53%),
+    linear-gradient(160deg, rgba(255,255,255,.9), rgba(255,255,255,.3));
+  opacity: .045; filter: blur(5px); transform: skewX(-10deg); border-radius: 8px;
+}

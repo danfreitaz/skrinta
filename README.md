@@ -4,7 +4,7 @@
 
 ## Interface
 
-- **Home**: três portais ilustrados, cada um no formato do seu mundo (arco de pedra, escotilha de nave, monitor de tubo), com plaquinhas temáticas. No celular, os portais viram um carrossel.
+- **Home**: quatro portais ilustrados, cada um no formato do seu mundo (arco de pedra, escotilha de nave, monitor de tubo, janela de cafeteria), com plaquinhas temáticas. No celular, os portais viram um carrossel. O texto salvo aparece como marcador, com botão **Apagar** e opção de desfazer.
 - **Cada sala tem a própria interface**, além do cenário:
 
 | | Menu | Janelas | Estatísticas | Meta |
@@ -38,6 +38,8 @@ Todos os sons são **sintetizados no navegador** (Web Audio). Não há arquivos 
 - Exportação em `.txt` e `.md` (o título vira cabeçalho `#`).
 - Salvamento automático no navegador (`localStorage`). Sem login.
 - Controle de som (liga/desliga e volume), lembrado entre visitas.
+- **Som ambiente** por sala, com volume próprio: lareira e vento (Pergaminho), motor da nave e telemetria (Órbita), ventoinha e HD (Retrô), burburinho, xícaras e espresso (Escritório). Abrir janelas, copiar e entrar numa sala também têm som.
+- **Cenários ilustrados** em SVG feito à mão (`assets/art/`): janela gótica com luar, mapa de Arcadia, livros, ampulheta, frascos e carta presa por punhal; radar, painel de sistemas, satélite e galáxia; painéis do DOS, post-its e adesivos; widgets na tela do laptop, varal de luzes, lousa de cardápio e mesa posta.
 - Opção **Reduzir movimento**, que já vem ativada se o sistema pedir.
 - O menu se apaga enquanto você digita e volta ao passar o mouse.
 - Layout pensado para celular.
@@ -65,4 +67,4 @@ js/app.js         navegação, salvamento, folha que cresce, estatísticas, meta
 
 ## Próxima rodada
 
-- Salas **Barroco** e **Escritório moderno**.
+- Sala **Barroco**.

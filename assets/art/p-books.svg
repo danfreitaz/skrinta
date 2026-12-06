@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 200">
+  <defs>
+    <linearGradient id="pages" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1dfb5"/><stop offset="1" stop-color="#c9ae78"/></linearGradient>
+    <pattern id="pl" width="4" height="2.2" patternUnits="userSpaceOnUse"><rect width="4" height=".7" fill="#8f7246" opacity=".45"/></pattern>
+    <linearGradient id="red" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a2a22"/><stop offset=".5" stop-color="#6d1c16"/><stop offset="1" stop-color="#3f0e0b"/></linearGradient>
+    <linearGradient id="grn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#355a3a"/><stop offset=".5" stop-color="#24412a"/><stop offset="1" stop-color="#132417"/></linearGradient>
+    <linearGradient id="blu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f3d63"/><stop offset=".5" stop-color="#1f2945"/><stop offset="1" stop-color="#10162a"/></linearGradient>
+    <linearGradient id="brn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a5230"/><stop offset=".5" stop-color="#5d3c20"/><stop offset="1" stop-color="#341f0f"/></linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6dc9f"/><stop offset=".5" stop-color="#c99a4b"/><stop offset="1" stop-color="#7d5a22"/></linearGradient>
+    <filter id="lea"><feTurbulence type="fractalNoise" baseFrequency="1.2" numOctaves="2" seed="5"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .4 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+  </defs>
+  <ellipse cx="130" cy="192" rx="124" ry="8" fill="#000" opacity=".45"/>
+  <!-- livro de baixo -->
+  <g>
+    <rect x="18" y="146" width="226" height="42" rx="5" fill="url(#brn)"/>
+    <rect x="236" y="150" width="10" height="34" fill="url(#pages)"/><rect x="236" y="150" width="10" height="34" fill="url(#pl)"/>
+    <rect x="18" y="146" width="226" height="42" rx="5" fill="#000" filter="url(#lea)"/>
+    <rect x="44" y="146" width="6" height="42" fill="url(#gold)"/><rect x="200" y="146" width="6" height="42" fill="url(#gold)"/>
+    <rect x="80" y="156" width="88" height="22" rx="2" fill="#2a170a" stroke="url(#gold)" stroke-width="1.4"/>
+    <text x="124" y="171" text-anchor="middle" font-family="Georgia, serif" font-size="10" font-style="italic" fill="#e7c27d" letter-spacing="1">Crônicas</text>
+  </g>
+  <!-- livro do meio -->
+  <g transform="rotate(-2 130 130)">
+    <rect x="34" y="112" width="196" height="34" rx="4" fill="url(#grn)"/>
+    <rect x="222" y="115" width="10" height="28" fill="url(#pages)"/><rect x="222" y="115" width="10" height="28" fill="url(#pl)"/>
+    <rect x="34" y="112" width="196" height="34" rx="4" fill="#000" filter="url(#lea)"/>
+    <path d="M60 112v34M64 112v34M190 112v34M194 112v34" stroke="url(#gold)" stroke-width="1.6"/>
+    <path d="M110 129h44" stroke="#e7c27d" stroke-width="1"/><circle cx="132" cy="129" r="4" fill="none" stroke="#e7c27d" stroke-width="1"/>
+  </g>
+  <!-- livro de cima, aberto em leque -->
+  <g transform="rotate(3 120 96)">
+    <rect x="26" y="84" width="184" height="30" rx="4" fill="url(#red)"/>
+    <rect x="202" y="87" width="10" height="24" fill="url(#pages)"/><rect x="202" y="87" width="10" height="24" fill="url(#pl)"/>
+    <rect x="26" y="84" width="184" height="30" rx="4" fill="#000" filter="url(#lea)"/>
+    <rect x="50" y="84" width="4" height="30" fill="url(#gold)"/><rect x="176" y="84" width="4" height="30" fill="url(#gold)"/>
+    <path d="M100 92l10 6-10 6-10-6z" fill="none" stroke="#e7c27d" stroke-width="1.1"/>
+    <path d="M150 114c2 16-2 30 4 44l3-4 3 5c-4-14 0-30-4-45z" fill="#a31d18"/>
+  </g>
+  <!-- livrinho -->
+  <g transform="rotate(-6 96 70)">
+    <rect x="52" y="62" width="104" height="22" rx="3" fill="url(#blu)"/>
+    <rect x="150" y="64" width="8" height="18" fill="url(#pages)"/>
+    <rect x="52" y="62" width="104" height="22" rx="3" fill="#000" filter="url(#lea)"/>
+    <path d="M66 62v22M70 62v22M134 62v22" stroke="url(#gold)" stroke-width="1.3"/>
+  </g>
+</svg>

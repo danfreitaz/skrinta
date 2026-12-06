@@ -9,7 +9,7 @@
   <link rel="icon" id="favicon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=IBM+Plex+Mono:wght@400;500&family=IM+Fell+English+SC&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Orbitron:wght@500;700&family=Share+Tech+Mono&family=VT323&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=IBM+Plex+Mono:wght@400;500&family=IM+Fell+English+SC&family=Inter:wght@400;500;600&family=Caveat:wght@500;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Orbitron:wght@500;700&family=Share+Tech+Mono&family=VT323&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/home.css">
   <link rel="stylesheet" href="css/pergaminho.css">
@@ -118,6 +118,9 @@
   </symbol>
   <symbol id="i-check" viewBox="0 0 24 24">
     <path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24">
+    <path d="M4 7h16M9 7V4.8c0-.4.4-.8.8-.8h4.4c.4 0 .8.4.8.8V7M6.5 7l.9 12.2c.1.9.8 1.8 1.8 1.8h5.6c1 0 1.7-.9 1.8-1.8L17.5 7M10 11v6M14 11v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
   </symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24">
     <path d="M5 12h13M13 6.5 18.5 12 13 17.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
@@ -313,7 +316,8 @@
     <p class="sub">Cada sala muda o visual e o som da escrita. Seu texto atravessa com você, intacto.</p>
   </header>
 
-  <a class="resume" id="resume" href="#/pergaminho" hidden>
+  <div class="resume-wrap" id="resumeWrap" hidden>
+  <a class="resume" id="resume" href="#/pergaminho">
     <svg class="resume-ico" aria-hidden="true"><use href="#i-logo"/></svg>
     <span class="resume-txt">
       <span class="resume-label">Continuar escrevendo</span>
@@ -322,6 +326,14 @@
     </span>
     <svg class="resume-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
   </a>
+  <button class="resume-del" id="resumeDel" type="button" title="Apagar este texto" aria-label="Apagar este texto">
+    <svg aria-hidden="true"><use href="#i-trash"/></svg><span>Apagar</span>
+  </button>
+  </div>
+  <div class="toast" id="toast" role="status" hidden>
+    <span id="toastMsg">Texto apagado.</span>
+    <button type="button" id="toastUndo">Desfazer</button>
+  </div>
 
   <div class="portals" id="portals">
     <!-- Pergaminho: arco de pedra -->
@@ -431,16 +443,67 @@
   <!-- Cenários (fundo animado, nunca encosta no texto) -->
   <div class="scene scene-p" aria-hidden="true">
     <div class="wood"></div>
+    <img class="p-window" src="assets/art/p-window.svg" alt="">
+    <div class="moonbeams"><i></i><i></i><i></i></div>
+    <img class="p-map" src="assets/art/p-map.svg" alt="">
+    <img class="p-shelf" src="assets/art/p-shelf.svg" alt="">
+    <img class="p-letter" src="assets/art/p-letter.svg" alt="">
+    <img class="p-cobweb" src="assets/art/p-cobweb.svg" alt="">
     <div class="candle-glow"></div>
+    <img class="p-books" src="assets/art/p-books.svg" alt="">
+    <svg class="hourglass" viewBox="0 0 60 100">
+      <defs>
+        <linearGradient id="hg-wood" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#9a6a36"/><stop offset="1" stop-color="#3e230f"/></linearGradient>
+        <clipPath id="hg-top"><path d="M12 12h36c0 18-14 26-16 38h-4C26 38 12 30 12 12z"/></clipPath>
+        <clipPath id="hg-bot"><path d="M28 50h4c2 12 16 20 16 38H12c0-18 14-26 16-38z"/></clipPath>
+      </defs>
+      <g clip-path="url(#hg-top)"><rect class="hg-top" x="0" y="20" width="60" height="40" fill="#e3b866"/></g>
+      <g clip-path="url(#hg-bot)"><rect class="hg-bot" x="0" y="58" width="60" height="40" fill="#d9a955"/></g>
+      <rect class="hg-stream" x="29.4" y="48" width="1.2" height="40" fill="#e3b866"/>
+      <path d="M12 12h36c0 18-14 26-16 38 2 12 16 20 16 38H12c0-18 14-26 16-38C26 38 12 30 12 12z" fill="rgba(220,235,255,.1)" stroke="rgba(255,240,220,.55)" stroke-width="1"/>
+      <path d="M16 16c2 10 6 16 10 22M17 84c1-8 4-14 8-20" stroke="#fff" stroke-opacity=".35" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+      <rect x="6" y="11" width="4" height="78" rx="1.5" fill="#4a2c12"/><rect x="50" y="11" width="4" height="78" rx="1.5" fill="#4a2c12"/>
+      <rect x="2" y="4" width="56" height="8" rx="2.5" fill="url(#hg-wood)"/>
+      <rect x="2" y="88" width="56" height="8" rx="2.5" fill="url(#hg-wood)"/>
+    </svg>
+    <img class="p-desk" src="assets/art/p-desk.svg" alt="">
     <svg class="candle"><use href="#o-candle"/></svg>
     <svg class="inkwell"><use href="#o-inkwell"/></svg>
+    <div class="smoke"><i></i><i></i><i></i></div>
     <div class="motes"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="flicker"></div>
   </div>
 
   <div class="scene scene-o" aria-hidden="true">
     <div class="stars s1"></div><div class="stars s2"></div>
     <div class="nebula"></div>
+    <img class="o-galaxy" src="assets/art/o-galaxy.svg" alt="">
+    <div class="shooting"><i></i><i></i><i></i></div>
+    <img class="o-sat" src="assets/art/o-satellite.svg" alt="">
+    <div class="o-moon"></div>
     <div class="planet"><div class="ring"></div></div>
+    <div class="reticle">
+      <svg viewBox="0 0 100 100" fill="none" stroke="currentColor">
+        <circle cx="50" cy="50" r="30" stroke-dasharray="4 6" class="rt-spin"/>
+        <circle cx="50" cy="50" r="44" stroke-opacity=".35"/>
+        <path d="M50 0v14M50 86v14M0 50h14M86 50h14M36 50h6M58 50h6M50 36v6M50 58v6" stroke-width="1.5"/>
+        <path d="M18 18h8M18 18v8M82 18h-8M82 18v8M18 82h8M18 82v-8M82 82h-8M82 82v-8" stroke-width="2"/>
+      </svg>
+      <span>ALVO TRAVADO<br><b>ÉLARA-7b</b><br>DIST 1,2 UA</span>
+    </div>
+    <div class="radar">
+      <div class="radar-disc"><div class="radar-sweep"></div><i class="blip b1"></i><i class="blip b2"></i><i class="blip b3"></i></div>
+      <span class="radar-cap">VARREDURA <b>· 12 KM</b></span>
+    </div>
+    <div class="sys">
+      <div class="sys-row"><span>REATOR</span><b><i style="--v:.84"></i></b><em>84%</em></div>
+      <div class="sys-row"><span>ESCUDO</span><b><i style="--v:.62"></i></b><em>62%</em></div>
+      <div class="sys-row"><span>OXIGÊNIO</span><b><i style="--v:.93"></i></b><em>93%</em></div>
+      <div class="sys-row"><span>COMMS</span><b><i style="--v:.47"></i></b><em>47%</em></div>
+      <svg class="wave" viewBox="0 0 400 40" preserveAspectRatio="none"><path d="M0 20Q10 2 20 20T40 20T60 20T80 20T100 20T120 20T140 20T160 20T180 20T200 20T220 20T240 20T260 20T280 20T300 20T320 20T340 20T360 20T380 20T400 20T420 20T440 20"/><path class="w2" d="M0 20Q20 34 40 20T80 20T120 20T160 20T200 20T240 20T280 20T320 20T360 20T400 20T440 20T480 20"/></svg>
+      <span class="sys-cap">ONDA DE TRANSMISSÃO · 147,3 MHZ</span>
+    </div>
+    <div class="pillar pl"></div><div class="pillar pr"></div>
     <div class="grid-floor"></div>
     <div class="hud hud-l">
       <span>LAT <b data-hud="lat">23.441</b></span>
@@ -457,10 +520,75 @@
 
   <div class="scene scene-r" aria-hidden="true">
     <div class="wall"></div>
+<pre class="r-panel r-files">+-- C:\TEXTOS -------+
+| ..          &lt;DIR&gt; |
+| CAPITULO.TXT   12K |
+| DRAGAO.TXT      4K |
+| IDEIAS.TXT      2K |
+| CARTAS.TXT      1K |
+|<span class="r-sel">&gt;ATUAL.TXT         </span>|
++--------------------+
+ 6 ARQUIVOS  640K LIVRE
+
+ F1 AJUDA   F2 SALVAR
+ F3 ABRIR  F10 SAIR</pre>
+<pre class="r-panel r-sys">+-- SISTEMA ---------+
+| CPU  486DX 66MHZ   |
+| RAM  640K   OK     |
+| DISCO A:  PRONTO   |
+| HORA      <span data-clock>00:00</span>    |
++--------------------+
+
+     __________
+    | ________ |
+    ||SKRINTA ||
+    ||________||
+    |   ____   |
+    |  | __ |  |
+    |__|_||_|__|
+    DISQUETE 1,44
+
+ C:\&gt; <span class="r-cur">_</span></pre>
   </div>
 
   <div class="scene scene-e" aria-hidden="true">
     <div class="wallpaper"></div>
+    <div class="widgets wl">
+      <div class="w w-clock">
+        <svg viewBox="0 0 100 100">
+          <circle cx="50" cy="50" r="46" fill="#fff"/>
+          <g stroke="#1d1d1f" stroke-linecap="round">
+            <path d="M50 8v8M50 84v8M8 50h8M84 50h8" stroke-width="3"/>
+            <path d="M71 13.6l-2 3.5M86.4 29l-3.5 2M86.4 71l-3.5-2M71 86.4l-2-3.5M29 86.4l2-3.5M13.6 71l3.5-2M13.6 29l3.5 2M29 13.6l2 3.5" stroke-width="1.6" opacity=".5"/>
+            <line class="hand-h" x1="50" y1="50" x2="50" y2="28" stroke-width="4"/>
+            <line class="hand-m" x1="50" y1="50" x2="50" y2="17" stroke-width="2.6"/>
+          </g>
+          <line class="hand-s" x1="50" y1="58" x2="50" y2="14" stroke="#d9622b" stroke-width="1.4" stroke-linecap="round"/>
+          <circle cx="50" cy="50" r="3" fill="#d9622b"/>
+        </svg>
+        <span class="w-cap">Café do Largo</span>
+      </div>
+      <div class="w w-weather">
+        <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="9" fill="#ffb347"/><g stroke="#ffb347" stroke-width="2.6" stroke-linecap="round"><path d="M24 5v5M24 38v5M5 24h5M38 24h5M10.6 10.6l3.5 3.5M33.9 33.9l3.5 3.5M10.6 37.4l3.5-3.5M33.9 14.1l3.5-3.5"/></g></svg>
+        <b>24°</b>
+        <span>Fim de tarde<br>céu dourado</span>
+      </div>
+    </div>
+    <div class="widgets wr">
+      <div class="w w-music">
+        <div class="w-art"><span></span></div>
+        <b>Chuva no toldo</b>
+        <span>lo-fi da casa</span>
+        <div class="w-eq"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="w-bar"><i></i></div>
+      </div>
+      <div class="w w-todo">
+        <b>Hoje</b>
+        <span class="done">abrir o laptop</span>
+        <span>terminar o capítulo</span>
+        <span>mais um café</span>
+      </div>
+    </div>
   </div>
 
   <!-- Menu superior -->
@@ -518,11 +646,20 @@
           <input type="range" id="volume" min="0" max="1" step="0.05">
         </label>
         <label class="pop-row switch">
+          <input type="checkbox" id="ambSwitch">
+          <span class="switch-ui" aria-hidden="true"></span>
+          Som ambiente
+        </label>
+        <label class="pop-row">
+          <span>Ambiente</span>
+          <input type="range" id="ambVolume" min="0" max="1" step="0.05">
+        </label>
+        <label class="pop-row switch">
           <input type="checkbox" class="js-motion">
           <span class="switch-ui" aria-hidden="true"></span>
           Reduzir movimento
         </label>
-        <p class="pop-note">Cada sala tem a própria família de sons. Espaço e Enter soam diferente.</p>
+        <p class="pop-note">Cada sala tem a própria família de sons e o seu ambiente: lareira, nave, ventoinha ou cafeteria.</p>
       </div>
     </div>
   </header>
@@ -631,8 +768,13 @@
       <div class="crt-roll"></div>
       <div class="crt-glass"></div>
     </div>
+    <div class="postit pi1"><span class="tape"></span>não esquecer de <u>salvar</u>!!<small>(ele salva sozinho, relaxa)</small></div>
+    <div class="postit pi2"><span class="tape"></span>cap. 3 →<br>o dragão mente</div>
+    <div class="postit pi3">ligar pra Bia ☎ 19h</div>
     <div class="crt-chin">
       <span class="crt-badge"><i></i><i></i><i></i><i></i> Skrinta 95</span>
+      <span class="sticker st-turbo">TURBO</span>
+      <span class="sticker st-smile"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#ffd93b" stroke="#c9a400"/><circle cx="8.5" cy="10" r="1.4" fill="#222"/><circle cx="15.5" cy="10" r="1.4" fill="#222"/><path d="M7 14.5q5 5 10 0" fill="none" stroke="#222" stroke-width="1.5" stroke-linecap="round"/></svg></span>
       <span class="crt-vents"><i></i><i></i><i></i><i></i><i></i><i></i></span>
       <span class="crt-knobs"><i></i><i></i></span>
       <span class="crt-power"><b class="led"></b></span>
@@ -642,7 +784,42 @@
   <div class="fx fx-e" aria-hidden="true">
     <div class="cafe">
       <div class="cafe-wall"></div>
-      <div class="cafe-window"><span class="sun"></span></div>
+      <div class="cafe-window"><span class="sun"></span><span class="walker k1"></span><span class="walker k2"></span><span class="walker k3"></span></div>
+      <svg class="chalkboard" viewBox="0 0 200 300">
+  <defs>
+    <linearGradient id="ck-fr" x1="0" x2="1"><stop offset="0" stop-color="#5a3a22"/><stop offset=".5" stop-color="#8a5a34"/><stop offset="1" stop-color="#4a2e1a"/></linearGradient>
+    <radialGradient id="ck-bd" cx=".5" cy=".4" r=".8"><stop offset="0" stop-color="#2f3a33"/><stop offset="1" stop-color="#1a201c"/></radialGradient>
+    <filter id="ck-chalk"><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="1.4"/></filter>
+    <filter id="ck-dust"><feTurbulence type="fractalNoise" baseFrequency=".02" numOctaves="2" seed="9"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .12 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+  </defs>
+  <rect x="0" y="0" width="200" height="300" rx="6" fill="url(#ck-fr)"/>
+  <rect x="12" y="12" width="176" height="276" rx="2" fill="url(#ck-bd)"/>
+  <rect x="12" y="12" width="176" height="276" rx="2" fill="#000" filter="url(#ck-dust)"/>
+  <g filter="url(#ck-chalk)" fill="#f2efe6" font-family="'Caveat', 'Segoe Print', 'Comic Sans MS', cursive">
+    <text x="100" y="52" text-anchor="middle" font-size="30" font-weight="700">Cardápio</text>
+    <path d="M44 62q56 8 112 0" fill="none" stroke="#f2efe6" stroke-width="1.6" stroke-linecap="round"/>
+    <g font-size="19">
+      <text x="26" y="98">Espresso</text><text x="174" y="98" text-anchor="end">6</text>
+      <text x="26" y="126">Cappuccino</text><text x="174" y="126" text-anchor="end">9</text>
+      <text x="26" y="154">Latte de mel</text><text x="174" y="154" text-anchor="end">11</text>
+      <text x="26" y="182">Pão de queijo</text><text x="174" y="182" text-anchor="end">5</text>
+      <text x="26" y="210">Bolo do dia</text><text x="174" y="210" text-anchor="end">8</text>
+    </g>
+    <g fill="#f6c98e" font-size="17"><text x="100" y="250" text-anchor="middle">wi-fi: escrevamais</text></g>
+    <g fill="none" stroke="#f6a6b9" stroke-width="1.6" stroke-linecap="round">
+      <path d="M140 270c4-8 14-8 16 0 2-8 12-8 16 0-2 8-10 14-16 18-6-4-14-10-16-18z"/>
+    </g>
+    <g fill="none" stroke="#f2efe6" stroke-width="1.4" stroke-linecap="round" opacity=".9">
+      <path d="M30 268h44l-4 14H34z"/><path d="M74 272q8 0 6 6t-8 2"/><path d="M40 262q2-6 0-10M50 262q2-6 0-10M60 262q2-6 0-10"/>
+    </g>
+  </g>
+  <rect x="40" y="288" width="40" height="5" rx="2" fill="#eee"/>
+</svg>
+
+      <svg class="garland" viewBox="0 0 1000 120" preserveAspectRatio="none">
+        <path d="M0 10Q250 110 500 40T1000 14" fill="none" stroke="#1b1410" stroke-width="2"/>
+      </svg>
+      <div class="bulbs"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
       <div class="cafe-bokeh"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
       <div class="cafe-lamp l1"><span></span></div>
       <div class="cafe-lamp l2"><span></span></div>
@@ -650,6 +827,9 @@
     </div>
     <div class="lap-bezel"><span class="lap-cam"></span><span class="lap-glare"></span></div>
     <div class="lap-deck"><span class="lap-notch"></span></div>
+    <img class="cafe-notebook" src="assets/art/e-notebook.svg" alt="">
+    <img class="cafe-phone" src="assets/art/e-phone.svg" alt="">
+    <img class="cafe-croissant" src="assets/art/e-croissant.svg" alt="">
     <svg class="cafe-plant"><use href="#o-plant"/></svg>
     <div class="cafe-cup">
       <span class="steam"><i></i><i></i><i></i></span>

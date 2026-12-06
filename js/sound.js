@@ -5,8 +5,9 @@
 (function () {
   'use strict';
 
-  let ctx = null, out = null, noiseBuf = null;
-  let volume = 0.6;
+  let ctx = null, out = null, comp = null, ambOut = null, noiseBuf = null;
+  const loops = {};
+  let volume = 0.6, ambVolume = 0;
   const r = (a, b) => a + Math.random() * (b - a);
   const pick = (arr) => arr[(Math.random() * arr.length) | 0];
 
@@ -15,11 +16,15 @@
       const AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) return false;
       ctx = new AC();
-      const comp = ctx.createDynamicsCompressor();
+      comp = ctx.createDynamicsCompressor();
       comp.threshold.value = -14; comp.ratio.value = 4;
+      comp.connect(ctx.destination);
       out = ctx.createGain();
       out.gain.value = volume;
-      out.connect(comp).connect(ctx.destination);
+      out.connect(comp);
+      ambOut = ctx.createGain();
+      ambOut.gain.value = ambVolume;
+      ambOut.connect(comp);
       // 1 s de ruído branco reaproveitável
       noiseBuf = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
       const d = noiseBuf.getChannelData(0);
@@ -46,7 +51,7 @@
     f.Q.value = o.Q || 1;
     const g = ctx.createGain();
     env(g, t, o.gain, o.attack || 0.002, o.dur);
-    src.connect(f).connect(g).connect(out);
+    src.connect(f).connect(g).connect(o.dest || out);
     src.start(t, Math.random() * 0.8, o.dur + 0.05);
   }
 
@@ -64,7 +69,7 @@
       f.type = 'lowpass'; f.frequency.value = o.lowpass;
       node = osc.connect(f);
     }
-    node.connect(g).connect(out);
+    node.connect(g).connect(o.dest || out);
     osc.start(t); osc.stop(t + o.dur + 0.05);
   }
 
@@ -100,6 +105,19 @@
       tone(t, { freq: 196, gain: 0.16, dur: 1.4, attack: 0.004 });
       tone(t, { freq: 196 * 2.76, gain: 0.04, dur: 0.7, attack: 0.002 });
       tone(t + 0.5, { freq: 174.6, gain: 0.12, dur: 1.4, attack: 0.004 });
+    },
+    open(t) {   // folha de papel
+      noise(t, { freq: 1100, freqEnd: 3400, Q: 0.9, gain: 0.12, dur: 0.2, attack: 0.03 });
+      noise(t + 0.08, { type: 'lowpass', freq: 800, gain: 0.05, dur: 0.12, attack: 0.02 });
+    },
+    copy(t) {   // carimbo de cera
+      tone(t, { freq: 140, freqEnd: 70, gain: 0.3, dur: 0.16, attack: 0.002 });
+      noise(t, { type: 'lowpass', freq: 900, gain: 0.18, dur: 0.07, attack: 0.001 });
+      tone(t + 0.12, { freq: 1568, gain: 0.04, dur: 0.5 });
+    },
+    arrive(t) { // vela acesa: fósforo riscado e chama
+      noise(t, { freq: 3000, freqEnd: 1200, Q: 1.2, gain: 0.16, dur: 0.12, attack: 0.004 });
+      noise(t + 0.1, { type: 'lowpass', freq: 500, freqEnd: 1400, gain: 0.14, dur: 0.6, attack: 0.08 });
     },
     del(t) {
       noise(t, { type: 'lowpass', freq: 1400, gain: 0.12, dur: 0.05, attack: 0.008 });
@@ -139,6 +157,12 @@
     },
     del(t) {
       tone(t, { type: 'square', freq: 1100, freqEnd: 520, gain: 0.05, dur: 0.07, lowpass: 2400 });
+    },
+    open(t) { tone(t, { freq: 700, freqEnd: 1900, gain: 0.07, dur: 0.09 }); tone(t + 0.06, { freq: 2400, gain: 0.04, dur: 0.08 }); },
+    copy(t) { [1318.51, 1760, 2637].forEach((f, i) => tone(t + i * 0.05, { freq: f, gain: 0.07, dur: 0.1 })); },
+    arrive(t) { // salto de dobra
+      noise(t, { freq: 300, freqEnd: 4200, Q: 2, gain: 0.16, dur: 0.7, attack: 0.25 });
+      tone(t, { freq: 90, freqEnd: 420, gain: 0.14, dur: 0.8, attack: 0.2 });
     }
   };
 
@@ -173,6 +197,13 @@
     del(t) {
       clack(t, r(240, 300), 0.24);
       noise(t + 0.075, { type: 'highpass', freq: 3200, gain: 0.06, dur: 0.01 });
+    },
+    open(t) { clack(t, 300, 0.16); },
+    copy(t) { tone(t, { type: 'square', freq: 1760, gain: 0.04, dur: 0.06, lowpass: 3000 }); },
+    arrive(t) { // monitor ligando: estalo, degauss e chiado agudo
+      tone(t, { freq: 60, freqEnd: 40, gain: 0.3, dur: 0.5, attack: 0.002 });
+      noise(t, { type: 'lowpass', freq: 400, gain: 0.25, dur: 0.08, attack: 0.001 });
+      tone(t + 0.05, { freq: 7800, gain: 0.012, dur: 1.4, attack: 0.3 });
     }
   };
 
@@ -196,10 +227,115 @@
     limit(t) {  // "bonk" grave e educado
       tone(t, { freq: 233, freqEnd: 196, gain: 0.18, dur: 0.4, attack: 0.003 });
       tone(t, { freq: 466, gain: 0.03, dur: 0.15, attack: 0.002 });
+    },
+    open(t) { tone(t, { freq: 880, freqEnd: 620, gain: 0.07, dur: 0.05, attack: 0.001 }); },
+    copy(t) { tone(t, { freq: 1318.5, gain: 0.07, dur: 0.18 }); tone(t + 0.07, { freq: 1975.5, gain: 0.06, dur: 0.3 }); },
+    arrive(t) { // tampa do laptop e acorde de boas-vindas
+      noise(t, { type: 'lowpass', freq: 700, gain: 0.12, dur: 0.06 });
+      [523.25, 659.25, 783.99, 1046.5].forEach((f) => tone(t + 0.12, { freq: f, gain: 0.05, dur: 1.4, attack: 0.03 }));
     }
   };
 
+
+  /* ================= Ambiente: cada sala tem seu som de fundo ================= */
+  function loop(kind) {
+    if (loops[kind]) return loops[kind];
+    const len = ctx.sampleRate * 4, buf = ctx.createBuffer(1, len, ctx.sampleRate), d = buf.getChannelData(0);
+    let b0 = 0, b1 = 0, b2 = 0, last = 0;
+    for (let i = 0; i < len; i++) {
+      const w = Math.random() * 2 - 1;
+      if (kind === 'brown') { last = (last + 0.02 * w) / 1.02; d[i] = last * 3.5; }
+      else if (kind === 'pink') { b0 = 0.997 * b0 + w * 0.029; b1 = 0.985 * b1 + w * 0.032; b2 = 0.95 * b2 + w * 0.048; d[i] = (b0 + b1 + b2 + w * 0.05) * 2.2; }
+      else d[i] = w;
+    }
+    return (loops[kind] = buf);
+  }
+  function bed(A, kind, filt, gain) {             // ruído contínuo filtrado
+    const src = ctx.createBufferSource(); src.buffer = loop(kind); src.loop = true;
+    const f = ctx.createBiquadFilter(); f.type = filt.type || 'lowpass'; f.frequency.value = filt.freq; f.Q.value = filt.Q || 0.7;
+    const g = ctx.createGain(); g.gain.value = gain;
+    src.connect(f).connect(g).connect(A.bus);
+    src.start(ctx.currentTime, Math.random() * 3);
+    A.nodes.push(src);
+    return { f, g };
+  }
+  function hum(A, freq, gain, type) {
+    const o = ctx.createOscillator(); o.type = type || 'sine'; o.frequency.value = freq;
+    const g = ctx.createGain(); g.gain.value = gain;
+    o.connect(g).connect(A.bus); o.start(); A.nodes.push(o);
+    return { o, g };
+  }
+  function lfo(A, param, rate, depth) {
+    const o = ctx.createOscillator(); o.frequency.value = rate;
+    const g = ctx.createGain(); g.gain.value = depth;
+    o.connect(g).connect(param); o.start(); A.nodes.push(o);
+  }
+  function every(A, min, max, fn) {               // evento aleatório recorrente
+    const go = () => { A.timers.push(setTimeout(() => { if (A.alive) { fn(ctx.currentTime + 0.02); go(); } }, r(min, max))); };
+    go();
+  }
+
+  const AMBIENTS = {
+    pergaminho(A) {   // lareira crepitando e vento na janela
+      bed(A, 'brown', { freq: 420 }, 0.22);
+      const wind = bed(A, 'pink', { type: 'bandpass', freq: 700, Q: 0.6 }, 0.05);
+      lfo(A, wind.g.gain, 0.06, 0.04); lfo(A, wind.f.frequency, 0.045, 250);
+      every(A, 60, 420, (t) => noise(t, { type: 'highpass', freq: r(1200, 4200), gain: r(0.03, 0.16), dur: r(0.004, 0.02), attack: 0.0008, dest: A.bus }));
+      every(A, 2500, 7000, (t) => { noise(t, { freq: r(500, 900), Q: 1, gain: 0.22, dur: 0.05, attack: 0.001, dest: A.bus }); });
+    },
+    orbita(A) {       // motor da nave, ar circulando, telemetria
+      const d = ctx.createBiquadFilter(); d.type = 'lowpass'; d.frequency.value = 260; d.connect(A.bus);
+      [[55, 0.09], [82.6, 0.05], [110.4, 0.03]].forEach(([f, g]) => { hum({ ...A, bus: d }, f, g, 'sawtooth'); });
+      lfo(A, d.frequency, 0.05, 90);
+      bed(A, 'white', { type: 'bandpass', freq: 2600, Q: 0.4 }, 0.012);
+      every(A, 2500, 8000, (t) => { const f = r(1200, 2400); const n = 1 + ((Math.random() * 3) | 0);
+        for (let i = 0; i < n; i++) tone(t + i * 0.09, { freq: f * (1 + i * 0.25), gain: 0.025, dur: 0.06, dest: A.bus }); });
+      every(A, 12000, 22000, (t) => tone(t, { freq: 880, freqEnd: 860, gain: 0.03, dur: 2.2, attack: 0.005, dest: A.bus }));
+    },
+    retro(A) {        // ventoinha, zumbido da rede e o HD procurando arquivos
+      bed(A, 'brown', { freq: 240 }, 0.2);
+      bed(A, 'white', { type: 'bandpass', freq: 1300, Q: 2 }, 0.008);
+      hum(A, 60, 0.018); hum(A, 120, 0.008);
+      every(A, 3500, 11000, (t) => { const n = 3 + ((Math.random() * 7) | 0); let at = t;
+        for (let i = 0; i < n; i++) { noise(at, { type: 'highpass', freq: r(1800, 3600), gain: r(0.04, 0.09), dur: 0.006, attack: 0.0005, dest: A.bus }); at += r(0.03, 0.1); } });
+    },
+    escritorio(A) {   // burburinho da cafeteria, xícaras e a máquina de espresso
+      bed(A, 'pink', { type: 'bandpass', freq: 520, Q: 0.8 }, 0.07);
+      for (let v = 0; v < 3; v++) {               // vozes ao longe: sílabas sem palavras
+        const voice = bed(A, 'pink', { type: 'bandpass', freq: r(320, 900), Q: 4 }, 0);
+        every(A, 120, 320, (t) => { voice.g.gain.setTargetAtTime(Math.random() < 0.35 ? 0 : r(0.02, 0.08), t, 0.05);
+          voice.f.frequency.setTargetAtTime(r(320, 950), t, 0.1); });
+      }
+      every(A, 3000, 9000, (t) => { const f = r(2400, 3600);
+        tone(t, { freq: f, gain: r(0.02, 0.05), dur: 0.3, attack: 0.001, dest: A.bus });
+        tone(t, { freq: f * 2.71, gain: 0.012, dur: 0.15, attack: 0.001, dest: A.bus });
+        if (Math.random() < 0.4) tone(t + r(0.08, 0.2), { freq: f * 1.1, gain: 0.025, dur: 0.25, attack: 0.001, dest: A.bus }); });
+      every(A, 22000, 50000, (t) => noise(t, { type: 'highpass', freq: 3200, gain: 0.05, dur: 2.6, attack: 0.4, dest: A.bus }));
+    }
+  };
+
+  let amb = null;
+  function stopAmbient() {
+    if (!amb) return;
+    const A = amb; amb = null; A.alive = false;
+    A.timers.forEach(clearTimeout);
+    const t = ctx.currentTime;
+    A.bus.gain.setTargetAtTime(0, t, 0.25);
+    setTimeout(() => { A.nodes.forEach((n) => { try { n.stop(); } catch {} }); A.bus.disconnect(); }, 1500);
+  }
+  function startAmbient(room) {
+    if (amb && amb.room === room) return;
+    stopAmbient();
+    if (!room || !AMBIENTS[room] || ambVolume <= 0 || !ensure()) return;
+    const bus = ctx.createGain(); bus.gain.value = 0.0001; bus.connect(ambOut);
+    amb = { room, bus, nodes: [], timers: [], alive: true };
+    AMBIENTS[room](amb);
+    bus.gain.setTargetAtTime(1, ctx.currentTime, 0.8);
+  }
+  let ambRoom = null;
+
   const families = { pergaminho, orbita, retro, escritorio };
+  const generic = escritorio;
   let last = 0;
 
   window.SkrintaSound = {
@@ -210,12 +346,25 @@
       const now = ctx.currentTime;
       if (now - last < 0.012) return;              // evita empilhar sons em rajadas
       last = now;
-      (fam[kind] || fam.key)(now + 0.005);
+      (fam[kind] || generic[kind] || fam.key)(now + 0.005);
     },
     setVolume(v) {
       volume = v;
       if (out) out.gain.setTargetAtTime(v, ctx.currentTime, 0.02);
     },
-    unlock() { ensure(); }
+    unlock() { if (ensure() && ambRoom && !amb) startAmbient(ambRoom); },
+    ambient(room) {                                 // null para silenciar o ambiente
+      ambRoom = room;
+      if (!room) return ctx && stopAmbient();
+      if (ctx || room) startAmbient(room);
+    },
+    setAmbientVolume(v) {
+      ambVolume = v;
+      if (!ctx) return;
+      ambOut.gain.setTargetAtTime(v, ctx.currentTime, 0.1);
+      if (v > 0 && ambRoom && !amb) startAmbient(ambRoom);
+      if (v <= 0) stopAmbient();
+    },
+    suspend(on) { if (ctx) on ? ctx.suspend() : ctx.resume(); }
   };
 })();

@@ -187,7 +187,15 @@ body[data-room="pergaminho"] .tb-copy {           /* placa de latão */
   text-shadow: 0 1px 0 rgba(255,240,200,.6);
   padding: 7px 20px;
 }
-body[data-room="pergaminho"] .tb-copy:hover { background-color: transparent; filter: brightness(1.07); }
+body[data-room="pergaminho"] .tb-copy:hover,
+body[data-room="pergaminho"] .tb-copy:active,
+body[data-room="pergaminho"] .tb-copy:focus-visible {
+  background:
+    radial-gradient(circle 2.5px at 7px 50%, #6d4c1c 70%, transparent 80%),
+    radial-gradient(circle 2.5px at calc(100% - 7px) 50%, #6d4c1c 70%, transparent 80%),
+    linear-gradient(#fbe6b2, #d9ae62 55%, #b0853a);
+}
+body[data-room="pergaminho"] .tb-copy:active { box-shadow: inset 0 2px 3px rgba(90,60,20,.5), 0 1px 0 #3a240f; transform: translateY(1px); }
 body[data-room="pergaminho"] .tb-copy.is-done { color: #2f5d1e; }
 body[data-room="pergaminho"] .tb-status { font-style: italic; color: #c9ad7a; }
 
@@ -261,9 +269,9 @@ body[data-room="pergaminho"] .dock.goal-done .gc-flame { filter: drop-shadow(0 0
 body[data-room="pergaminho"] .pop-goal { font-size: 16px; }
 
 @media (max-width: 760px) {
-  body[data-room="pergaminho"] .topbar { padding: 0 20px; }
+  body[data-room="pergaminho"] .topbar { padding: 0 12px; gap: 4px; }
   body[data-room="pergaminho"] .topbar::before { inset: 4px 8px; }
-  body[data-room="pergaminho"] .tb-room { font-size: 11px; }
+  body[data-room="pergaminho"] .tb-room { font-size: 9.5px; padding: 3px 2px; }
   body[data-room="pergaminho"] .tb-copy { padding: 7px 10px; }
   body[data-room="pergaminho"] .dock { font-size: 14px; padding: 4px 26px 4px 28px; }
   body[data-room="pergaminho"] .st + .st::before { margin-right: 4px; font-size: 11px; }
@@ -286,3 +294,99 @@ body[data-room="pergaminho"] .dock.limit-over::before {
     radial-gradient(ellipse 70% 120% at 50% 50%, #f3e2b6, #dcbd80);
 }
 body[data-room="pergaminho"] .dock.limit-over .goal-text { font-weight: 700; }
+
+/* ==========================================================
+   Pergaminho · o escritório do cronista (cenário detalhado)
+   ========================================================== */
+.scene-p img, .scene-p .hourglass { position: absolute; pointer-events: none; user-select: none; }
+.p-window {
+  left: max(10px, calc(50% - var(--sheet-w)/2 - 290px)); top: calc(var(--tb-h) + 30px);
+  width: 196px;
+  filter: drop-shadow(0 14px 24px rgba(0,0,0,.7)) brightness(.95);
+}
+.moonbeams {
+  position: absolute; left: max(10px, calc(50% - var(--sheet-w)/2 - 290px)); top: calc(var(--tb-h) + 90px);
+  width: 900px; height: 1000px; pointer-events: none; mix-blend-mode: screen;
+}
+.moonbeams i {
+  position: absolute; left: 60px; top: 0; width: 90px; height: 120%;
+  transform-origin: 0 0; transform: rotate(-34deg);
+  background: linear-gradient(rgba(190,210,255,.16), rgba(190,210,255,.05) 50%, transparent 85%);
+  filter: blur(10px);
+  animation: beam 11s ease-in-out infinite alternate;
+}
+.moonbeams i:nth-child(2) { left: 110px; width: 50px; transform: rotate(-30deg); animation-delay: -4s; opacity: .7; }
+.moonbeams i:nth-child(3) { left: 20px; width: 40px; transform: rotate(-38deg); animation-delay: -7s; opacity: .5; }
+@keyframes beam { 0% { opacity: .35; } 60% { opacity: 1; } 100% { opacity: .55; } }
+.p-map {
+  right: max(10px, calc(50% - var(--sheet-w)/2 - 300px)); top: calc(var(--tb-h) + 44px);
+  width: 260px; transform: rotate(4deg);
+  filter: drop-shadow(0 10px 14px rgba(0,0,0,.65)) sepia(.15) brightness(.88);
+}
+.p-cobweb { right: 0; top: var(--tb-h); width: 140px; opacity: .45; }
+.p-books {
+  left: max(-20px, calc(50% - var(--sheet-w)/2 - 340px)); bottom: 1vh; width: 240px;
+  filter: drop-shadow(0 8px 12px rgba(0,0,0,.6)) brightness(.92);
+}
+.hourglass {
+  left: calc(max(-20px, calc(50% - var(--sheet-w)/2 - 340px)) + 60px);
+  bottom: calc(1vh + 124px); width: 46px; height: 77px;
+  transform: rotate(-6deg);
+  filter: drop-shadow(0 6px 6px rgba(0,0,0,.6));
+}
+.hg-top, .hg-bot, .hg-stream { transform-box: view-box; }
+.hg-top { animation: hg-top 90s linear infinite; }
+.hg-bot { transform: translateY(18px); animation: hg-bot 90s linear infinite; }
+.hg-stream { animation: hg-stream .4s steps(2) infinite; }
+@keyframes hg-top { from { transform: translateY(-6px); } to { transform: translateY(30px); } }
+@keyframes hg-bot { from { transform: translateY(30px); } to { transform: translateY(-4px); } }
+@keyframes hg-stream { 50% { opacity: .6; } }
+.p-desk {
+  right: max(-30px, calc(50% - var(--sheet-w)/2 - 350px)); bottom: 0; width: 280px;
+  filter: drop-shadow(0 8px 12px rgba(0,0,0,.55)) brightness(.9);
+}
+/* fumaça da vela */
+.smoke { position: absolute; left: calc(max(2vw, calc(50% - var(--sheet-w)/2 - 190px)) + 46px); bottom: calc(2vh + 262px); width: 30px; height: 220px; pointer-events: none; }
+.smoke i {
+  position: absolute; bottom: 0; left: 8px; width: 12px; height: 60px; border-radius: 50%;
+  background: radial-gradient(rgba(230,220,210,.22), transparent 70%);
+  filter: blur(4px);
+  animation: smoke 7s ease-out infinite; opacity: 0;
+}
+.smoke i:nth-child(2) { animation-delay: -2.4s; }
+.smoke i:nth-child(3) { animation-delay: -4.7s; }
+@keyframes smoke {
+  0% { transform: translate(0, 0) scale(.6); opacity: 0; }
+  15% { opacity: 1; }
+  60% { transform: translate(14px, -120px) scale(1.6, 2); opacity: .5; }
+  100% { transform: translate(-8px, -220px) scale(2.4, 3); opacity: 0; }
+}
+/* a luz da vela tremula na sala inteira */
+.flicker {
+  position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(60% 70% at 12% 88%, rgba(255,150,60,.16), transparent 60%),
+    radial-gradient(120% 90% at 50% 50%, transparent 55%, rgba(10,5,2,.55) 100%);
+  animation: flick 2.7s steps(1) infinite;
+}
+@keyframes flick { 0% { opacity: 1; } 18% { opacity: .82; } 26% { opacity: .95; } 44% { opacity: .78; } 61% { opacity: 1; } 78% { opacity: .88; } }
+
+/* prateleira de frascos e carta presa por punhal */
+.p-shelf {
+  left: max(10px, calc(50% - var(--sheet-w)/2 - 300px)); top: calc(var(--tb-h) + 430px);
+  width: 220px; filter: drop-shadow(0 12px 14px rgba(0,0,0,.6)) brightness(.9);
+}
+.p-letter {
+  right: max(20px, calc(50% - var(--sheet-w)/2 - 250px)); top: calc(var(--tb-h) + 320px);
+  width: 170px; transform: rotate(-5deg); filter: drop-shadow(0 10px 12px rgba(0,0,0,.6)) brightness(.9);
+}
+@media (max-height: 860px) { .p-shelf, .p-letter { display: none; } }
+@media (max-width: 1320px) {
+  .p-shelf, .p-letter { display: none; }
+  .p-window { width: 150px; } .p-map { width: 200px; } .p-books { width: 190px; }
+  .hourglass { bottom: calc(1vh + 96px); width: 38px; height: 64px; left: calc(max(-20px, calc(50% - var(--sheet-w)/2 - 340px)) + 46px); }
+  .p-desk { width: 220px; }
+}
+@media (max-width: 1120px) {
+  .p-window, .moonbeams, .p-map, .p-books, .hourglass, .p-desk, .smoke, .p-shelf, .p-letter { display: none; }
+}

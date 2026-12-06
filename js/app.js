@@ -32,7 +32,7 @@
   };
 
   const systemReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const prefs = Object.assign({ sound: true, volume: 0.6, reducedMotion: systemReduced, lastRoom: null }, store.get(PREF_KEY, {}));
+  const prefs = Object.assign({ sound: true, volume: 0.6, ambient: true, ambVolume: 0.45, reducedMotion: systemReduced, lastRoom: null }, store.get(PREF_KEY, {}));
   const doc = Object.assign({ title: '', body: '', updated: null, goal: null }, store.get(DOC_KEY, {}));
   const savePrefs = () => store.set(PREF_KEY, prefs);
 
@@ -64,7 +64,24 @@
     soundSwitch.checked = prefs.sound;
     applyIcons();
     SkrintaSound.setVolume(prefs.sound ? prefs.volume : 0);
+    ambSwitch.checked = prefs.ambient; ambVolEl.value = prefs.ambVolume;
+    SkrintaSound.setAmbientVolume(prefs.sound && prefs.ambient ? prefs.ambVolume : 0);
   }
+  const ambSwitch = $('#ambSwitch'), ambVolEl = $('#ambVolume');
+  ambSwitch.addEventListener('change', () => {
+    prefs.ambient = ambSwitch.checked;
+    if (prefs.ambient && prefs.ambVolume < 0.05) prefs.ambVolume = 0.45;
+    if (prefs.ambient && !prefs.sound) prefs.sound = true;
+    applySound(); savePrefs(); SkrintaSound.unlock();
+  });
+  ambVolEl.addEventListener('input', () => {
+    prefs.ambVolume = parseFloat(ambVolEl.value);
+    prefs.ambient = prefs.ambVolume > 0;
+    applySound(); savePrefs();
+  });
+  // navegadores só liberam áudio depois de um gesto
+  ['pointerdown', 'keydown'].forEach((ev) => document.addEventListener(ev, () => SkrintaSound.unlock(), { capture: true }));
+  document.addEventListener('visibilitychange', () => SkrintaSound.suspend(document.hidden));
   motionBoxes.forEach((b) => b.addEventListener('change', () => {
     prefs.reducedMotion = b.checked; applyMotion(); savePrefs();
   }));
@@ -99,7 +116,7 @@
     closePops(pop);
     pop.hidden = !open;
     b.setAttribute('aria-expanded', String(open));
-    if (open) pop.dispatchEvent(new Event('pop:open'));
+    if (open) { pop.dispatchEvent(new Event('pop:open')); playFor('open'); }
   }));
   document.addEventListener('click', (e) => {
     popBtns.forEach((b) => {
@@ -373,9 +390,9 @@
   btnCopy.addEventListener('click', async () => {
     const ok = await copyText(fullText('txt'));
     btnCopy.classList.toggle('is-done', ok);
+    if (ok) playFor('copy');
     copyLabel.textContent = ok ? 'Copiado!' : 'Não copiou';
     if (ok) btnCopy.querySelector('use').setAttribute('href', '#i-check');
-    if (ok) playFor('enter');
     clearTimeout(copyTimer);
     copyTimer = setTimeout(() => {
       btnCopy.classList.remove('is-done'); copyLabel.textContent = 'Copiar';
@@ -425,11 +442,21 @@
   }, 1000);
   function r(a, b) { return a + Math.random() * (b - a); }
 
+  /* ---------------- Relógio do Escritório ---------------- */
+  const wClock = document.querySelector('.w-clock');
+  setInterval(() => {
+    if (current !== 'escritorio' || !wClock) return;
+    const d = new Date(), s = d.getSeconds(), m = d.getMinutes() + s / 60, h = (d.getHours() % 12) + m / 60;
+    wClock.style.setProperty('--s', s * 6 + 'deg');
+    wClock.style.setProperty('--m', m * 6 + 'deg');
+    wClock.style.setProperty('--h', h * 30 + 'deg');
+  }, 1000);
+
   /* ---------------- Navegação ---------------- */
   function updateResume() {
     const resume = $('#resume');
     const has = (doc.title || doc.body).trim().length > 0;
-    resume.hidden = !has;
+    $('#resumeWrap').hidden = !has;
     if (!has) return;
     const to = prefs.lastRoom && ROOMS[prefs.lastRoom] ? prefs.lastRoom : 'pergaminho';
     resume.href = '#/' + to;
@@ -439,9 +466,33 @@
     $('#resumeMeta').textContent = `${n.toLocaleString('pt-BR')} ${n === 1 ? 'palavra' : 'palavras'} · na sala ${ROOMS[to].name}${when ? ' · ' + when : ''}`;
   }
 
+  /* Apagar o texto (com desfazer, sem caixa de confirmação) */
+  const toast = $('#toast');
+  let undoDoc = null, toastTimer = null;
+  function setDoc(d) {
+    Object.assign(doc, d);
+    titleEl.value = doc.title; textEl.value = doc.body;
+    if (doc.updated || doc.title || doc.body) store.set(DOC_KEY, doc); else localStorage.removeItem(DOC_KEY);
+    stats = measure(textEl.value); limitWasOver = false;
+    updateResume();
+  }
+  $('#resumeDel').addEventListener('click', () => {
+    undoDoc = JSON.parse(JSON.stringify(doc));
+    setDoc({ title: '', body: '', updated: null, goal: null });
+    $('#toastMsg').textContent = `"${undoDoc.title.trim() || 'Sem título'}" foi apagado.`;
+    toast.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { toast.hidden = true; undoDoc = null; }, 8000);
+  });
+  $('#toastUndo').addEventListener('click', () => {
+    if (undoDoc) setDoc(undoDoc);
+    undoDoc = null; toast.hidden = true; clearTimeout(toastTimer);
+  });
+
   function showHome() {
     if (current) saveNow();
     current = null;
+    SkrintaSound.ambient(null);
     body.dataset.room = 'home';
     room.hidden = true; home.hidden = false;
     document.title = 'Skrinta · escrita imersiva';
@@ -464,6 +515,8 @@
       document.title = `${ROOMS[id].name} · Skrinta`;
       applyIcons();
       prefs.lastRoom = id; savePrefs();
+      SkrintaSound.ambient(id);
+      if (fromRoom !== id) playFor('arrive');
       setStatus(doc.updated ? 'Salvo' : '');
       autoGrow(); renderStats();
       const max = document.documentElement.scrollHeight - innerHeight;

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 240">
+  <defs>
+    <linearGradient id="pp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1dfb2"/><stop offset="1" stop-color="#c9a76c"/></linearGradient>
+    <filter id="r"><feTurbulence type="fractalNoise" baseFrequency=".06" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="6"/></filter>
+    <linearGradient id="blade" x1="0" x2="1"><stop offset="0" stop-color="#eef2f6"/><stop offset=".5" stop-color="#9aa4ae"/><stop offset="1" stop-color="#5d6670"/></linearGradient>
+    <linearGradient id="hilt" x1="0" x2="1"><stop offset="0" stop-color="#f6dc9f"/><stop offset=".5" stop-color="#b8873a"/><stop offset="1" stop-color="#6d4c1c"/></linearGradient>
+  </defs>
+  <g filter="url(#r)"><path d="M24 40h150v180H24z" fill="url(#pp)"/></g>
+  <path d="M24 40l75 60 75-60" fill="none" stroke="#a88552" stroke-width="1"/>
+  <g fill="none" stroke="#5a3a1a" stroke-width="1.2" stroke-linecap="round" opacity=".75">
+    <path d="M44 122q30-4 60 0t50-2M44 136q36 4 70 0t40 2M44 150q24-4 50 0t60-2M44 164q30 4 60 0M44 178q40-4 80 0"/>
+  </g>
+  <text x="44" y="200" font-family="Georgia, serif" font-style="italic" font-size="11" fill="#5a3a1a">— D.</text>
+  <circle cx="140" cy="196" r="12" fill="#9b2420"/><circle cx="140" cy="196" r="7" fill="none" stroke="#5e0e0c" stroke-width="1.2"/>
+  <!-- punhal -->
+  <g transform="rotate(32 100 70)">
+    <path d="M97 70l3-62 3 62z" fill="url(#blade)"/>
+    <path d="M100 8v62" stroke="#fff" stroke-opacity=".5" stroke-width=".6"/>
+    <rect x="84" y="68" width="32" height="6" rx="3" fill="url(#hilt)"/>
+    <rect x="96" y="74" width="8" height="26" rx="3" fill="#3a2414"/>
+    <path d="M96 80h8M96 86h8M96 92h8" stroke="#1e130a" stroke-width="1"/>
+    <circle cx="100" cy="104" r="6" fill="url(#hilt)"/><circle cx="100" cy="104" r="2.4" fill="#8e1f1a"/>
+  </g>
+</svg>
