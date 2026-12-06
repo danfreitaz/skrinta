@@ -366,7 +366,7 @@
 .portal-r .plaque p { padding: 10px 52px 0 12px; font-size: 13px; }
 .portal-r .plaque-sound { padding: 0 12px; font-size: 12px; }
 .portal-r .plaque::after {
-  content: "Abrir…"; display: inline-block; margin: 10px 12px 12px;
+  content: "Abrir terminal"; display: inline-block; margin: 10px 12px 12px;
   padding: 5px 18px; font-size: 13px; font-weight: 600;
   background: #c3c3c3; outline: 1px solid #000;
   box-shadow: inset 1px 1px 0 #fff, inset -1px -1px 0 #404040, inset -2px -2px 0 #808080;
