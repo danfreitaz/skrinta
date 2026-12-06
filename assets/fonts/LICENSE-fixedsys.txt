@@ -1,0 +1,2 @@
+Fixedsys Excelsior 3.0 (fsex300.woff)
+Fonte livre de Darien Valentine, distribuída no pacote npm @south-paw/typeface-fixed-system-excelsior (licença MIT, Copyright (c) 2015 Alex Gabites).

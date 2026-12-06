@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Skrinta · escrita imersiva</title>
-  <meta name="description" content="Skrinta: escolha uma sala e escreva com imersão. O visual e o som mudam; o seu texto, não.">
+  <title>Skrita · escrita imersiva</title>
+  <meta name="description" content="Skrita: escolha uma sala e escreva com imersão. O visual e o som mudam; o seu texto, não.">
   <meta name="theme-color" content="#120f14">
   <link rel="icon" id="favicon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,6 +16,7 @@
   <link rel="stylesheet" href="css/orbita.css">
   <link rel="stylesheet" href="css/retro.css">
   <link rel="stylesheet" href="css/escritorio.css">
+  <link rel="stylesheet" href="css/meu.css">
 </head>
 <body data-room="home">
 
@@ -118,6 +119,17 @@
   </symbol>
   <symbol id="i-check" viewBox="0 0 24 24">
     <path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="i-meu" viewBox="0 0 48 48">
+    <g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M24 6c10 0 18 7 18 16 0 6-5 8-9 8h-4c-2 0-3 2-2 4 1 3-1 8-6 8-9 0-15-8-15-18S14 6 24 6z"/>
+    </g>
+    <circle cx="15" cy="21" r="3" fill="#e7c27d"/><circle cx="22" cy="13" r="3" fill="#00f0ff"/><circle cx="32" cy="14" r="3" fill="#9dff9f"/><circle cx="36" cy="22" r="3" fill="#d9622b"/>
+  </symbol>
+  <symbol id="i-brush" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20.5 3.5l-9 9M14 6l4 4"/><path d="M10 13c-2-.3-4 1-4.5 3.2C5 18.5 4 19.6 3 20c2.8 1 6.6.6 8.4-1.4 1.3-1.4 1-3.6-.6-4.9z"/>
+    </g>
   </symbol>
   <symbol id="i-trash" viewBox="0 0 24 24">
     <path d="M4 7h16M9 7V4.8c0-.4.4-.8.8-.8h4.4c.4 0 .8.4.8.8V7M6.5 7l.9 12.2c.1.9.8 1.8 1.8 1.8h5.6c1 0 1.7-.9 1.8-1.8L17.5 7M10 11v6M14 11v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
@@ -310,7 +322,7 @@
   <header class="home-head">
     <div class="brand">
       <svg class="brand-mark" aria-hidden="true"><use href="#i-logo"/></svg>
-      <h1 id="home-title">Skrinta</h1>
+      <h1 id="home-title">Skrita</h1>
     </div>
     <p class="tagline">Atravesse um portal. <em>A história é sua.</em></p>
     <p class="sub">Cada sala muda o visual e o som da escrita. Seu texto atravessa com você, intacto.</p>
@@ -386,12 +398,12 @@
     <a class="portal portal-r" href="#/retro">
       <div class="portal-frame" aria-hidden="true">
         <div class="portal-view pv-r">
-          <b>SKRINTA-DOS 1.0</b>
+          <b>SKRITA-DOS 1.0</b>
           <b>C:\TEXTOS&gt; EDIT</b>
           <i class="pv-title"></i><i></i><i class="s"></i><i></i><i></i><i class="xs"></i>
           <span class="pv-cursor"></span>
         </div>
-        <span class="pv-chin"><span class="pv-badge">Skrinta 95</span><span class="pv-led"></span></span>
+        <span class="pv-chin"><span class="pv-badge">Skrita 95</span><span class="pv-led"></span></span>
       </div>
       <div class="plaque">
         <svg class="plaque-icon" aria-hidden="true"><use href="#i-retro"/></svg>
@@ -425,6 +437,19 @@
       </div>
     </a>
   </div>
+
+  <a class="portal-meu" href="#/meu">
+    <span class="pm-tiles" aria-hidden="true">
+      <i class="t-pergaminho"></i><i class="t-maquina"></i><i class="t-papel"></i>
+      <i class="t-terminal"></i><i class="t-computador"></i><i class="t-holograma"></i>
+    </span>
+    <span class="pm-txt">
+      <span class="pm-kicker">Novo · monte o seu</span>
+      <strong>Meu Ambiente</strong>
+      <span>Escolha a plataforma, a fonte, o som das teclas e o ambiente. Do pergaminho ao holograma, do Fixedsys à Comic Sans.</span>
+    </span>
+    <span class="pm-cta">Montar o meu <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+  </a>
 
   <footer class="home-foot">
     <label class="switch">
@@ -541,7 +566,7 @@
 
      __________
     | ________ |
-    ||SKRINTA ||
+    || SKRITA ||
     ||________||
     |   ____   |
     |  | __ |  |
@@ -591,19 +616,29 @@
     </div>
   </div>
 
+  <div class="scene scene-m" aria-hidden="true">
+    <div class="m-bg"></div>
+    <span class="m-pencil"></span>
+    <span class="m-eraser"></span>
+  </div>
+
   <!-- Menu superior -->
   <header class="topbar" id="topbar">
     <a class="tb-home" href="#/" title="Voltar aos portais">
-      <svg><use href="#i-logo"/></svg><span>Skrinta</span>
+      <svg><use href="#i-logo"/></svg><span>Skrita</span>
     </a>
     <nav class="tb-rooms" aria-label="Trocar de sala">
       <a class="tb-room" href="#/pergaminho" data-room="pergaminho"><span class="tb-medal"><svg><use href="#i-pergaminho"/></svg></span><span class="tb-name">Pergaminho</span></a>
       <a class="tb-room" href="#/orbita" data-room="orbita"><span class="tb-medal"><svg><use href="#i-orbita"/></svg></span><span class="tb-name">Órbita</span></a>
       <a class="tb-room" href="#/retro" data-room="retro"><span class="tb-medal"><svg><use href="#i-retro"/></svg></span><span class="tb-name">Retrô</span></a>
       <a class="tb-room" href="#/escritorio" data-room="escritorio"><span class="tb-medal"><svg><use href="#i-escritorio"/></svg></span><span class="tb-name">Escritório</span></a>
+      <a class="tb-room" href="#/meu" data-room="meu"><span class="tb-medal"><svg><use href="#i-meu"/></svg></span><span class="tb-name">Meu</span></a>
     </nav>
     <div class="tb-tools">
       <span class="tb-status" id="status" aria-live="polite"></span>
+      <button class="tb-btn tb-custom only-m" id="btnCustom" type="button" data-pop="meuPanel" aria-expanded="false" aria-controls="meuPanel" title="Personalizar o meu ambiente">
+        <svg><use href="#i-brush"/></svg><span class="tb-label">Personalizar</span>
+      </button>
       <button class="tb-btn tb-copy" id="btnCopy" type="button" title="Copiar título e texto">
         <svg><use data-icon="copy" href="#i-copy"/></svg><span class="tb-label" id="copyLabel">Copiar</span>
       </button>
@@ -630,6 +665,34 @@
         <button class="pop-item" type="button" data-export="md">
           <b>.md</b><span>Markdown, com o título como cabeçalho</span>
         </button>
+      </div>
+    </div>
+
+    <div class="popover pop-meu" id="meuPanel" hidden>
+      <div class="pop-head"><span class="pop-title">Meu ambiente</span><button class="pop-x" type="button" aria-label="Fechar">×</button></div>
+      <div class="pop-body meu-body">
+        <section class="meu-sec">
+          <h3>Plataforma</h3>
+          <div class="meu-plats" id="meuPlat" role="radiogroup" aria-label="Plataforma"></div>
+        </section>
+        <section class="meu-sec">
+          <h3>Tipografia</h3>
+          <div class="meu-fonts" id="meuFont" role="radiogroup" aria-label="Tipografia"></div>
+          <label class="pop-row"><span>Tamanho <b id="meuSizeVal">20</b></span><input type="range" id="meuSize" min="14" max="32" step="1"></label>
+        </section>
+        <section class="meu-sec">
+          <h3>Som das teclas</h3>
+          <div class="meu-chips" id="meuKeys" role="radiogroup" aria-label="Som das teclas"></div>
+        </section>
+        <section class="meu-sec">
+          <h3>Som ambiente</h3>
+          <div class="meu-chips" id="meuAmb" role="radiogroup" aria-label="Som ambiente"></div>
+        </section>
+        <section class="meu-sec">
+          <h3>Meta</h3>
+          <p class="pop-note" id="meuGoalNote">Sem meta definida.</p>
+          <button class="pop-main" type="button" id="meuGoal">Definir meta ou limite</button>
+        </section>
       </div>
     </div>
 
@@ -689,8 +752,16 @@
 
       <!-- Retrô -->
       <div class="dos-head only-r" aria-hidden="true">
-        <span>SKRINTA-DOS 1.0 &nbsp;(C) 1995</span>
+        <span>SKRITA-DOS 1.0 &nbsp;(C) 1995</span>
         <span>C:\TEXTOS&gt; EDIT</span>
+      </div>
+
+      <!-- Meu Ambiente: molduras de janela (terminal e computador) -->
+      <div class="m-chrome only-m" aria-hidden="true">
+        <div class="m-titlebar"><span class="dots"><i></i><i></i><i></i></span><span class="m-wtitle"></span><span class="m-winbtns"><i>–</i><i>□</i><i>×</i></span></div>
+        <div class="m-toolbar"><b>B</b><i>I</i><u>U</u><span class="sep"></span><span class="m-fontname"></span><span class="m-fontsize"></span><span class="sep"></span><span class="al"><i></i><i></i><i></i></span></div>
+        <div class="m-ruler"></div>
+        <div class="m-prompt"><span class="u">voce@skrita</span>:<span class="d">~/textos</span>$ nano historia.txt</div>
       </div>
 
       <input class="title" id="title" type="text" autocomplete="off" spellcheck="true" aria-label="Título" placeholder="Título">
@@ -772,7 +843,7 @@
     <div class="postit pi2"><span class="tape"></span>cap. 3 →<br>o dragão mente</div>
     <div class="postit pi3">ligar pra Bia ☎ 19h</div>
     <div class="crt-chin">
-      <span class="crt-badge"><i></i><i></i><i></i><i></i> Skrinta 95</span>
+      <span class="crt-badge"><i></i><i></i><i></i><i></i> Skrita 95</span>
       <span class="sticker st-turbo">TURBO</span>
       <span class="sticker st-smile"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#ffd93b" stroke="#c9a400"/><circle cx="8.5" cy="10" r="1.4" fill="#222"/><circle cx="15.5" cy="10" r="1.4" fill="#222"/><path d="M7 14.5q5 5 10 0" fill="none" stroke="#222" stroke-width="1.5" stroke-linecap="round"/></svg></span>
       <span class="crt-vents"><i></i><i></i><i></i><i></i><i></i><i></i></span>
@@ -835,6 +906,11 @@
       <span class="steam"><i></i><i></i><i></i></span>
       <svg><use href="#o-cup"/></svg>
     </div>
+  </div>
+
+  <div class="fx fx-m" aria-hidden="true">
+    <div class="tw-roller"><i class="knob l"></i><i class="knob r"></i></div>
+    <div class="tw-bail"><i></i><i></i></div>
   </div>
 
   <div class="curtain" aria-hidden="true"></div>

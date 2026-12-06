@@ -1,5 +1,5 @@
 /* ==========================================================
-   Skrinta · base
+   Skrita · base
    ========================================================== */
 *, *::before, *::after { box-sizing: border-box; }
 
@@ -28,18 +28,23 @@ a { color: inherit; }
 :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 
 /* ---------- Visibilidade por sala ---------- */
-.only-p, .only-o, .only-r, .only-e, .scene, .fx { display: none; }
+.only-p, .only-o, .only-r, .only-e, .only-m, .scene, .fx { display: none; }
 body[data-room="pergaminho"] .only-p,
 body[data-room="orbita"] .only-o,
 body[data-room="retro"] .only-r,
-body[data-room="escritorio"] .only-e { display: block; }
+body[data-room="escritorio"] .only-e,
+body[data-room="meu"] .only-m { display: block; }
 body[data-room="pergaminho"] .scene-p,
 body[data-room="orbita"] .scene-o,
 body[data-room="retro"] .scene-r,
 body[data-room="escritorio"] .scene-e,
 body[data-room="escritorio"] .fx-e,
 body[data-room="orbita"] .fx-o,
-body[data-room="retro"] .fx-r { display: block; }
+body[data-room="retro"] .fx-r,
+body[data-room="meu"] .scene-m,
+body[data-room="meu"] .fx-m,
+body[data-room="meu"][data-plat="pergaminho"] .scene-p,
+body[data-room="meu"][data-plat="holograma"] .scene-o { display: block; }
 
 /* ---------- Sala: estrutura comum ---------- */
 .room { position: relative; min-height: 100vh; min-height: 100dvh; }
@@ -216,7 +221,7 @@ body.is-typing .dock:hover, .dock:focus-within { opacity: 1; }
   border: 0; background: transparent;
   font-weight: 700;
 }
-.goal-ring, .goal-candle, .goal-blocks { display: none; }
+.goal-ring, .goal-candle, .goal-blocks, .goal-cup { display: none; }
 .goal-ring { width: 30px; height: 30px; transform: rotate(-90deg); }
 .goal-ring circle { fill: none; }
 .goal-track { stroke: currentColor; stroke-width: 3.5; opacity: .2; }
@@ -296,4 +301,17 @@ html[data-motion="reduced"] *::after {
   .stage { padding: calc(var(--tb-h) + 22px) 10px 45vh; }
   .sheet { padding: 48px 26px 40px; }
   .popover { right: 6px; width: min(290px, calc(100vw - 12px)); }
+}
+
+/* Celular com cinco salas: só a sala atual mostra o nome */
+@media (max-width: 760px) {
+  .tb-room:not([aria-current="page"]) .tb-name { display: none; }
+  .tb-room:not([aria-current="page"]) { padding-left: 3px; padding-right: 3px; }
+}
+.tb-btn.only-m { display: none; }
+body[data-room="meu"] .tb-btn.only-m { display: flex; }
+@media (max-width: 760px) {
+  .topbar { gap: 4px; }
+  .tb-rooms .tb-medal { width: 28px; height: 28px; }
+  .tb-tools { gap: 2px; }
 }

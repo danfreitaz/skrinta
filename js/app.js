@@ -1,5 +1,5 @@
 /* ==========================================================
-   Skrinta · app
+   Skrita · app
    ========================================================== */
 (function () {
   'use strict';
@@ -8,8 +8,54 @@
     pergaminho: { name: 'Pergaminho', title: 'Título da obra', body: 'Era uma vez…', words: ['palavra', 'palavras'] },
     orbita:     { name: 'Órbita',     title: 'Nome do registro', body: '> registro iniciado. Comece a transmitir…', words: ['palavra', 'palavras'] },
     retro:      { name: 'Retrô',      title: 'SEM_TITULO.TXT', body: 'C:\\> digite sua história_', words: ['PALAVRA', 'PALAVRAS'] },
-    escritorio: { name: 'Escritório', title: 'Sem título', body: 'Pegue um café e comece a escrever…', words: ['palavra', 'palavras'] }
+    escritorio: { name: 'Escritório', title: 'Sem título', body: 'Pegue um café e comece a escrever…', words: ['palavra', 'palavras'] },
+    meu:        { name: 'Meu Ambiente', title: 'Título', body: 'Do seu jeito. Comece a escrever…', words: ['palavra', 'palavras'] }
   };
+  /* cada sala pronta tem sua família de teclas e seu ambiente; o Meu Ambiente escolhe os seus */
+  const ROOM_SOUND = { pergaminho: 'lareira', orbita: 'nave', retro: 'ventoinha', escritorio: 'cafeteria' };
+
+  /* ---------------- Meu Ambiente: catálogo ---------------- */
+  const PLATS = [
+    { id: 'pergaminho', name: 'Pergaminho' },
+    { id: 'maquina',    name: 'Máquina de escrever' },
+    { id: 'papel',      name: 'Papel' },
+    { id: 'terminal',   name: 'Terminal' },
+    { id: 'computador', name: 'Computador' },
+    { id: 'holograma',  name: 'Holograma' }
+  ];
+  const FONTS = [
+    { id: 'fixedsys',  name: 'Fixedsys',        css: "'Fixedsys Excelsior', Fixedsys, monospace" },
+    { id: 'georgia',   name: 'Georgia',         css: "Georgia, Gelasio, serif", gf: 'Gelasio:ital,wght@0,400;0,700;1,400' },
+    { id: 'garamond',  name: 'Garamond',        css: "'EB Garamond', Garamond, serif" },
+    { id: 'tahoma',    name: 'Tahoma',          css: "Tahoma, Verdana, 'DejaVu Sans', sans-serif" },
+    { id: 'comic',     name: 'Comic Sans',      css: "'Comic Sans MS', 'Comic Neue', 'Chalkboard SE', cursive", gf: 'Comic+Neue:wght@400;700' },
+    { id: 'arial',     name: 'Arial',           css: "Arial, Arimo, Helvetica, sans-serif", gf: 'Arimo:wght@400;700' },
+    { id: 'times',     name: 'Times New Roman', css: "'Times New Roman', Tinos, Times, serif", gf: 'Tinos:ital,wght@0,400;0,700;1,400' },
+    { id: 'calibri',   name: 'Calibri',         css: "Calibri, Carlito, 'Segoe UI', sans-serif", gf: 'Carlito:wght@400;700' },
+    { id: 'courier',   name: 'Courier New',     css: "'Courier New', 'Courier Prime', Courier, monospace", gf: 'Courier+Prime:ital,wght@0,400;0,700;1,400' },
+    { id: 'elite',     name: 'Special Elite',   css: "'Special Elite', 'Courier New', monospace", gf: 'Special+Elite' },
+    { id: 'inter',     name: 'Inter',           css: "Inter, system-ui, sans-serif" },
+    { id: 'newsreader',name: 'Newsreader',      css: "Newsreader, Georgia, serif" },
+    { id: 'lora',      name: 'Lora',            css: "Lora, Georgia, serif", gf: 'Lora:ital,wght@0,400;0,700;1,400' },
+    { id: 'merri',     name: 'Merriweather',    css: "Merriweather, Georgia, serif", gf: 'Merriweather:ital,wght@0,400;0,700;1,400' },
+    { id: 'playfair',  name: 'Playfair Display',css: "'Playfair Display', Georgia, serif", gf: 'Playfair+Display:ital,wght@0,400;0,700;1,400' },
+    { id: 'plex',      name: 'IBM Plex Mono',   css: "'IBM Plex Mono', monospace" },
+    { id: 'vt323',     name: 'VT323',           css: "VT323, monospace" },
+    { id: 'caveat',    name: 'Caveat (à mão)',  css: "Caveat, cursive" }
+  ];
+  const KEYSETS = [
+    { id: 'maquina', name: 'Máquina de escrever' }, { id: 'retro', name: 'Teclado mecânico' },
+    { id: 'escritorio', name: 'Laptop macio' },      { id: 'membrana', name: 'Membrana abafada' },
+    { id: 'pergaminho', name: 'Pena no papel' },     { id: 'lapis', name: 'Lápis' },
+    { id: 'giz', name: 'Giz na lousa' },             { id: 'orbita', name: 'Pulsos digitais' },
+    { id: 'piano', name: 'Piano' },                  { id: 'bolhas', name: "Gotas d'água" },
+    { id: 'none', name: 'Silêncio' }
+  ];
+  const AMBS = [
+    { id: 'chuva', name: 'Chuva' },        { id: 'lareira', name: 'Lareira' },     { id: 'cafeteria', name: 'Cafeteria' },
+    { id: 'biblioteca', name: 'Biblioteca' }, { id: 'floresta', name: 'Floresta' }, { id: 'mar', name: 'Mar' },
+    { id: 'nave', name: 'Nave' },          { id: 'ventoinha', name: 'Ventoinha' }, { id: 'none', name: 'Silêncio' }
+  ];
   const DOC_KEY = 'skrinta:doc';
   const PREF_KEY = 'skrinta:prefs';
 
@@ -33,6 +79,7 @@
 
   const systemReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const prefs = Object.assign({ sound: true, volume: 0.6, ambient: true, ambVolume: 0.45, reducedMotion: systemReduced, lastRoom: null }, store.get(PREF_KEY, {}));
+  prefs.meu = Object.assign({ plat: 'maquina', font: 'courier', size: 20, keys: 'maquina', amb: 'chuva' }, prefs.meu || {});
   const doc = Object.assign({ title: '', body: '', updated: null, goal: null }, store.get(DOC_KEY, {}));
   const savePrefs = () => store.set(PREF_KEY, prefs);
 
@@ -40,7 +87,7 @@
   textEl.value = doc.body;
 
   /* ---------------- Ícones e favicon temáticos ---------------- */
-  const ICON_SET = { pergaminho: 'p', orbita: 'i', retro: 'r', escritorio: 'i' };
+  const ICON_SET = { pergaminho: 'p', orbita: 'i', retro: 'r', escritorio: 'i', meu: 'i' };
   function applyIcons() {
     const pre = ICON_SET[current] || 'i';
     document.querySelectorAll('[data-icon]').forEach((u) => {
@@ -206,7 +253,14 @@
 
   /* ---------------- Sons e digitação ---------------- */
   let current = null;
-  function playFor(kind) { if (current && prefs.sound) SkrintaSound.play(current, kind); }
+  const keysFor = (id) => (id === 'meu' ? prefs.meu.keys : id);
+  const ambFor = (id) => (id === 'meu' ? (prefs.meu.amb === 'none' ? null : prefs.meu.amb) : ROOM_SOUND[id] || null);
+  function playFor(kind) {
+    if (!current || !prefs.sound) return;
+    const fam = keysFor(current);
+    if (fam === 'none') { if (!['key', 'space', 'enter', 'del'].includes(kind)) SkrintaSound.play('escritorio', kind); return; }
+    SkrintaSound.play(fam, kind);
+  }
 
   function kindOf(e) {
     const t = e.inputType || '';
@@ -280,6 +334,7 @@
   const btnGoal = $('#btnGoal');
 
   function renderGoal() {
+    renderMeuGoal();
     const g = doc.goal;
     const isLimit = g?.mode === 'limit';
     dock.classList.toggle('no-goal', !g);
@@ -442,6 +497,69 @@
   }, 1000);
   function r(a, b) { return a + Math.random() * (b - a); }
 
+
+  /* ---------------- Meu Ambiente: painel e aplicação ---------------- */
+  const gfLoaded = new Set();
+  function loadFont(f) {
+    if (!f || !f.gf || gfLoaded.has(f.gf)) return;
+    gfLoaded.add(f.gf);
+    const l = document.createElement('link');
+    l.rel = 'stylesheet';
+    l.href = `https://fonts.googleapis.com/css2?family=${f.gf}&display=swap`;
+    document.head.appendChild(l);
+  }
+  const fontOf = (id) => FONTS.find((f) => f.id === id) || FONTS[8];
+  function applyMeu() {
+    const m = prefs.meu, f = fontOf(m.font);
+    if (current === 'meu') { body.dataset.plat = m.plat; loadFont(f); }
+    else delete body.dataset.plat;
+    const st = document.documentElement.style;
+    st.setProperty('--m-font', f.css);
+    st.setProperty('--m-size', m.size + 'px');
+    const name = document.querySelector('.m-fontname'), size = document.querySelector('.m-fontsize');
+    if (name) { name.textContent = f.name; name.style.fontFamily = f.css; size.textContent = m.size; }
+    const wt = document.querySelector('.m-wtitle');
+    if (wt) wt.textContent = m.plat === 'terminal' ? 'voce@skrita: ~/textos' : `${(titleEl.value.trim() || 'Documento1')} · Skrita Writer`;
+    $('#meuSizeVal').textContent = m.size;
+    $('#meuSize').value = m.size;
+    document.querySelectorAll('.meu-opt').forEach((b) => b.setAttribute('aria-checked', String(m[b.dataset.k] === b.dataset.v)));
+    renderMeuGoal();
+  }
+  function renderMeuGoal() {
+    const g = doc.goal, note = $('#meuGoalNote');
+    if (!note) return;
+    if (!g) { note.textContent = 'Sem meta definida. A meta vale para todas as salas.'; return; }
+    const unit = { words: 'palavras', chars: 'caracteres', nospace: 'caracteres sem espaço' }[g.type];
+    note.textContent = `${g.mode === 'limit' ? 'Limite' : 'Meta'} de ${fmt(g.target)} ${unit}.`;
+  }
+  function setMeu(k, v) {
+    prefs.meu[k] = v; savePrefs(); applyMeu();
+    if (k === 'amb') SkrintaSound.ambient(ambFor('meu'));
+    if (k === 'keys' && v !== 'none' && prefs.sound) {
+      SkrintaSound.unlock();
+      ['key', 'key', 'space', 'key', 'enter'].forEach((kind, i) => setTimeout(() => SkrintaSound.play(v, kind), i * 130));
+    }
+  }
+  function opts(el, k, list, extra) {
+    el.innerHTML = '';
+    list.forEach((o) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'meu-opt'; b.setAttribute('role', 'radio');
+      b.dataset.k = k; b.dataset.v = o.id;
+      if (extra) extra(b, o); else b.textContent = o.name;
+      b.addEventListener('click', (e) => { e.stopPropagation(); setMeu(k, o.id); });
+      el.appendChild(b);
+    });
+  }
+  opts($('#meuPlat'), 'plat', PLATS, (b, o) => { b.classList.add('plat-card'); b.innerHTML = `<span class="pc-prev t-${o.id}"></span><span class="pc-name">${o.name}</span>`; });
+  opts($('#meuFont'), 'font', FONTS, (b, o) => { b.classList.add('font-card'); b.style.fontFamily = o.css; b.innerHTML = `<span class="aa">Aa</span><span>${o.name}</span>`; });
+  opts($('#meuKeys'), 'keys', KEYSETS);
+  opts($('#meuAmb'), 'amb', AMBS);
+  $('#meuSize').addEventListener('input', (e) => { prefs.meu.size = +e.target.value; savePrefs(); applyMeu(); autoGrow(); });
+  $('#meuPanel').addEventListener('pop:open', () => { FONTS.forEach(loadFont); applyMeu(); });
+  $('#meuGoal').addEventListener('click', (e) => { e.stopPropagation(); closePops(); $('#btnGoal').click(); });
+  titleEl.addEventListener('input', () => { if (current === 'meu') applyMeu(); });
+
   /* ---------------- Relógio do Escritório ---------------- */
   const wClock = document.querySelector('.w-clock');
   setInterval(() => {
@@ -495,7 +613,7 @@
     SkrintaSound.ambient(null);
     body.dataset.room = 'home';
     room.hidden = true; home.hidden = false;
-    document.title = 'Skrinta · escrita imersiva';
+    document.title = 'Skrita · escrita imersiva';
     applyIcons();
     updateResume();
     window.scrollTo(0, 0);
@@ -512,10 +630,11 @@
       textEl.placeholder = ROOMS[id].body;
       document.querySelectorAll('.tb-room').forEach((a) =>
         a.dataset.room === id ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
-      document.title = `${ROOMS[id].name} · Skrinta`;
+      document.title = `${ROOMS[id].name} · Skrita`;
       applyIcons();
       prefs.lastRoom = id; savePrefs();
-      SkrintaSound.ambient(id);
+      SkrintaSound.ambient(ambFor(id));
+      applyMeu();
       if (fromRoom !== id) playFor('arrive');
       setStatus(doc.updated ? 'Salvo' : '');
       autoGrow(); renderStats();

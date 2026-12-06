@@ -1,5 +1,5 @@
 /* ==========================================================
-   Skrinta · sons sintetizados (Web Audio, sem arquivos)
+   Skrita · sons sintetizados (Web Audio, sem arquivos)
    Cada sala tem uma família: key, space, enter, del.
    ========================================================== */
 (function () {
@@ -276,14 +276,14 @@
   }
 
   const AMBIENTS = {
-    pergaminho(A) {   // lareira crepitando e vento na janela
+    lareira(A) {      // lareira crepitando e vento na janela
       bed(A, 'brown', { freq: 420 }, 0.22);
       const wind = bed(A, 'pink', { type: 'bandpass', freq: 700, Q: 0.6 }, 0.05);
       lfo(A, wind.g.gain, 0.06, 0.04); lfo(A, wind.f.frequency, 0.045, 250);
       every(A, 60, 420, (t) => noise(t, { type: 'highpass', freq: r(1200, 4200), gain: r(0.03, 0.16), dur: r(0.004, 0.02), attack: 0.0008, dest: A.bus }));
       every(A, 2500, 7000, (t) => { noise(t, { freq: r(500, 900), Q: 1, gain: 0.22, dur: 0.05, attack: 0.001, dest: A.bus }); });
     },
-    orbita(A) {       // motor da nave, ar circulando, telemetria
+    nave(A) {         // motor da nave, ar circulando, telemetria
       const d = ctx.createBiquadFilter(); d.type = 'lowpass'; d.frequency.value = 260; d.connect(A.bus);
       [[55, 0.09], [82.6, 0.05], [110.4, 0.03]].forEach(([f, g]) => { hum({ ...A, bus: d }, f, g, 'sawtooth'); });
       lfo(A, d.frequency, 0.05, 90);
@@ -292,14 +292,14 @@
         for (let i = 0; i < n; i++) tone(t + i * 0.09, { freq: f * (1 + i * 0.25), gain: 0.025, dur: 0.06, dest: A.bus }); });
       every(A, 12000, 22000, (t) => tone(t, { freq: 880, freqEnd: 860, gain: 0.03, dur: 2.2, attack: 0.005, dest: A.bus }));
     },
-    retro(A) {        // ventoinha, zumbido da rede e o HD procurando arquivos
+    ventoinha(A) {    // ventoinha, zumbido da rede e o HD procurando arquivos
       bed(A, 'brown', { freq: 240 }, 0.2);
       bed(A, 'white', { type: 'bandpass', freq: 1300, Q: 2 }, 0.008);
       hum(A, 60, 0.018); hum(A, 120, 0.008);
       every(A, 3500, 11000, (t) => { const n = 3 + ((Math.random() * 7) | 0); let at = t;
         for (let i = 0; i < n; i++) { noise(at, { type: 'highpass', freq: r(1800, 3600), gain: r(0.04, 0.09), dur: 0.006, attack: 0.0005, dest: A.bus }); at += r(0.03, 0.1); } });
     },
-    escritorio(A) {   // burburinho da cafeteria, xícaras e a máquina de espresso
+    cafeteria(A) {    // burburinho da cafeteria, xícaras e a máquina de espresso
       bed(A, 'pink', { type: 'bandpass', freq: 520, Q: 0.8 }, 0.07);
       for (let v = 0; v < 3; v++) {               // vozes ao longe: sílabas sem palavras
         const voice = bed(A, 'pink', { type: 'bandpass', freq: r(320, 900), Q: 4 }, 0);
@@ -311,6 +311,34 @@
         tone(t, { freq: f * 2.71, gain: 0.012, dur: 0.15, attack: 0.001, dest: A.bus });
         if (Math.random() < 0.4) tone(t + r(0.08, 0.2), { freq: f * 1.1, gain: 0.025, dur: 0.25, attack: 0.001, dest: A.bus }); });
       every(A, 22000, 50000, (t) => noise(t, { type: 'highpass', freq: 3200, gain: 0.05, dur: 2.6, attack: 0.4, dest: A.bus }));
+    },
+    chuva(A) {        // chuva no telhado, gotas na calha e trovão distante
+      bed(A, 'pink', { type: 'highpass', freq: 900 }, 0.12);
+      bed(A, 'brown', { freq: 300 }, 0.1);
+      every(A, 20, 90, (t) => noise(t, { freq: r(2500, 6000), Q: 3, gain: r(0.01, 0.05), dur: 0.01, attack: 0.001, dest: A.bus }));
+      every(A, 400, 1400, (t) => tone(t, { freq: r(900, 1600), freqEnd: r(400, 700), gain: 0.03, dur: 0.06, attack: 0.001, dest: A.bus }));
+      every(A, 25000, 60000, (t) => noise(t, { type: 'lowpass', freq: 160, freqEnd: 60, gain: 0.5, dur: 4, attack: 0.6, dest: A.bus }));
+    },
+    mar(A) {          // ondas indo e vindo, gaivota ao longe
+      const w = bed(A, 'pink', { type: 'lowpass', freq: 700 }, 0.05);
+      lfo(A, w.g.gain, 0.09, 0.05); lfo(A, w.f.frequency, 0.09, 450);
+      const w2 = bed(A, 'white', { type: 'bandpass', freq: 2400, Q: 0.5 }, 0.01);
+      lfo(A, w2.g.gain, 0.09, 0.01);
+      every(A, 14000, 30000, (t) => { [0, 0.22].forEach((d) => tone(t + d, { freq: 1900, freqEnd: 1300, gain: 0.012, dur: 0.2, attack: 0.02, dest: A.bus })); });
+    },
+    floresta(A) {     // vento nas folhas, riacho e passarinhos
+      const leaves = bed(A, 'pink', { type: 'bandpass', freq: 1500, Q: 0.5 }, 0.03);
+      lfo(A, leaves.g.gain, 0.07, 0.025);
+      bed(A, 'white', { type: 'bandpass', freq: 4200, Q: 1.5 }, 0.006);
+      every(A, 1800, 6000, (t) => { const base = r(2600, 4200), n = 2 + ((Math.random() * 4) | 0);
+        for (let i = 0; i < n; i++) tone(t + i * r(0.08, 0.14), { freq: base * r(0.9, 1.2), freqEnd: base * r(1.2, 1.5), gain: 0.02, dur: 0.07, attack: 0.005, dest: A.bus }); });
+      every(A, 9000, 20000, (t) => { tone(t, { freq: 620, gain: 0.02, dur: 0.25, attack: 0.03, dest: A.bus }); tone(t + 0.3, { freq: 520, gain: 0.02, dur: 0.35, attack: 0.03, dest: A.bus }); });
+    },
+    biblioteca(A) {   // silêncio de sala grande, relógio de parede e páginas virando
+      bed(A, 'brown', { freq: 180 }, 0.06);
+      every(A, 1000, 1000, (t) => noise(t, { freq: 3200, Q: 6, gain: 0.03, dur: 0.012, attack: 0.001, dest: A.bus }));
+      every(A, 9000, 22000, (t) => noise(t, { freq: 1600, freqEnd: 3600, Q: 0.8, gain: 0.05, dur: 0.35, attack: 0.08, dest: A.bus }));
+      every(A, 20000, 45000, (t) => noise(t, { type: 'lowpass', freq: 500, gain: 0.08, dur: 0.12, attack: 0.01, dest: A.bus }));
     }
   };
 
@@ -334,7 +362,54 @@
   }
   let ambRoom = null;
 
-  const families = { pergaminho, orbita, retro, escritorio };
+  /* ---------------- Teclas extras (Meu Ambiente) ---------------- */
+  const maquina = {   // máquina de escrever: tipo batendo no rolo, sino no fim da linha
+    key(t) {
+      noise(t, { type: 'highpass', freq: r(1500, 2600), gain: r(0.25, 0.34), dur: 0.018, attack: 0.0006 });
+      tone(t, { freq: r(140, 190), freqEnd: 90, gain: 0.22, dur: 0.05, attack: 0.001 });
+      noise(t + 0.004, { freq: 900, Q: 3, gain: 0.08, dur: 0.05 });
+    },
+    space(t) { noise(t, { type: 'lowpass', freq: 1200, gain: 0.2, dur: 0.04, attack: 0.001 }); noise(t + 0.03, { freq: 3000, Q: 4, gain: 0.05, dur: 0.02 }); },
+    enter(t) {
+      tone(t, { freq: 2637, gain: 0.12, dur: 1.1, attack: 0.001 }); tone(t, { freq: 2637 * 2.4, gain: 0.03, dur: 0.5, attack: 0.001 });
+      noise(t + 0.12, { freq: 900, freqEnd: 2400, Q: 1.2, gain: 0.16, dur: 0.45, attack: 0.05 });
+      noise(t + 0.6, { type: 'lowpass', freq: 900, gain: 0.25, dur: 0.06, attack: 0.001 });
+    },
+    del(t) { noise(t, { type: 'lowpass', freq: 1600, gain: 0.18, dur: 0.03 }); tone(t, { freq: 220, gain: 0.08, dur: 0.04 }); }
+  };
+  const lapis = {     // grafite riscando papel
+    key(t) { noise(t, { freq: r(2200, 4200), Q: r(0.6, 1.4), gain: r(0.06, 0.12), dur: r(0.03, 0.07), attack: 0.01 }); },
+    space(t) { noise(t, { freq: 1600, Q: 0.8, gain: 0.05, dur: 0.05, attack: 0.01 }); },
+    enter(t) { noise(t, { freq: 3000, freqEnd: 1400, Q: 0.9, gain: 0.1, dur: 0.18, attack: 0.02 }); noise(t + 0.2, { type: 'lowpass', freq: 600, gain: 0.08, dur: 0.05 }); },
+    del(t) { noise(t, { type: 'lowpass', freq: 900, gain: 0.08, dur: 0.12, attack: 0.02 }); noise(t + 0.06, { type: 'lowpass', freq: 800, gain: 0.07, dur: 0.1, attack: 0.02 }); }
+  };
+  const membrana = {  // teclado de membrana, abafado
+    key(t) { tone(t, { freq: r(170, 220), freqEnd: 110, gain: 0.18, dur: 0.04, attack: 0.002 }); noise(t, { type: 'lowpass', freq: 800, gain: 0.08, dur: 0.03 }); },
+    space(t) { tone(t, { freq: 120, freqEnd: 80, gain: 0.22, dur: 0.06, attack: 0.002 }); noise(t, { type: 'lowpass', freq: 500, gain: 0.1, dur: 0.05 }); },
+    enter(t) { tone(t, { freq: 140, freqEnd: 90, gain: 0.24, dur: 0.07, attack: 0.002 }); noise(t, { type: 'lowpass', freq: 700, gain: 0.12, dur: 0.06 }); },
+    del(t) { tone(t, { freq: 240, freqEnd: 150, gain: 0.14, dur: 0.04, attack: 0.002 }); }
+  };
+  const bolhas = {    // gotinhas d'água
+    key(t) { const f = r(500, 1100); tone(t, { freq: f, freqEnd: f * 2.2, gain: 0.12, dur: 0.07, attack: 0.002 }); },
+    space(t) { tone(t, { freq: 320, freqEnd: 760, gain: 0.14, dur: 0.1, attack: 0.002 }); },
+    enter(t) { [0, 0.07, 0.14].forEach((d, i) => tone(t + d, { freq: 400 + i * 220, freqEnd: (400 + i * 220) * 2, gain: 0.1, dur: 0.08 })); },
+    del(t) { tone(t, { freq: 1200, freqEnd: 500, gain: 0.08, dur: 0.06 }); }
+  };
+  const penta = [523.25, 587.33, 659.25, 783.99, 880, 1046.5, 1174.66];
+  const piano = {     // notas de uma escala pentatônica, nunca desafinam
+    key(t) { const f = pick(penta); tone(t, { freq: f, gain: 0.09, dur: 0.6, attack: 0.003 }); tone(t, { freq: f * 2, gain: 0.02, dur: 0.3, attack: 0.003 }); },
+    space(t) { tone(t, { freq: 261.63, gain: 0.08, dur: 0.8, attack: 0.004 }); },
+    enter(t) { [261.63, 392, 523.25].forEach((f, i) => tone(t + i * 0.06, { freq: f, gain: 0.07, dur: 1.2, attack: 0.004 })); },
+    del(t) { tone(t, { freq: 196, gain: 0.06, dur: 0.3, attack: 0.003 }); }
+  };
+  const giz = {       // giz na lousa
+    key(t) { noise(t, { freq: r(3000, 5200), Q: r(2, 5), gain: r(0.05, 0.1), dur: r(0.03, 0.06), attack: 0.004 }); noise(t, { type: 'lowpass', freq: 400, gain: 0.08, dur: 0.02 }); },
+    space(t) { noise(t, { type: 'lowpass', freq: 500, gain: 0.12, dur: 0.03 }); },
+    enter(t) { noise(t, { freq: 4200, freqEnd: 2600, Q: 3, gain: 0.1, dur: 0.15, attack: 0.01 }); noise(t + 0.16, { type: 'lowpass', freq: 400, gain: 0.14, dur: 0.03 }); },
+    del(t) { noise(t, { type: 'lowpass', freq: 1200, gain: 0.08, dur: 0.18, attack: 0.03 }); }
+  };
+
+  const families = { pergaminho, orbita, retro, escritorio, maquina, lapis, membrana, bolhas, piano, giz };
   const generic = escritorio;
   let last = 0;
 

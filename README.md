@@ -1,6 +1,6 @@
-# Skrinta
+# Skrita
 
-**Skin + escrita.** Um site para escrever com imersão: você escolhe uma sala, e o visual e o som da escrita mudam. O texto continua o mesmo de sala em sala.
+**Skin + escrita.** Publicado em **[skrita.vercel.app](https://skrita.vercel.app)**. Um site para escrever com imersão: você escolhe uma sala, e o visual e o som da escrita mudam. O texto continua o mesmo de sala em sala.
 
 ## Interface
 
@@ -26,6 +26,18 @@
 | **Escritório** | Laptop numa cafeteria no fim da tarde: janela, luminárias, bokeh, planta e café fumegando na mesa. | Teclado de laptop macio, toc toc. Espaço mais grave, Enter com toque duplo e marimba ao bater a meta. |
 
 Todos os sons são **sintetizados no navegador** (Web Audio). Não há arquivos de áudio, cada tecla soa um pouco diferente e não há questão de licença.
+
+## Meu Ambiente
+
+A quinta sala (`#/meu`) é montada por quem escreve. O botão **Personalizar** abre um painel com:
+
+- **Plataforma**: pergaminho, máquina de escrever (rolo e papel que desliza), papel pautado (margem, furos, lápis e borracha), terminal, computador (janela de editor com barra, régua e página) ou holograma.
+- **Tipografia** (18 opções, com prévia na própria fonte): Fixedsys, Georgia, Garamond, Tahoma, Comic Sans, Arial, Times New Roman, Calibri, Courier New, Special Elite, Inter, Newsreader, Lora, Merriweather, Playfair Display, IBM Plex Mono, VT323 e Caveat. O tamanho vai de 14 a 32 px. Fontes de sistema que nem todo aparelho tem usam equivalentes livres de métrica igual (Arimo, Tinos, Carlito, Gelasio, Comic Neue). O Fixedsys é o Fixedsys Excelsior, servido localmente.
+- **Som das teclas** (11): as quatro salas, máquina de escrever com sininho no Enter, lápis, teclado de membrana, bolhas, piano pentatônico, giz e silêncio.
+- **Som ambiente** (9): lareira, nave, ventoinha, cafeteria, chuva, mar, floresta, biblioteca e silêncio.
+- **Meta ou limite**: os mesmos da barra, com atalho no painel.
+
+Tudo fica salvo no navegador.
 
 ## Recursos da v1
 
@@ -61,6 +73,8 @@ index.html        páginas, ícones e ornamentos (SVG)
 css/base.css      estrutura comum, menu, celular, movimento reduzido
 css/home.css      página inicial e prévias das salas
 css/pergaminho.css · css/orbita.css · css/retro.css · css/escritorio.css
+css/meu.css       Meu Ambiente: as seis plataformas e o painel
+assets/fonts/     Fixedsys Excelsior (licença em LICENSE-fixedsys.txt)
 js/sound.js       famílias de som por sala
 js/app.js         navegação, salvamento, folha que cresce, estatísticas, meta, copiar e exportar
 ```

@@ -1,4 +1,4 @@
-# Skrinta — instruções do projeto
+# Skrita — instruções do projeto
 
 Site estático (HTML, CSS e JS puros, sem build). Publicado no Vercel a partir do `main`.
 
@@ -36,7 +36,7 @@ Valem para toda interface deste projeto. Elas têm prioridade sobre escolhas de 
 - Mobile-first quando pertinente.
 - Adaptação para diferentes dimensões de tela.
 
-## Aplicação no Skrinta
+## Aplicação no Skrita
 - Cada sala é um mundo próprio: menu, barra de estatísticas, popovers, botões e ícones seguem a temática da sala, e não só as cores.
 - O texto e o cursor ficam sempre estáveis e legíveis. A riqueza visual mora no cenário e nas molduras.
 - Respeitar a opção "Reduzir movimento" em todo efeito novo.
