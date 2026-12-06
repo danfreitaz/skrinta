@@ -148,3 +148,17 @@ body[data-room="pergaminho"] { background: #1f130b; color: #3b2412; }
   [data-room="pergaminho"] .tb-room { font-size: 11px; }
   .scene-p .candle, .scene-p .inkwell { display: none; }
 }
+
+/* Cores de ação, dock e meta */
+body[data-room="pergaminho"] { --accent: #e7c27d; --accent-ink: #2a180d; --ok: #9cc47a; }
+[data-room="pergaminho"] .tb-copy { font-family: "EB Garamond", serif; font-size: 15px; box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 2px 0 #7a5420; }
+[data-room="pergaminho"] .dock {
+  color: #ecd3a0;
+  background: linear-gradient(#2a180d, #1f120a);
+  border: 1px solid #8a6326;
+  box-shadow: 0 10px 30px rgba(0,0,0,.55), inset 0 1px 0 rgba(231,194,125,.15);
+  font-family: "EB Garamond", serif; font-size: 15px;
+}
+[data-room="pergaminho"] .dock.goal-done { box-shadow: 0 0 0 2px var(--ok), 0 10px 30px rgba(0,0,0,.55); }
+[data-room="pergaminho"] .goal { font-family: "EB Garamond", serif; font-size: 15px; }
+[data-room="pergaminho"] .pop-goal, [data-room="pergaminho"] .pop-export { font-family: "EB Garamond", serif; }

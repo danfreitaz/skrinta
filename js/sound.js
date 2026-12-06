@@ -90,6 +90,12 @@
       tone(t + 0.22, { freq: 2350 * r(0.98, 1.02), gain: 0.09, dur: 0.35, attack: 0.001 });
       tone(t + 0.22, { freq: 3610 * r(0.98, 1.02), gain: 0.05, dur: 0.25, attack: 0.001 });
     },
+    goal(t) {   // sino de bronze ao longe
+      [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+        tone(t + i * 0.12, { freq: f, gain: 0.1, dur: 1.2, attack: 0.004 });
+        tone(t + i * 0.12, { freq: f * 2.76, gain: 0.025, dur: 0.6, attack: 0.002 });
+      });
+    },
     del(t) {
       noise(t, { type: 'lowpass', freq: 1400, gain: 0.12, dur: 0.05, attack: 0.008 });
       noise(t + 0.045, { type: 'lowpass', freq: 1200, gain: 0.09, dur: 0.05, attack: 0.008 });
@@ -114,6 +120,11 @@
       tone(t, { type: 'square', freq: 260, freqEnd: 780, gain: 0.03, dur: 0.14, lowpass: 1800 });
       [0.15, 0.28, 0.41].forEach((d, i) =>
         tone(t + d, { type: 'sine', freq: 1567.98, gain: 0.07 / (i + 1), dur: 0.09 }));
+    },
+    goal(t) {   // arpejo de confirmação da nave
+      [783.99, 987.77, 1174.66, 1567.98, 2349.32].forEach((f, i) =>
+        tone(t + i * 0.07, { freq: f, gain: 0.09, dur: 0.18 }));
+      tone(t + 0.36, { type: 'sine', freq: 196, freqEnd: 392, gain: 0.12, dur: 0.5, attack: 0.02 });
     },
     del(t) {
       tone(t, { type: 'square', freq: 1100, freqEnd: 520, gain: 0.05, dur: 0.07, lowpass: 2400 });
@@ -140,6 +151,10 @@
       clack(t, 140, 0.42);
       noise(t + 0.006, { freq: 1300, Q: 1.5, gain: 0.16, dur: 0.04 });
       noise(t + 0.11, { type: 'highpass', freq: 2600, gain: 0.12, dur: 0.014 });
+    },
+    goal(t) {   // bipe do alto-falante do PC
+      tone(t, { type: 'square', freq: 1046.5, gain: 0.05, dur: 0.11, lowpass: 3000 });
+      tone(t + 0.15, { type: 'square', freq: 1568, gain: 0.05, dur: 0.2, lowpass: 3000 });
     },
     del(t) {
       clack(t, r(240, 300), 0.24);

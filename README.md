@@ -15,8 +15,11 @@ Todos os sons são **sintetizados no navegador** (Web Audio). Não há arquivos 
 ## Recursos da v1
 
 - Uma folha só (título e texto) que **cresce indefinidamente** a cada Enter. A página inteira rola, sem caixa de rolagem interna.
+- **Estatísticas ao vivo**: palavras, caracteres com espaço, caracteres sem espaço, parágrafos e tempo de leitura (as duas últimas aparecem em telas largas).
+- **Meta** de palavras, caracteres ou caracteres sem espaço, com anel de progresso, atalhos de valor e uma comemoração com som próprio de cada sala ao cruzar a meta.
+- **Copiar** título e texto com um clique (botão principal do menu).
+- Exportação em `.txt` e `.md` (o título vira cabeçalho `#`).
 - Salvamento automático no navegador (`localStorage`). Sem login.
-- Exportação em `.txt`.
 - Controle de som (liga/desliga e volume), lembrado entre visitas.
 - Opção **Reduzir movimento**, que já vem ativada se o sistema pedir.
 - O menu se apaga enquanto você digita e volta ao passar o mouse.
@@ -40,7 +43,7 @@ css/base.css      estrutura comum, menu, celular, movimento reduzido
 css/home.css      página inicial e prévias das salas
 css/pergaminho.css · css/orbita.css · css/retro.css
 js/sound.js       famílias de som por sala
-js/app.js         navegação, salvamento, folha que cresce, exportação
+js/app.js         navegação, salvamento, folha que cresce, estatísticas, meta, copiar e exportar
 ```
 
 ## Próxima rodada

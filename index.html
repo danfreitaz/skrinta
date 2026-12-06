@@ -109,6 +109,15 @@
       <path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/>
     </g>
   </symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+      <rect x="8.5" y="8.5" width="11" height="12" rx="2.2" fill="currentColor" fill-opacity=".14"/>
+      <path d="M15.5 8.5V5.7a2.2 2.2 0 0 0-2.2-2.2H6.7a2.2 2.2 0 0 0-2.2 2.2v8.6a2.2 2.2 0 0 0 2.2 2.2h1.8"/>
+    </g>
+  </symbol>
+  <symbol id="i-check" viewBox="0 0 24 24">
+    <path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24">
     <path d="M5 12h13M13 6.5 18.5 12 13 17.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
   </symbol>
@@ -319,17 +328,36 @@
     </nav>
     <div class="tb-tools">
       <span class="tb-status" id="status" aria-live="polite"></span>
-      <button class="tb-btn" id="btnSound" type="button" aria-pressed="true" title="Som ligado">
+      <button class="tb-btn tb-copy" id="btnCopy" type="button" title="Copiar título e texto">
+        <svg><use href="#i-copy"/></svg><span class="tb-label" id="copyLabel">Copiar</span>
+      </button>
+      <button class="tb-btn" id="btnExport" type="button" data-pop="exportMenu" aria-expanded="false" aria-controls="exportMenu" title="Exportar">
+        <svg><use href="#i-download"/></svg><span class="tb-label">Exportar</span>
+      </button>
+      <button class="tb-btn tb-sound" id="btnSound" type="button" aria-pressed="true" title="Som ligado">
         <svg class="ico-on"><use href="#i-sound"/></svg><svg class="ico-off"><use href="#i-mute"/></svg><span class="tb-label">Som</span>
       </button>
-      <button class="tb-btn" id="btnSettings" type="button" aria-expanded="false" aria-controls="settings" title="Ajustes">
+      <button class="tb-btn" id="btnSettings" type="button" data-pop="settings" aria-expanded="false" aria-controls="settings" title="Ajustes">
         <svg><use href="#i-sliders"/></svg><span class="tb-label">Ajustes</span>
       </button>
-      <button class="tb-btn" id="btnExport" type="button" title="Exportar como .txt">
-        <svg><use href="#i-download"/></svg><span class="tb-label">.txt</span>
+    </div>
+
+    <div class="popover pop-export" id="exportMenu" hidden>
+      <span class="pop-title">Exportar como</span>
+      <button class="pop-item" type="button" data-export="txt">
+        <b>.txt</b><span>Texto simples, abre em qualquer lugar</span>
+      </button>
+      <button class="pop-item" type="button" data-export="md">
+        <b>.md</b><span>Markdown, com o título como cabeçalho</span>
       </button>
     </div>
+
     <div class="popover" id="settings" hidden>
+      <label class="pop-row switch">
+        <input type="checkbox" id="soundSwitch">
+        <span class="switch-ui" aria-hidden="true"></span>
+        Som das teclas
+      </label>
       <label class="pop-row">
         <span>Volume</span>
         <input type="range" id="volume" min="0" max="1" step="0.05">
@@ -380,10 +408,46 @@
 
       <footer class="sheet-foot" aria-hidden="true">
         <span id="pos" class="only-r"></span>
-        <span id="count">0 palavras</span>
       </footer>
     </article>
   </main>
+
+  <!-- Estatísticas e meta -->
+  <div class="dock" id="dock">
+    <div class="stats" aria-live="off">
+      <span class="st"><b id="stWords">0</b> <em data-full="palavras" data-short="pal.">palavras</em></span>
+      <span class="st"><b id="stChars">0</b> <em data-full="caracteres" data-short="car.">caracteres</em></span>
+      <span class="st"><b id="stNoSp">0</b> <em data-full="sem espaço" data-short="s/ esp.">sem espaço</em></span>
+      <span class="st st-extra"><b id="stParas">0</b> <em>parágrafos</em></span>
+      <span class="st st-extra"><b id="stRead">0 min</b> <em>de leitura</em></span>
+    </div>
+    <button class="goal" id="btnGoal" type="button" data-pop="goalPop" aria-expanded="false" aria-controls="goalPop">
+      <svg class="goal-ring" viewBox="0 0 36 36" aria-hidden="true">
+        <circle class="goal-track" cx="18" cy="18" r="15"/>
+        <circle class="goal-fill" id="goalFill" cx="18" cy="18" r="15" pathLength="100" stroke-dasharray="0 100"/>
+      </svg>
+      <span class="goal-text" id="goalLabel">Meta</span>
+    </button>
+
+    <div class="popover pop-goal" id="goalPop" hidden>
+      <span class="pop-title">Meta da escrita</span>
+      <div class="seg" role="radiogroup" aria-label="Medir por">
+        <label><input type="radio" name="goalType" value="words" checked><span>Palavras</span></label>
+        <label><input type="radio" name="goalType" value="chars"><span>Caracteres</span></label>
+        <label><input type="radio" name="goalType" value="nospace"><span>Sem espaço</span></label>
+      </div>
+      <label class="pop-row">
+        <span>Quantidade</span>
+        <input type="number" id="goalTarget" min="1" step="1" inputmode="numeric" placeholder="ex.: 1000">
+      </label>
+      <div class="goal-quick" id="goalQuick"></div>
+      <div class="pop-actions">
+        <button type="button" class="pop-ghost" id="goalClear">Remover meta</button>
+        <button type="button" class="pop-main" id="goalSave">Definir meta</button>
+      </div>
+      <p class="pop-note" id="goalNote">Conta só o texto, sem o título.</p>
+    </div>
+  </div>
 
   <!-- Efeitos de tela por cima (não interceptam cliques) -->
   <div class="fx fx-o" aria-hidden="true">

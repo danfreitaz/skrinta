@@ -6,7 +6,7 @@
 
   const ROOMS = {
     pergaminho: { name: 'Pergaminho', title: 'Título da obra', body: 'Era uma vez…', words: ['palavra', 'palavras'] },
-    orbita:     { name: 'Órbita',     title: 'Identificação do registro', body: '> registro iniciado. Comece a transmitir…', words: ['palavra', 'palavras'] },
+    orbita:     { name: 'Órbita',     title: 'Nome do registro', body: '> registro iniciado. Comece a transmitir…', words: ['palavra', 'palavras'] },
     retro:      { name: 'Retrô',      title: 'SEM_TITULO.TXT', body: 'C:\\> digite sua história_', words: ['PALAVRA', 'PALAVRAS'] }
   };
   const DOC_KEY = 'skrinta:doc';
@@ -16,9 +16,12 @@
   const body = document.body;
   const home = $('#home'), room = $('#room');
   const titleEl = $('#title'), textEl = $('#body');
-  const statusEl = $('#status'), countEl = $('#count'), posEl = $('#pos');
-  const btnSound = $('#btnSound'), btnSettings = $('#btnSettings'), btnExport = $('#btnExport');
-  const settings = $('#settings'), volumeEl = $('#volume');
+  const statusEl = $('#status'), posEl = $('#pos');
+  const btnSound = $('#btnSound'), btnCopy = $('#btnCopy'), copyLabel = $('#copyLabel');
+  const volumeEl = $('#volume'), soundSwitch = $('#soundSwitch');
+  const dock = $('#dock'), goalFill = $('#goalFill'), goalLabel = $('#goalLabel');
+  const goalTarget = $('#goalTarget'), goalQuick = $('#goalQuick'), goalNote = $('#goalNote');
+  const stEl = { words: $('#stWords'), chars: $('#stChars'), nospace: $('#stNoSp'), paras: $('#stParas'), read: $('#stRead') };
   const motionBoxes = document.querySelectorAll('.js-motion');
 
   /* ---------------- Armazenamento ---------------- */
@@ -29,7 +32,7 @@
 
   const systemReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const prefs = Object.assign({ sound: true, volume: 0.6, reducedMotion: systemReduced, lastRoom: null }, store.get(PREF_KEY, {}));
-  const doc = Object.assign({ title: '', body: '', updated: null }, store.get(DOC_KEY, {}));
+  const doc = Object.assign({ title: '', body: '', updated: null, goal: null }, store.get(DOC_KEY, {}));
   const savePrefs = () => store.set(PREF_KEY, prefs);
 
   titleEl.value = doc.title;
@@ -45,17 +48,20 @@
     btnSound.title = prefs.sound ? 'Som ligado (clique para silenciar)' : 'Som desligado (clique para ligar)';
     btnSound.querySelector('.tb-label').textContent = prefs.sound ? 'Som' : 'Mudo';
     volumeEl.value = prefs.volume;
+    soundSwitch.checked = prefs.sound;
     SkrintaSound.setVolume(prefs.sound ? prefs.volume : 0);
   }
   motionBoxes.forEach((b) => b.addEventListener('change', () => {
     prefs.reducedMotion = b.checked; applyMotion(); savePrefs();
   }));
-  btnSound.addEventListener('click', () => {
-    prefs.sound = !prefs.sound;
-    if (prefs.sound && prefs.volume < 0.05) prefs.volume = 0.6;
+  function setSound(on) {
+    prefs.sound = on;
+    if (on && prefs.volume < 0.05) prefs.volume = 0.6;
     applySound(); savePrefs();
-    if (prefs.sound) { SkrintaSound.unlock(); playFor('key'); }
-  });
+    if (on) { SkrintaSound.unlock(); playFor('key'); }
+  }
+  btnSound.addEventListener('click', () => setSound(!prefs.sound));
+  soundSwitch.addEventListener('change', () => setSound(soundSwitch.checked));
   volumeEl.addEventListener('input', () => {
     prefs.volume = parseFloat(volumeEl.value);
     prefs.sound = prefs.volume > 0;
@@ -63,21 +69,36 @@
   });
   volumeEl.addEventListener('change', () => playFor('key'));
 
-  btnSettings.addEventListener('click', (e) => {
+  /* ---------------- Popovers (ajustes, exportar, meta) ---------------- */
+  const popBtns = document.querySelectorAll('[data-pop]');
+  function closePops(except) {
+    popBtns.forEach((b) => {
+      const pop = document.getElementById(b.dataset.pop);
+      if (pop === except) return;
+      pop.hidden = true; b.setAttribute('aria-expanded', 'false');
+    });
+  }
+  popBtns.forEach((b) => b.addEventListener('click', (e) => {
     e.stopPropagation();
-    const open = settings.hidden;
-    settings.hidden = !open;
-    btnSettings.setAttribute('aria-expanded', String(open));
-  });
+    const pop = document.getElementById(b.dataset.pop);
+    const open = pop.hidden;
+    closePops(pop);
+    pop.hidden = !open;
+    b.setAttribute('aria-expanded', String(open));
+    if (open) pop.dispatchEvent(new Event('pop:open'));
+  }));
   document.addEventListener('click', (e) => {
-    if (!settings.hidden && !settings.contains(e.target)) {
-      settings.hidden = true; btnSettings.setAttribute('aria-expanded', 'false');
-    }
+    popBtns.forEach((b) => {
+      const pop = document.getElementById(b.dataset.pop);
+      if (!pop.hidden && !pop.contains(e.target)) { pop.hidden = true; b.setAttribute('aria-expanded', 'false'); }
+    });
   });
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && !settings.hidden) {
-      settings.hidden = true; btnSettings.setAttribute('aria-expanded', 'false'); btnSettings.focus();
-    }
+    if (e.key !== 'Escape') return;
+    popBtns.forEach((b) => {
+      const pop = document.getElementById(b.dataset.pop);
+      if (!pop.hidden) { pop.hidden = true; b.setAttribute('aria-expanded', 'false'); b.focus(); }
+    });
   });
 
   /* ---------------- Salvamento ---------------- */
@@ -117,10 +138,33 @@
     if (over > 0) window.scrollBy(0, over);
   }
 
+  /* ---------------- Estatísticas ao vivo ---------------- */
+  const fmt = (n) => n.toLocaleString('pt-BR');
+  function countChars(str) { let n = 0; for (const _ of str) n++; return n; }   // conta acentos e emojis como 1
+  function measure(text) {
+    return {
+      words: (text.match(/\S+/g) || []).length,
+      chars: countChars(text.replace(/\n/g, '')),
+      nospace: countChars(text.replace(/\s/g, '')),
+      paras: text.split(/\n\s*\n|\n/).filter((p) => p.trim()).length
+    };
+  }
+  let stats = measure(textEl.value);
+  let statsFrame = 0;
   function updateCount() {
-    const n = (textEl.value.trim().match(/\S+/g) || []).length;
-    const w = ROOMS[current]?.words || ['palavra', 'palavras'];
-    countEl.textContent = `${n.toLocaleString('pt-BR')} ${n === 1 ? w[0] : w[1]}`;
+    cancelAnimationFrame(statsFrame);
+    statsFrame = requestAnimationFrame(renderStats);
+  }
+  function renderStats() {
+    stats = measure(textEl.value);
+    stEl.words.textContent = fmt(stats.words);
+    stEl.chars.textContent = fmt(stats.chars);
+    stEl.nospace.textContent = fmt(stats.nospace);
+    stEl.paras.textContent = fmt(stats.paras);
+    const min = stats.words / 200;
+    stEl.read.textContent = stats.words === 0 ? '0 min' : min < 1 ? '< 1 min' : `${Math.round(min)} min`;
+    stEl.words.nextElementSibling.textContent = stats.words === 1 ? 'palavra' : 'palavras';
+    renderGoal();
     if (current === 'retro') {
       const before = textEl.value.slice(0, textEl.selectionStart);
       const lines = before.split('\n');
@@ -166,6 +210,7 @@
     });
     el.addEventListener('input', () => {
       if (el === textEl) { autoGrow(lastKind === 'del' || lastKind === null); keepCaretInView(); }
+      goalArmed = true;
       updateCount(); typingFeedback(); scheduleSave();
     });
   });
@@ -187,22 +232,124 @@
     }
   });
 
-  /* ---------------- Exportar .txt ---------------- */
-  btnExport.addEventListener('click', () => {
-    saveNow();
+  /* ---------------- Meta ---------------- */
+  const GOAL = {
+    words:   { label: 'palavras',   short: 'pal.',    quick: [250, 500, 1000, 2000] },
+    chars:   { label: 'caracteres', short: 'car.',    quick: [1000, 2500, 5000, 10000] },
+    nospace: { label: 'caracteres sem espaço', short: 's/ esp.', quick: [800, 2000, 4000, 8000] }
+  };
+  let goalWasDone = false;
+  const goalRadios = document.querySelectorAll('input[name="goalType"]');
+  const chosenType = () => [...goalRadios].find((r) => r.checked)?.value || 'words';
+
+  function renderGoal() {
+    const g = doc.goal;
+    dock.classList.toggle('no-goal', !g);
+    if (!g) {
+      goalLabel.textContent = 'Meta';
+      $('#btnGoal').title = 'Definir uma meta';
+      dock.classList.remove('goal-done');
+      goalWasDone = false;
+      return;
+    }
+    const value = stats[g.type];
+    const pct = Math.min(100, (value / g.target) * 100);
+    goalFill.setAttribute('stroke-dasharray', `${pct.toFixed(1)} 100`);
+    const done = value >= g.target;
+    goalLabel.textContent = done ? `${fmt(value)} ✓` : `${Math.floor(pct)}%`;
+    $('#btnGoal').title = `Meta: ${fmt(value)} de ${fmt(g.target)} ${GOAL[g.type].label}`;
+    dock.classList.toggle('goal-done', done);
+    if (done && !goalWasDone && goalArmed) {
+      playFor('goal');
+      if (!prefs.reducedMotion) {
+        dock.classList.remove('celebrate'); void dock.offsetWidth; dock.classList.add('celebrate');
+      }
+      setStatus('Meta alcançada!');
+    }
+    goalWasDone = done;
+  }
+  // a comemoração só acontece quando a meta é cruzada escrevendo, não ao abrir a página
+  let goalArmed = false;
+
+  function renderQuick() {
+    const type = chosenType();
+    goalQuick.innerHTML = '';
+    GOAL[type].quick.forEach((n) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.textContent = fmt(n);
+      b.addEventListener('click', () => { goalTarget.value = n; goalTarget.focus(); });
+      goalQuick.appendChild(b);
+    });
+    const now = stats[type];
+    goalNote.textContent = `Agora: ${fmt(now)} ${GOAL[type].label}. Conta só o texto, sem o título.`;
+  }
+  goalRadios.forEach((r) => r.addEventListener('change', renderQuick));
+  $('#goalPop').addEventListener('pop:open', () => {
+    const g = doc.goal;
+    goalRadios.forEach((r) => (r.checked = r.value === (g ? g.type : 'words')));
+    goalTarget.value = g ? g.target : '';
+    renderQuick();
+    setTimeout(() => goalTarget.focus(), 30);
+  });
+  function saveGoal() {
+    const target = Math.round(Number(goalTarget.value));
+    if (!target || target < 1) { goalTarget.focus(); return; }
+    doc.goal = { type: chosenType(), target };
+    goalWasDone = stats[doc.goal.type] >= target;   // meta já batida não comemora de novo
+    saveNow(); renderGoal(); closePops();
+  }
+  $('#goalSave').addEventListener('click', saveGoal);
+  goalTarget.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); saveGoal(); } });
+  $('#goalClear').addEventListener('click', () => { doc.goal = null; saveNow(); renderGoal(); closePops(); });
+
+  /* ---------------- Copiar e exportar ---------------- */
+  function fullText(kind) {
     const t = titleEl.value.trim();
-    const content = (t ? t + '\n\n' : '') + textEl.value;
+    if (kind === 'md') return (t ? `# ${t}\n\n` : '') + textEl.value;
+    return (t ? t + '\n\n' : '') + textEl.value;
+  }
+  async function copyText(str) {
+    try { await navigator.clipboard.writeText(str); return true; }
+    catch {
+      const ta = document.createElement('textarea');
+      ta.value = str; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;opacity:0;top:0';
+      document.body.appendChild(ta); ta.select();
+      let ok = false; try { ok = document.execCommand('copy'); } catch {}
+      ta.remove(); return ok;
+    }
+  }
+  let copyTimer = null;
+  btnCopy.addEventListener('click', async () => {
+    const ok = await copyText(fullText('txt'));
+    btnCopy.classList.toggle('is-done', ok);
+    copyLabel.textContent = ok ? 'Copiado!' : 'Não copiou';
+    btnCopy.querySelector('use').setAttribute('href', ok ? '#i-check' : '#i-copy');
+    if (ok) playFor('enter');
+    clearTimeout(copyTimer);
+    copyTimer = setTimeout(() => {
+      btnCopy.classList.remove('is-done'); copyLabel.textContent = 'Copiar';
+      btnCopy.querySelector('use').setAttribute('href', '#i-copy');
+    }, 1800);
+  });
+
+  document.querySelectorAll('[data-export]').forEach((b) => b.addEventListener('click', () => {
+    saveNow();
+    const ext = b.dataset.export;
+    const t = titleEl.value.trim();
     const slug = (t || 'sem-titulo')
       .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
       .replace(/[^\w\s-]/g, '').trim().replace(/\s+/g, '-').toLowerCase().slice(0, 60) || 'sem-titulo';
-    const blob = new Blob([content.replace(/\n/g, '\r\n')], { type: 'text/plain;charset=utf-8' });
+    let content = fullText(ext);
+    if (ext === 'txt') content = content.replace(/\n/g, '\r\n');
+    const type = ext === 'md' ? 'text/markdown;charset=utf-8' : 'text/plain;charset=utf-8';
     const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = slug + '.txt';
+    a.href = URL.createObjectURL(new Blob([content], { type }));
+    a.download = `${slug}.${ext}`;
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 1500);
-    setStatus('Exportado');
-  });
+    closePops();
+    setStatus(`Exportado .${ext}`);
+  }));
 
   /* ---------------- HUD da Órbita ---------------- */
   const hud = {};
@@ -258,7 +405,7 @@
       document.title = `${ROOMS[id].name} · Skrinta`;
       prefs.lastRoom = id; savePrefs();
       setStatus(doc.updated ? 'Salvo' : '');
-      autoGrow(); updateCount();
+      autoGrow(); renderStats();
       const max = document.documentElement.scrollHeight - innerHeight;
       window.scrollTo(0, fromRoom ? ratio * max : 0);
       if (document.fonts) document.fonts.ready.then(autoGrow);
@@ -278,7 +425,7 @@
 
   function route() {
     const id = location.hash.replace(/^#\/?/, '');
-    settings.hidden = true;
+    closePops();
     if (ROOMS[id]) enterRoom(id); else showHome();
   }
 
