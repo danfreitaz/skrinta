@@ -235,7 +235,24 @@
   document.addEventListener('visibilitychange', () => { if (document.hidden) saveNow(); });
 
   /* ---------------- Folha que cresce ---------------- */
+  // As guias decoram as quebras do textarea sem interferir na edição.
+  const paragraphGuides = $('#paragraphGuides');
+  let guidedText = null;
+  function updateParagraphGuides() {
+    const plat = body.dataset.plat;
+    if (plat !== 'messenger' && plat !== 'jornal') return;
+    if (guidedText === textEl.value) return;
+    guidedText = textEl.value;
+    const paragraphs = guidedText.split('\n');
+    paragraphs.forEach((text, i) => {
+      const guide = paragraphGuides.children[i] || paragraphGuides.appendChild(document.createElement('span'));
+      if (guide.textContent !== text) guide.textContent = text;
+      guide.classList.toggle('is-blank', i < paragraphs.length - 1 && !text.trim());
+    });
+    while (paragraphGuides.children.length > paragraphs.length) paragraphGuides.lastElementChild.remove();
+  }
   function autoGrow(full = true) {
+    updateParagraphGuides();
     // ao escrever só cresce (barato); ao apagar ou trocar de sala, remede tudo
     if (!full) {
       if (textEl.scrollHeight > textEl.clientHeight) textEl.style.height = textEl.scrollHeight + 'px';
