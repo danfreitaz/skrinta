@@ -28,7 +28,7 @@
     { id: 'crt',       name: 'CRT',            preset: { font: 'fixedsys', keys: 'teclas-crt', amb: 'tubo-crt' } },
     { id: 'horror',    name: 'Horror',         preset: { font: 'garamond', keys: 'ecos-cripta', amb: 'cemiterio' } },
     { id: 'fofo',      name: 'Fofo',           preset: { font: 'nunito', keys: 'pipoca', amb: 'caixinha' } },
-    { id: 'pedra',     name: 'Pedra',          preset: { font: 'alegreya', keys: 'cinzel', amb: 'abrigo-rochoso' } },
+    { id: 'pedra',     name: 'Pedra',          preset: { font: 'caesar-dressing', keys: 'cinzel', amb: 'abrigo-rochoso' } },
     { id: 'messenger', name: 'Messenger',      preset: { font: 'inter', keys: 'toques-chat', amb: 'sala-mensagens' } },
     { id: 'jornal',    name: 'Jornal',         preset: { font: 'newsreader', keys: 'redacao', amb: 'imprensa' } }
   ];
@@ -55,7 +55,8 @@
     { id: 'patrick',   name: 'Patrick Hand',   css: "'Patrick Hand', Caveat, cursive", gf: 'Patrick+Hand' },
     { id: 'literata',  name: 'Literata',       css: "Literata, Georgia, serif", gf: 'Literata:wght@400;700' },
     { id: 'nunito',    name: 'Nunito',         css: "Nunito, system-ui, sans-serif", gf: 'Nunito:wght@400;700' },
-    { id: 'alegreya',  name: 'Alegreya',       css: "Alegreya, Georgia, serif", gf: 'Alegreya:wght@400;700' }
+    { id: 'alegreya',  name: 'Alegreya',       css: "Alegreya, Georgia, serif", gf: 'Alegreya:wght@400;700' },
+    { id: 'caesar-dressing', name: 'Caesar Dressing', css: "'Caesar Dressing', sans-serif", gf: 'Caesar+Dressing' }
   ];
   const KEYSETS = [
     { id: 'maquina', name: 'Máquina de escrever' }, { id: 'retro', name: 'Teclado mecânico' },
