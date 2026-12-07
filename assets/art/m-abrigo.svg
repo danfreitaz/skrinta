@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 900">
+  <defs>
+    <radialGradient id="luz" cx=".48" cy=".77" r=".77">
+      <stop stop-color="#9d6340"/>
+      <stop offset=".61" stop-color="#64432f"/>
+      <stop offset="1" stop-color="#271d18"/>
+    </radialGradient>
+    <filter id="grao">
+      <feTurbulence type="fractalNoise" baseFrequency=".023 .039" numOctaves="4" seed="9"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".23"/></feComponentTransfer>
+    </filter>
+    <g id="cervo" fill="none" stroke="#3a2019" stroke-linecap="round" stroke-linejoin="round" stroke-width="6">
+      <path d="M6 53 31 40 77 41 122 20 136 6 153 12 162 27 143 31 111 63 80 72 32 64Z"/>
+      <path d="m34 61-6 48-14 15m43-54 11 31-2 26m32-58 22 30 3 25m-10-63 11 26 24 23M134 8l-7-21 4-22m-4 22-17-6-7-18m36 43 12-21 18-9m-18 9 4-23"/>
+      <path d="m47 49 21 9 28-10"/>
+    </g>
+    <path id="mao" d="M0 36c-4-7-13-18-17-24-2-4 1-7 5-5l10 10-3-32c0-5 5-5 6-1l5 22 2-32c1-5 6-5 6 1l1 30 6-25c1-5 6-4 6 1l-3 29 7-13c3-4 7-2 6 2l-6 26c-3 11-11 17-22 15Z"/>
+  </defs>
+  <path d="M0 0h1500v900H0z" fill="url(#luz)"/>
+  <path d="M0 0h1500v900H0z" filter="url(#grao)" opacity=".7"/>
+  <g fill="none" stroke="#25180f" stroke-opacity=".36">
+    <path d="m0 208 124-50 99 15 113-52 117 11 38-30 208 28 134-29 161 40 160-22 156 41 190-29M0 702l132-55 133 13 118-48 234 54 125-38 237 49 105-45 102 32 113-45 201 39" stroke-width="6"/>
+    <path d="m86 205 35 91-29 64 22 67-68 108M1337 151l-33 93 45 91-20 96 59 125m-110 168 42-39 20 34 113 45" stroke-width="3"/>
+  </g>
+  <g fill="#ab4427" opacity=".63">
+    <use href="#mao" transform="translate(153 330) rotate(-22) scale(1.45)"/>
+    <use href="#mao" transform="translate(249 290) rotate(20) scale(1.1)"/>
+    <use href="#mao" transform="translate(1294 571) rotate(20) scale(1.55)"/>
+    <circle cx="1338" cy="534" r="5"/><circle cx="1360" cy="549" r="4"/><circle cx="1374" cy="568" r="5"/>
+  </g>
+  <g opacity=".71">
+    <use href="#cervo" transform="translate(88 460) rotate(-6) scale(1.22)"/>
+    <use href="#cervo" transform="translate(1407 344) rotate(5) scale(-1.04 1.04)"/>
+  </g>
+</svg>

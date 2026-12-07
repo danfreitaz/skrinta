@@ -541,6 +541,65 @@
       playPhrase(ctx.currentTime + 0.6);
       every(A, 9600, 16600, playPhrase);
     },
+    'abrigo-rochoso'(A) {
+      const gruta = bed(A, 'brown', { type: 'bandpass', freq: 155, Q: 0.85 }, 0.2);
+      lfo(A, gruta.g.gain, 0.019, 0.054);
+      const rio = bed(A, 'pink', { type: 'bandpass', freq: 1060, Q: 0.55 }, 0.092, 0.58);
+      lfo(A, rio.f.frequency, 0.034, 370);
+      every(A, 3600, 16900, (t) => {
+        const pitch = r(940, 1760), pan = r(-0.64, -0.2);
+        for (const [delay, level] of [[0, 1], [0.24, 0.31], [0.51, 0.12]]) {
+          tone(t + delay, { freq: pitch, freqEnd: pitch * 0.53, gain: 0.065 * level,
+            dur: 0.18 + delay * 0.45, pan: pan + delay * 0.37, dest: A.bus });
+        }
+      });
+      every(A, 17000, 49000, (t) => {
+        const dur = r(5.5, 10);
+        noise(t, { freq: 600, freqEnd: 255, Q: 1.7, gain: 0.16, dur, attack: 2, pan: -0.44, dest: A.bus });
+        noise(t + 1.8, { freq: 3700, freqEnd: 1700, gain: 0.085, dur: dur * 0.65,
+          attack: 1.4, pan: 0.45, dest: A.bus });
+      });
+    },
+    'sala-mensagens'(A) {
+      const ar = bed(A, 'pink', { type: 'bandpass', freq: 570, Q: 0.62 }, 0.085);
+      lfo(A, ar.g.gain, 0.021, 0.042);
+      const acordo = (t) => {
+        const root = pick([164.81, 174.61, 196, 220]);
+        const dur = r(9, 15);
+        for (const [ratio, pan] of [[1, 0], [1.5, -0.55], [2.24, 0.55]]) {
+          tone(t + r(0, 0.65), { freq: root * ratio, freqEnd: root * ratio * r(0.996, 1.004),
+            gain: 0.027, dur, attack: 3.4, pan, dest: A.bus });
+        }
+      };
+      acordo(ctx.currentTime + 0.05);
+      every(A, 13000, 24000, acordo);
+      every(A, 22000, 59000, (t) => {
+        const freq = pick([392, 440, 523.25]), pan = r(-0.66, 0.66);
+        tone(t, { freq, gain: 0.028, dur: 0.52, attack: 0.018, pan, dest: A.bus });
+        tone(t + r(0.12, 0.26), { freq: freq * 1.5, gain: 0.017, dur: 0.75, attack: 0.025, pan, dest: A.bus });
+      });
+    },
+    imprensa(A) {
+      const rolos = bed(A, 'pink', { type: 'bandpass', freq: 420, Q: 1.6 }, 0.14, -0.44);
+      lfo(A, rolos.g.gain, 6.7, 0.045);
+      lfo(A, rolos.f.frequency, 0.022, 155);
+      const motor = hum(A, 91, 0.049, 'triangle');
+      lfo(A, motor.o.frequency, 0.018, 11);
+      every(A, 4200, 15800, (t) => {
+        const count = pick([2, 3, 5, 7]), pan = r(0.28, 0.69);
+        for (let i = 0; i < count; i++) {
+          noise(t, { freq: r(1260, 2490), freqEnd: r(650, 910), Q: 0.68, gain: r(0.064, 0.13),
+            dur: r(0.2, 0.45), attack: 0.022, pan, dest: A.bus });
+          t += r(0.16, 0.45);
+        }
+      });
+      every(A, 21000, 53000, (t) => {
+        tone(t, { freq: 105, freqEnd: 74, type: 'triangle', gain: 0.092,
+          dur: r(5, 8), attack: 1.2, pan: -0.35, dest: A.bus });
+        noise(t + 0.18, { type: 'lowpass', freq: 620, freqEnd: 250, gain: 0.15,
+          dur: 0.28, attack: 0.014, pan: 0.4, dest: A.bus });
+      });
+    },
     biblioteca(A) {
       bed(A, 'brown', { freq: 160 }, 0.09);
       every(A, 1650, 2250, (t) => {
@@ -686,8 +745,47 @@
     del(t) { popBolha(t, 460, 0.055); }
   };
 
+  const cinzel = {
+    key(t) {
+      noise(t, { freq: r(2100, 3600), gain: 0.22, dur: 0.039, Q: 2.6, attack: 0.001 });
+      tone(t, { freq: r(690, 860), freqEnd: 550, gain: 0.11, dur: 0.092 });
+      noise(t + 0.024, { freq: 1480, freqEnd: 890, gain: 0.09, dur: 0.067 });
+    },
+    space(t) { noise(t, { freq: 980, freqEnd: 440, gain: 0.14, dur: 0.12, attack: 0.018 }); },
+    enter(t) {
+      noise(t, { type: 'lowpass', freq: 740, gain: 0.21, dur: 0.23, attack: 0.006 });
+      tone(t + 0.046, { freq: 346, freqEnd: 279, gain: 0.13, dur: 0.24 });
+    },
+    del(t) { noise(t, { freq: 1790, freqEnd: 720, gain: 0.13, dur: 0.17, attack: 0.019 }); }
+  };
+  const toquesChat = {
+    key(t) { tone(t, { type: 'triangle', freq: r(370, 490), freqEnd: 245, gain: 0.112, dur: 0.043 }); },
+    space(t) { tone(t, { freq: 289, freqEnd: 188, gain: 0.12, dur: 0.07 }); },
+    enter(t) {
+      tone(t, { freq: 466.16, gain: 0.115, dur: 0.17 });
+      tone(t + 0.065, { freq: 698.46, gain: 0.07, dur: 0.24 });
+    },
+    del(t) { tone(t, { type: 'triangle', freq: 595, freqEnd: 420, gain: 0.085, dur: 0.048 }); }
+  };
+  const redacao = {
+    key(t) {
+      clack(t, r(195, 245), 0.13);
+      noise(t + 0.029, { freq: 1170, Q: 3, gain: 0.075, dur: 0.025 });
+    },
+    space(t) {
+      clack(t, 116, 0.15);
+      noise(t + 0.016, { type: 'lowpass', freq: 470, gain: 0.10, dur: 0.049 });
+    },
+    enter(t) {
+      clack(t, 152, 0.21);
+      noise(t + 0.055, { freq: 1410, freqEnd: 510, gain: 0.14, dur: 0.18, attack: 0.014 });
+    },
+    del(t) { clack(t, 290, 0.11); }
+  };
+
   const families = {
     pergaminho, orbita, retro, escritorio, maquina, lapis, membrana, bolhas, piano, giz, caneta, toque, pipoca,
+    cinzel, redacao, 'toques-chat': toquesChat,
     'giz-macio': gizMacio, 'teclas-crt': teclasCrt, 'ecos-cripta': ecosCripta
   };
   const generic = escritorio;

@@ -607,6 +607,139 @@ body[data-plat="fofo"] .divider {
   background: linear-gradient(90deg, #c682bb, #a791df, #77b8cb);
 }
 
+/* Pedra: marcas rupestres e uma superfície talhada */
+.t-pedra {
+  background: url("../assets/art/m-abrigo.svg") 12% 46% / 240% auto #64432f;
+  border: 3px solid #a17654;
+}
+body[data-plat="pedra"] {
+  --m-bg-color: #35251c; --m-ink: #34261d; --m-title: #2c1d15;
+  --m-accent: #f0bf89; --m-accent-ink: #3b2719; --m-caret: #7c351d;
+  --m-bar: #35251c; --m-bar-ink: #f9e5d0; --m-line: #8b6246; --m-soft: #5d4130;
+  --m-chip-on: #e7b889; --m-chip-on-ink: #39271c;
+  --m-pop: #422e22; --m-pop-ink: #f9e5d0; --m-sel: #c8986c;
+}
+body[data-plat="pedra"] .m-bg {
+  background: url("../assets/art/m-abrigo.svg") center / cover #35251c;
+}
+body[data-plat="pedra"] .sheet {
+  --sheet-w: 760px;
+  padding-top: 89px;
+  padding-inline: clamp(35px, 9vw, 84px);
+}
+body[data-plat="pedra"] .sheet-bg {
+  clip-path: polygon(2% 28px, 12% 9px, 39% 2px, 77% 6px, 96% 21px, 100% 72px,
+    98.5% calc(100% - 34px), 89% 100%, 30% calc(100% - 4px), 3% calc(100% - 16px), 0 70px);
+  background:
+    radial-gradient(ellipse at 45% 27%, #fff3d34f, transparent 63%),
+    repeating-linear-gradient(157deg, #55402c0c 0 1px, transparent 1px 5px),
+    linear-gradient(120deg, #b08b68, #d8b998 34%, #c5a581 81%, #927052);
+  box-shadow: inset 0 10px 0 #6b4b323d, inset 0 -12px 0 #49301b49, inset 0 0 44px #5b342c75;
+}
+body[data-plat="pedra"] .sheet-bg::before {
+  content: ""; position: absolute; top: 37px; left: 13%; right: 13%; height: 28px;
+  background: radial-gradient(ellipse, #9e452d 0 2px, transparent 3px) 0 50% / 9px 12px repeat-x;
+  mask-image: linear-gradient(90deg, #000, #000 34%, transparent 80%);
+}
+body[data-plat="pedra"] .divider {
+  background: linear-gradient(90deg, #874127, #87412700);
+  width: 112px;
+}
+
+/* Messenger: rascunho em balão, com uma moldura própria */
+.t-messenger {
+  background: #e9eafa; position: relative;
+}
+.t-messenger::before, .t-messenger::after {
+  content: ""; position: absolute; height: 33%; border-radius: 10px 10px 10px 2px;
+}
+.t-messenger::before { inset: 14% 31% auto 10%; background: #fff; }
+.t-messenger::after { inset: auto 8% 14% 25%; background: #aeabea; border-radius: 10px 10px 2px 10px; }
+body[data-plat="messenger"] {
+  --m-bg-color: #e6e8f4; --m-ink: #292743; --m-title: #37335c;
+  --m-accent: #5349a0; --m-accent-ink: #fff; --m-caret: #5349a0;
+  --m-bar: #fcfbff; --m-bar-ink: #353254; --m-line: #bdb8da; --m-soft: #eae7f8;
+  --m-chip-on: #e1dcfb; --m-chip-on-ink: #38315d;
+  --m-pop: #fcfbff; --m-pop-ink: #353254; --m-sel: #cfc6f2;
+}
+body[data-plat="messenger"] .m-bg {
+  background: radial-gradient(circle, #918cbb36 1px, transparent 1.5px) 0 0 / 19px 19px,
+    linear-gradient(145deg, #dce6f2, #eeebfb 70%, #d6d6ef);
+}
+body[data-plat="messenger"] .sheet {
+  --sheet-w: 720px;
+  min-height: 55vh;
+  padding: 95px clamp(16px, 5vw, 48px) 36px;
+}
+body[data-plat="messenger"] .sheet-bg {
+  border: 1px solid #c9c3df; border-radius: 25px;
+  background: linear-gradient(#fbfaff 0 61px, #d4cdea 61px 62px, transparent 62px),
+    radial-gradient(circle, #9c90c31c 1px, transparent 1.5px) 0 0 / 16px 16px, #f0edf7;
+  box-shadow: 0 18px 45px #43397626;
+}
+body[data-plat="messenger"] .m-chrome .m-chat-header {
+  display: flex; align-items: center; gap: 11px; position: absolute;
+  inset: 0 20px auto; height: 62px;
+  color: #39325d; font: 600 14px "Inter", system-ui, sans-serif;
+}
+.m-chat-header svg {
+  width: 34px; height: 34px; padding: 7px; border-radius: 12px;
+  background: #dfd9fa; color: #5349a0;
+}
+body[data-plat="messenger"] .title { margin-bottom: 20px; }
+body[data-plat="messenger"] .divider {
+  position: relative; width: auto; height: 0; margin: 0; opacity: 1; background: none;
+}
+body[data-plat="messenger"] .divider::after {
+  content: ""; position: absolute; top: 0; right: -7px; width: 12px; height: 13px;
+  background: #beb1e6; clip-path: polygon(0 0, 100% 0, 0 100%);
+}
+body[data-plat="messenger"] .body {
+  margin-left: auto; width: 96%; min-height: 106px; padding: 17px clamp(13px, 4vw, 24px);
+  border-radius: 22px 3px 22px 22px;
+  background: #e4dcfa; box-shadow: inset 0 0 0 1px #beb1e6, 0 3px 9px #43397614;
+}
+
+/* Jornal: primeira página, cabeçalho editorial e papel fosco */
+.t-jornal {
+  background:
+    linear-gradient(#423328, #423328) center 7px / 62% 3px no-repeat,
+    linear-gradient(#544435, #544435) center 14px / 80% 1px no-repeat,
+    repeating-linear-gradient(transparent 0 3px, #8d7960 3px 4px) 14% 23px / 31% 24px no-repeat,
+    repeating-linear-gradient(transparent 0 3px, #8d7960 3px 4px) 85% 23px / 31% 24px no-repeat, #f7edda;
+}
+body[data-plat="jornal"] {
+  --m-bg-color: #ddd6c9; --m-ink: #29251e; --m-title: #231e18;
+  --m-accent: #7d3629; --m-accent-ink: #fff; --m-caret: #7d3629;
+  --m-bar: #faf3e5; --m-bar-ink: #342b20; --m-line: #baaa92; --m-soft: #ebdeca;
+  --m-chip-on: #e1cbb1; --m-chip-on-ink: #392b23;
+  --m-pop: #fbf3e5; --m-pop-ink: #342b20; --m-sel: #e7cdb2;
+}
+body[data-plat="jornal"] .m-bg {
+  background: repeating-linear-gradient(132deg, #4c3d2809 0 1px, transparent 1px 5px),
+    radial-gradient(ellipse at 47% 25%, #f1e9d9, #bcad98);
+}
+body[data-plat="jornal"] .sheet {
+  --sheet-w: 780px;
+  padding: 24px clamp(24px, 7vw, 72px) 52px;
+}
+body[data-plat="jornal"] .sheet-bg {
+  border: 1px solid #c9baa0;
+  background: repeating-linear-gradient(98deg, #7f69490b 0 1px, transparent 1px 7px),
+    linear-gradient(105deg, #f7efdd, #fffbf0 65%, #f5ead7);
+  box-shadow: 4px 5px #e6d8bd, 5px 6px #b5a58c, 0 18px 40px #624a362f;
+}
+body[data-plat="jornal"] .m-chrome .m-masthead {
+  display: block; margin-bottom: 30px; padding: 12px 0 9px;
+  border-block: 1px solid #67513e;
+  border-bottom: 4px double #67513e;
+  text-align: center; color: #34271d;
+  font: 600 clamp(29px, 6vw, 49px)/1 "Fraunces", Georgia, serif;
+  letter-spacing: -0.055em;
+}
+body[data-plat="jornal"] .title { letter-spacing: -0.025em; }
+body[data-plat="jornal"] .divider { width: 100%; height: 1px; }
+
 /* ==========================================================
    Home: o portal do Meu Ambiente
    ========================================================== */
