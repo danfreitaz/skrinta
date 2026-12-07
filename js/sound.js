@@ -271,7 +271,13 @@
     o.connect(g).connect(param); o.start(); A.nodes.push(o);
   }
   function every(A, min, max, fn) {               // evento aleatório recorrente
-    const go = () => { A.timers.push(setTimeout(() => { if (A.alive) { fn(ctx.currentTime + 0.02); go(); } }, r(min, max))); };
+    const go = () => {
+      const timer = setTimeout(() => {
+        A.timers.delete(timer);
+        if (A.alive) { fn(ctx.currentTime + 0.02); go(); }
+      }, r(min, max));
+      A.timers.add(timer);
+    };
     go();
   }
 
@@ -351,6 +357,36 @@
     'ruido-marrom'(A) {
       bed(A, 'brown', { freq: 520 }, 0.36);
     },
+    'tubo-crt'(A) {
+      hum(A, 60, 0.065, 'triangle');
+      hum(A, 120, 0.016);
+      const statico = bed(A, 'pink', { type: 'bandpass', freq: 1350, Q: 0.8 }, 0.028);
+      lfo(A, statico.g.gain, 0.28, 0.012);
+      every(A, 3500, 8500, (t) => noise(t, {
+        freq: 1900, freqEnd: 1000, gain: 0.045, dur: 0.06, dest: A.bus
+      }));
+    },
+    cemiterio(A) {
+      const vento = bed(A, 'pink', { type: 'bandpass', freq: 530, Q: 0.95 }, 0.13);
+      lfo(A, vento.g.gain, 0.11, 0.08);
+      lfo(A, vento.f.frequency, 0.08, 300);
+      bed(A, 'brown', { freq: 180 }, 0.19);
+      every(A, 6500, 14000, (t) => {
+        tone(t, { freq: 176, freqEnd: 139, gain: 0.04, dur: 2.8, attack: 0.9, dest: A.bus });
+        noise(t + 0.15, { freq: 770, freqEnd: 490, Q: 2.2, gain: 0.1, dur: 2.3, attack: 0.55, dest: A.bus });
+      });
+    },
+    caixinha(A) {
+      const melody = [523.25, 659.25, 783.99, 880, 783.99, 659.25, 587.33, 523.25];
+      let note = 0;
+      every(A, 410, 480, (t) => {
+        const index = note++ % (melody.length + 3);
+        const freq = melody[index];
+        if (!freq) return;
+        tone(t, { freq, gain: 0.036, dur: 0.68, dest: A.bus });
+        tone(t, { freq: freq * 2.01, gain: 0.009, dur: 0.32, dest: A.bus });
+      });
+    },
     biblioteca(A) {   // silêncio de sala grande, relógio de parede e páginas virando
       bed(A, 'brown', { freq: 180 }, 0.06);
       every(A, 1000, 1000, (t) => noise(t, { freq: 3200, Q: 6, gain: 0.03, dur: 0.012, attack: 0.001, dest: A.bus }));
@@ -373,7 +409,7 @@
     stopAmbient();
     if (!room || !AMBIENTS[room] || ambVolume <= 0 || !ensure()) return;
     const bus = ctx.createGain(); bus.gain.value = 0.0001; bus.connect(ambOut);
-    amb = { room, bus, nodes: [], timers: [], alive: true };
+    amb = { room, bus, nodes: [], timers: new Set(), alive: true };
     AMBIENTS[room](amb);
     bus.gain.setTargetAtTime(1, ctx.currentTime, 0.8);
   }
@@ -454,7 +490,43 @@
     del(t) { tone(t, { freq: 420, freqEnd: 175, gain: 0.12, dur: 0.065 }); }
   };
 
-  const families = { pergaminho, orbita, retro, escritorio, maquina, lapis, membrana, bolhas, piano, giz, caneta, 'giz-macio': gizMacio, toque };
+  const teclasCrt = {
+    key(t) { clack(t, r(260, 350), 0.14); },
+    space(t) { clack(t, 135, 0.19); },
+    enter(t) {
+      clack(t, 175, 0.2);
+      tone(t + 0.032, { freq: 723, type: 'square', lowpass: 1700, gain: 0.055, dur: 0.11 });
+    },
+    del(t) { tone(t, { freq: 510, freqEnd: 320, type: 'triangle', gain: 0.09, dur: 0.055 }); }
+  };
+  function echoCripta(t, freq, gain, dur) {
+    noise(t, { freq, gain, dur, Q: 1.4 });
+    noise(t + 0.09, { freq: freq * 0.64, gain: gain * 0.36, dur: dur * 1.8, Q: 1.1 });
+  }
+  const ecosCripta = {
+    key(t) { echoCripta(t, r(780, 1200), 0.14, 0.065); },
+    space(t) { echoCripta(t, 470, 0.13, 0.09); },
+    enter(t) {
+      echoCripta(t, 520, 0.17, 0.14);
+      tone(t, { freq: 102, freqEnd: 78, gain: 0.12, dur: 0.37 });
+    },
+    del(t) { echoCripta(t, 1600, 0.1, 0.085); }
+  };
+  function popBolha(t, freq, dur = 0.07) {
+    tone(t, { freq, freqEnd: freq * 0.58, gain: 0.13, dur, attack: 0.0015 });
+    noise(t, { freq: 1750, gain: 0.035, dur: 0.018, attack: 0.001 });
+  }
+  const pipoca = {
+    key(t) { popBolha(t, r(820, 1220)); },
+    space(t) { popBolha(t, 540, 0.09); },
+    enter(t) { [523.25, 659.25, 783.99].forEach((freq, i) => popBolha(t + i * 0.065, freq, 0.13)); },
+    del(t) { popBolha(t, 460, 0.055); }
+  };
+
+  const families = {
+    pergaminho, orbita, retro, escritorio, maquina, lapis, membrana, bolhas, piano, giz, caneta, toque, pipoca,
+    'giz-macio': gizMacio, 'teclas-crt': teclasCrt, 'ecos-cripta': ecosCripta
+  };
   const generic = escritorio;
   let last = 0;
 

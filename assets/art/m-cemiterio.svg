@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+  <defs>
+    <radialGradient id="ceu" cx=".72" cy=".27" r=".77">
+      <stop stop-color="#4a4560"/>
+      <stop offset=".46" stop-color="#232334"/>
+      <stop offset="1" stop-color="#0b0c13"/>
+    </radialGradient>
+    <radialGradient id="lua">
+      <stop stop-color="#e3d9db"/>
+      <stop offset=".49" stop-color="#bcb1c6"/>
+      <stop offset=".51" stop-color="#bcb1c6" stop-opacity=".2"/>
+      <stop offset="1" stop-color="#bcb1c6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="terra" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop stop-color="#141522"/>
+      <stop offset="1" stop-color="#090a11"/>
+    </linearGradient>
+    <linearGradient id="nevoa">
+      <stop stop-color="#9e9ab5" stop-opacity="0"/>
+      <stop offset=".24" stop-color="#9e9ab5" stop-opacity=".31"/>
+      <stop offset=".75" stop-color="#9e9ab5" stop-opacity=".23"/>
+      <stop offset="1" stop-color="#9e9ab5" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="espectro" x2="0%" y2="100%">
+      <stop stop-color="#c8c4dd" stop-opacity=".52"/>
+      <stop offset="1" stop-color="#a29fbf" stop-opacity="0"/>
+    </linearGradient>
+    <g id="lapide">
+      <path d="M0 92V32C0 13 13 0 29 0s29 13 29 32v60Z" fill="#1d1e2b" stroke="#424050" stroke-width="2"/>
+      <path d="M17 35h24m-24 9h24m-20 9h16" stroke="#777080" stroke-opacity=".42"/>
+      <path d="M-9 90h76v9H-9z" fill="#151621"/>
+    </g>
+    <g id="cruz" fill="#151620">
+      <path d="M13 0h14v16h13v13H27v46H13V29H0V16h13Z"/>
+    </g>
+  </defs>
+  <path fill="url(#ceu)" d="M0 0h1600v900H0z"/>
+  <circle cx="1160" cy="245" r="142" fill="url(#lua)"/>
+  <path fill="#232332" d="M0 557Q258 536 430 578T842 554Q1059 492 1287 536T1600 523V900H0Z"/>
+  <path fill="url(#terra)" d="M0 663Q173 605 354 637T732 673Q989 642 1155 654T1600 628V900H0Z"/>
+  <path fill="#0f1018" stroke="#333141" stroke-width="3" d="M147 643V486h-22l102-87 101 87h-23v157Z"/>
+  <path fill="#080910" stroke="#464254" stroke-width="4" d="M187 641v-91a40 40 0 0 1 80 0v91Z"/>
+  <path stroke="#353241" stroke-width="5" d="M208 638v-114m19 114V510m19 128V524m-57 46h76"/>
+  <path stroke="#4c4558" stroke-width="2" d="M170 493h111m-111 113h17m81 0h13"/>
+  <use href="#cruz" transform="translate(205 362) scale(.53)"/>
+  <use href="#lapide" transform="translate(90 660) rotate(-11) scale(1.37)"/>
+  <use href="#cruz" transform="translate(326 610) rotate(12) scale(.86)"/>
+  <use href="#lapide" transform="translate(1230 616) rotate(6) scale(1.2)"/>
+  <use href="#lapide" transform="translate(1400 639) rotate(-9) scale(1.58)"/>
+  <use href="#cruz" transform="translate(1338 570) rotate(-8)"/>
+  <path fill="url(#espectro)" d="M1181 614q11-25 9-54-1-28 13-42 14-14 29-4 16 11 15 45-1 20 14 48-15-10-25 2-11-12-23 1-13-11-32 4Z"/>
+  <path fill="#2d293d" opacity=".65" d="M1208 545a3 5 0 1 1 6 0 3 5 0 1 1-6 0Zm15 0a3 5 0 1 1 6 0 3 5 0 1 1-6 0Z"/>
+  <path fill="#0c0d15" d="M1544 801l-10-295-35-81-45-29-38-67 47 54 28 12-12-61 23 54 43 56 20-101-23-97 40 72 18-39v72l-37 134 18 146 19 170ZM64 819l22-252-13-130-43-57L0 291l29 51 11-39 2 66 45 48 16-85-4-78 20 72 31-57-19 69-16 115 50-39 54-23-62 47-49 72-14 306Z"/>
+  <path fill="url(#nevoa)" d="M0 625q185-44 381-1t421 4q230-48 437-10t361 9v32q-223 8-429-7t-381 22q-167 32-417-2T0 671Zm0 106q224-42 481-1t473 1q286-38 646-21v42q-322-13-577 28t-527-8T0 780Z"/>
+</svg>

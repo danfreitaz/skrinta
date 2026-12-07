@@ -24,7 +24,10 @@
     { id: 'holograma',  name: 'Holograma' },
     { id: 'caderno',    name: 'Caderno',        preset: { font: 'kalam', keys: 'caneta', amb: 'janela' } },
     { id: 'lousa',      name: 'Lousa',          preset: { font: 'patrick', keys: 'giz-macio', amb: 'sala-vazia' } },
-    { id: 'leitor',     name: 'Leitor digital', preset: { font: 'literata', keys: 'toque', amb: 'ruido-marrom' } }
+    { id: 'leitor',     name: 'Leitor digital', preset: { font: 'literata', keys: 'toque', amb: 'ruido-marrom' } },
+    { id: 'crt',       name: 'CRT',            preset: { font: 'fixedsys', keys: 'teclas-crt', amb: 'tubo-crt' } },
+    { id: 'horror',    name: 'Horror',         preset: { font: 'garamond', keys: 'ecos-cripta', amb: 'cemiterio' } },
+    { id: 'fofo',      name: 'Fofo',           preset: { font: 'nunito', keys: 'pipoca', amb: 'caixinha' } }
   ];
   const FONTS = [
     { id: 'fixedsys',  name: 'Fixedsys',        css: "'Fixedsys Excelsior', Fixedsys, monospace" },
@@ -47,7 +50,8 @@
     { id: 'caveat',    name: 'Caveat (à mão)',  css: "Caveat, cursive" },
     { id: 'kalam',     name: 'Kalam',          css: "Kalam, Caveat, cursive", gf: 'Kalam:wght@400;700' },
     { id: 'patrick',   name: 'Patrick Hand',   css: "'Patrick Hand', Caveat, cursive", gf: 'Patrick+Hand' },
-    { id: 'literata',  name: 'Literata',       css: "Literata, Georgia, serif", gf: 'Literata:wght@400;700' }
+    { id: 'literata',  name: 'Literata',       css: "Literata, Georgia, serif", gf: 'Literata:wght@400;700' },
+    { id: 'nunito',    name: 'Nunito',         css: "Nunito, system-ui, sans-serif", gf: 'Nunito:wght@400;700' }
   ];
   const KEYSETS = [
     { id: 'maquina', name: 'Máquina de escrever' }, { id: 'retro', name: 'Teclado mecânico' },
@@ -56,14 +60,18 @@
     { id: 'giz', name: 'Giz na lousa' },             { id: 'orbita', name: 'Pulsos digitais' },
     { id: 'piano', name: 'Piano' },                  { id: 'bolhas', name: "Gotas d'água" },
     { id: 'caneta', name: 'Caneta tinteiro' },       { id: 'giz-macio', name: 'Giz macio' },
-    { id: 'toque', name: 'Toque na tela' },          { id: 'none', name: 'Silêncio' }
+    { id: 'toque', name: 'Toque na tela' },
+    { id: 'teclas-crt', name: 'Teclado de terminal' }, { id: 'ecos-cripta', name: 'Ecos da cripta' },
+    { id: 'pipoca', name: 'Estalinhos de bolha' },     { id: 'none', name: 'Silêncio' }
   ];
   const AMBS = [
     { id: 'chuva', name: 'Chuva' },        { id: 'lareira', name: 'Lareira' },     { id: 'cafeteria', name: 'Cafeteria' },
     { id: 'biblioteca', name: 'Biblioteca' }, { id: 'floresta', name: 'Floresta' }, { id: 'mar', name: 'Mar' },
     { id: 'nave', name: 'Nave' },          { id: 'ventoinha', name: 'Ventoinha' },
     { id: 'janela', name: 'Vento na janela' }, { id: 'sala-vazia', name: 'Sala de aula vazia' },
-    { id: 'ruido-marrom', name: 'Ruído marrom' }, { id: 'none', name: 'Silêncio' }
+    { id: 'ruido-marrom', name: 'Ruído marrom' },
+    { id: 'tubo-crt', name: 'Zumbido do monitor' }, { id: 'cemiterio', name: 'Vento no cemitério' },
+    { id: 'caixinha', name: 'Caixinha de música' }, { id: 'none', name: 'Silêncio' }
   ];
   const DOC_KEY = 'skrinta:doc';
   const PREF_KEY = 'skrinta:prefs';
