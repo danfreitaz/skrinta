@@ -21,7 +21,10 @@
     { id: 'papel',      name: 'Papel' },
     { id: 'terminal',   name: 'Terminal' },
     { id: 'computador', name: 'Computador' },
-    { id: 'holograma',  name: 'Holograma' }
+    { id: 'holograma',  name: 'Holograma' },
+    { id: 'caderno',    name: 'Caderno',        preset: { font: 'kalam', keys: 'caneta', amb: 'janela' } },
+    { id: 'lousa',      name: 'Lousa',          preset: { font: 'patrick', keys: 'giz-macio', amb: 'sala-vazia' } },
+    { id: 'leitor',     name: 'Leitor digital', preset: { font: 'literata', keys: 'toque', amb: 'ruido-marrom' } }
   ];
   const FONTS = [
     { id: 'fixedsys',  name: 'Fixedsys',        css: "'Fixedsys Excelsior', Fixedsys, monospace" },
@@ -41,7 +44,10 @@
     { id: 'playfair',  name: 'Playfair Display',css: "'Playfair Display', Georgia, serif", gf: 'Playfair+Display:ital,wght@0,400;0,700;1,400' },
     { id: 'plex',      name: 'IBM Plex Mono',   css: "'IBM Plex Mono', monospace" },
     { id: 'vt323',     name: 'VT323',           css: "VT323, monospace" },
-    { id: 'caveat',    name: 'Caveat (à mão)',  css: "Caveat, cursive" }
+    { id: 'caveat',    name: 'Caveat (à mão)',  css: "Caveat, cursive" },
+    { id: 'kalam',     name: 'Kalam',          css: "Kalam, Caveat, cursive", gf: 'Kalam:wght@400;700' },
+    { id: 'patrick',   name: 'Patrick Hand',   css: "'Patrick Hand', Caveat, cursive", gf: 'Patrick+Hand' },
+    { id: 'literata',  name: 'Literata',       css: "Literata, Georgia, serif", gf: 'Literata:wght@400;700' }
   ];
   const KEYSETS = [
     { id: 'maquina', name: 'Máquina de escrever' }, { id: 'retro', name: 'Teclado mecânico' },
@@ -49,12 +55,15 @@
     { id: 'pergaminho', name: 'Pena no papel' },     { id: 'lapis', name: 'Lápis' },
     { id: 'giz', name: 'Giz na lousa' },             { id: 'orbita', name: 'Pulsos digitais' },
     { id: 'piano', name: 'Piano' },                  { id: 'bolhas', name: "Gotas d'água" },
-    { id: 'none', name: 'Silêncio' }
+    { id: 'caneta', name: 'Caneta tinteiro' },       { id: 'giz-macio', name: 'Giz macio' },
+    { id: 'toque', name: 'Toque na tela' },          { id: 'none', name: 'Silêncio' }
   ];
   const AMBS = [
     { id: 'chuva', name: 'Chuva' },        { id: 'lareira', name: 'Lareira' },     { id: 'cafeteria', name: 'Cafeteria' },
     { id: 'biblioteca', name: 'Biblioteca' }, { id: 'floresta', name: 'Floresta' }, { id: 'mar', name: 'Mar' },
-    { id: 'nave', name: 'Nave' },          { id: 'ventoinha', name: 'Ventoinha' }, { id: 'none', name: 'Silêncio' }
+    { id: 'nave', name: 'Nave' },          { id: 'ventoinha', name: 'Ventoinha' },
+    { id: 'janela', name: 'Vento na janela' }, { id: 'sala-vazia', name: 'Sala de aula vazia' },
+    { id: 'ruido-marrom', name: 'Ruído marrom' }, { id: 'none', name: 'Silêncio' }
   ];
   const DOC_KEY = 'skrinta:doc';
   const PREF_KEY = 'skrinta:prefs';
@@ -521,6 +530,8 @@
     document.head.appendChild(l);
   }
   const fontOf = (id) => FONTS.find((f) => f.id === id) || FONTS[8];
+  const meuPreset = $('#meuPreset');
+  const presetFor = (id) => PLATS.find((p) => p.id === id)?.preset;
   function applyMeu() {
     const m = prefs.meu, f = fontOf(m.font);
     if (current === 'meu') { body.dataset.plat = m.plat; loadFont(f); }
@@ -534,6 +545,7 @@
     if (wt) wt.textContent = m.plat === 'terminal' ? 'voce@skrita: ~/textos' : `${(titleEl.value.trim() || 'Documento1')} · Skrita Writer`;
     $('#meuSizeVal').textContent = m.size;
     $('#meuSize').value = m.size;
+    meuPreset.hidden = !presetFor(m.plat);
     document.querySelectorAll('.meu-opt').forEach((b) => b.setAttribute('aria-checked', String(m[b.dataset.k] === b.dataset.v)));
     renderMeuGoal();
   }
@@ -546,6 +558,7 @@
   }
   function setMeu(k, v) {
     prefs.meu[k] = v; savePrefs(); applyMeu();
+    if (k === 'plat' || k === 'font') autoGrow();
     if (k === 'amb') SkrintaSound.ambient(ambFor('meu'));
     if (k === 'keys' && v !== 'none' && prefs.sound) {
       SkrintaSound.unlock();
@@ -567,6 +580,17 @@
   opts($('#meuFont'), 'font', FONTS, (b, o) => { b.classList.add('font-card'); b.style.fontFamily = o.css; b.innerHTML = `<span class="aa">Aa</span><span>${o.name}</span>`; });
   opts($('#meuKeys'), 'keys', KEYSETS);
   opts($('#meuAmb'), 'amb', AMBS);
+  meuPreset.addEventListener('click', () => {
+    const preset = presetFor(prefs.meu.plat);
+    if (!preset) return;
+    Object.assign(prefs.meu, preset);
+    savePrefs();
+    applyMeu();
+    autoGrow();
+    SkrintaSound.ambient(ambFor('meu'));
+    playFor('key');
+  });
+  document.fonts.addEventListener('loadingdone', () => { if (current === 'meu') autoGrow(); });
   $('#meuSize').addEventListener('input', (e) => { prefs.meu.size = +e.target.value; savePrefs(); applyMeu(); autoGrow(); });
   $('#meuPanel').addEventListener('pop:open', () => { FONTS.forEach(loadFont); applyMeu(); });
   $('#meuGoal').addEventListener('click', (e) => { e.stopPropagation(); closePops(); $('#btnGoal').click(); });

@@ -334,6 +334,23 @@
         for (let i = 0; i < n; i++) tone(t + i * r(0.08, 0.14), { freq: base * r(0.9, 1.2), freqEnd: base * r(1.2, 1.5), gain: 0.02, dur: 0.07, attack: 0.005, dest: A.bus }); });
       every(A, 9000, 20000, (t) => { tone(t, { freq: 620, gain: 0.02, dur: 0.25, attack: 0.03, dest: A.bus }); tone(t + 0.3, { freq: 520, gain: 0.02, dur: 0.35, attack: 0.03, dest: A.bus }); });
     },
+    janela(A) {
+      const breeze = bed(A, 'pink', { type: 'bandpass', freq: 980, Q: 0.65 }, 0.09);
+      lfo(A, breeze.g.gain, 0.11, 0.045);
+      lfo(A, breeze.f.frequency, 0.07, 380);
+      const leaves = bed(A, 'white', { type: 'bandpass', freq: 3100, Q: 1.1 }, 0.025);
+      lfo(A, leaves.g.gain, 0.19, 0.018);
+    },
+    'sala-vazia'(A) {
+      bed(A, 'brown', { freq: 330 }, 0.16);
+      hum(A, 120, 0.018);
+      const distant = bed(A, 'pink', { type: 'bandpass', freq: 460, Q: 1.3 }, 0.065);
+      lfo(A, distant.g.gain, 0.044, 0.04);
+      lfo(A, distant.f.frequency, 0.068, 130);
+    },
+    'ruido-marrom'(A) {
+      bed(A, 'brown', { freq: 520 }, 0.36);
+    },
     biblioteca(A) {   // silêncio de sala grande, relógio de parede e páginas virando
       bed(A, 'brown', { freq: 180 }, 0.06);
       every(A, 1000, 1000, (t) => noise(t, { freq: 3200, Q: 6, gain: 0.03, dur: 0.012, attack: 0.001, dest: A.bus }));
@@ -409,7 +426,35 @@
     del(t) { noise(t, { type: 'lowpass', freq: 1200, gain: 0.08, dur: 0.18, attack: 0.03 }); }
   };
 
-  const families = { pergaminho, orbita, retro, escritorio, maquina, lapis, membrana, bolhas, piano, giz };
+  const caneta = {
+    key(t) { noise(t, { freq: r(1300, 2100), freqEnd: 950, Q: 1.2, gain: 0.14, dur: r(0.05, 0.085), attack: 0.007 }); },
+    space(t) { noise(t, { freq: 850, gain: 0.06, dur: 0.04 }); },
+    enter(t) {
+      noise(t, { freq: 1500, freqEnd: 720, gain: 0.12, dur: 0.12, attack: 0.018 });
+      noise(t + 0.12, { freq: 2800, gain: 0.07, dur: 0.03 });
+    },
+    del(t) { noise(t, { freq: 1600, freqEnd: 2200, gain: 0.1, dur: 0.08, attack: 0.02 }); }
+  };
+  const gizMacio = {
+    key(t) {
+      noise(t, { freq: r(840, 1300), Q: 0.8, gain: 0.15, dur: 0.055, attack: 0.007 });
+      noise(t, { freq: r(2100, 2900), Q: 1.5, gain: 0.04, dur: 0.036 });
+    },
+    space(t) { noise(t, { type: 'lowpass', freq: 440, gain: 0.16, dur: 0.04 }); },
+    enter(t) { noise(t, { freq: 2100, freqEnd: 870, Q: 0.8, gain: 0.12, dur: 0.13, attack: 0.013 }); },
+    del(t) { noise(t, { type: 'lowpass', freq: 760, gain: 0.11, dur: 0.19, attack: 0.045 }); }
+  };
+  const toque = {
+    key(t) { tone(t, { freq: r(530, 610), freqEnd: 280, gain: 0.16, dur: 0.04 }); },
+    space(t) { tone(t, { freq: 330, freqEnd: 160, gain: 0.15, dur: 0.055 }); },
+    enter(t) {
+      tone(t, { freq: 440, gain: 0.11, dur: 0.055 });
+      tone(t + 0.035, { freq: 622, gain: 0.08, dur: 0.075 });
+    },
+    del(t) { tone(t, { freq: 420, freqEnd: 175, gain: 0.12, dur: 0.065 }); }
+  };
+
+  const families = { pergaminho, orbita, retro, escritorio, maquina, lapis, membrana, bolhas, piano, giz, caneta, 'giz-macio': gizMacio, toque };
   const generic = escritorio;
   let last = 0;
 

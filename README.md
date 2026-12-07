@@ -73,7 +73,7 @@ index.html        páginas, ícones e ornamentos (SVG)
 css/base.css      estrutura comum, menu, celular, movimento reduzido
 css/home.css      página inicial e prévias das salas
 css/pergaminho.css · css/orbita.css · css/retro.css · css/escritorio.css
-css/meu.css       Meu Ambiente: as seis plataformas e o painel
+css/meu.css       Meu Ambiente: plataformas e painel de personalização
 assets/fonts/     Fixedsys Excelsior (licença em LICENSE-fixedsys.txt)
 js/sound.js       famílias de som por sala
 js/app.js         navegação, salvamento, folha que cresce, estatísticas, meta, copiar e exportar

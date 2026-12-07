@@ -99,6 +99,8 @@ body[data-room="meu"] .goal-spin { display: none; }
 .font-card { display: flex; align-items: baseline; gap: 8px; text-align: left; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .font-card .aa { font-size: 20px; line-height: 1; min-width: 28px; }
 .meu-sec .pop-row b { font-variant-numeric: tabular-nums; margin-left: 4px; }
+.meu-preset { justify-self: start; }
+.meu-preset[hidden] { display: none; }
 
 /* Miniaturas (painel e portal da home) */
 .t-pergaminho { background: radial-gradient(circle at 50% 40%, #f0dcab, #c9a56a 70%, #8a6a3a); box-shadow: inset 0 0 0 6px #3a2314; }
@@ -110,6 +112,26 @@ body[data-room="meu"] .goal-spin { display: none; }
 .t-computador { background: linear-gradient(#dfe3e8 0 18%, #f4f5f7 18% 30%, #c9ccd1 30%); position: relative; }
 .t-computador::before { content: ""; position: absolute; left: 22%; right: 22%; top: 36%; bottom: 0; background: #fff; box-shadow: 0 0 4px rgba(0,0,0,.2); }
 .t-holograma { background: linear-gradient(rgba(0,240,255,.25) 1px, transparent 1px) 0 0 / 100% 8px, radial-gradient(circle at 70% 120%, #2b6fd6, transparent 50%), #040a18; box-shadow: inset 0 0 0 1px #00f0ff, inset 0 0 14px rgba(0,240,255,.5); }
+.t-caderno {
+  background: radial-gradient(ellipse, #49514b 0 36%, transparent 43%) 4px 3px / 10px 12px repeat-y,
+    radial-gradient(circle, #b4c6ba 1px, transparent 1.5px) 13px 3px / 8px 8px, #faf4e6;
+  border-left: 4px solid #32634c;
+}
+.t-lousa {
+  background: linear-gradient(110deg, #3b584a, #23372e);
+  border: 4px solid #98633b;
+  box-shadow: inset 0 0 8px #17271e;
+}
+.t-lousa::after {
+  content: ""; display: block; width: 32%; height: 3px; margin: 23px 14px 0;
+  background: #eee9d4; border-radius: 55%;
+}
+.t-leitor {
+  background: linear-gradient(#a39e8f, #a39e8f) center 17px / 48% 2px no-repeat,
+    repeating-linear-gradient(transparent 0 5px, #bcb8ab 5px 6px) center 25px / 48% 15px no-repeat,
+    #ece9df;
+  border: 5px solid #444348;
+}
 
 @media (max-width: 760px) {
   .pop-meu { position: fixed; left: 8px; right: 8px; top: calc(var(--tb-h) + 6px); width: auto; max-height: calc(100dvh - var(--tb-h) - 16px); }
@@ -120,9 +142,15 @@ body[data-room="meu"] .goal-spin { display: none; }
   body[data-room="meu"] .topbar { padding-left: 6px; padding-right: 6px; }
   body[data-room="meu"] .sheet { padding: 48px 24px 40px; }
 }
+@media (max-width: 420px) {
+  body[data-room="meu"] .tb-home { padding-inline: 3px; }
+  body[data-room="meu"] .tb-room { padding-inline: 2px; font-size: 11px; }
+  body[data-room="meu"] .tb-rooms .tb-medal { width: 23px; }
+  body[data-room="meu"] .tb-tools .tb-btn { padding-inline: 4px; }
+}
 
 /* ==========================================================
-   As seis plataformas
+   Plataformas
    ========================================================== */
 .m-bg { position: absolute; inset: 0; }
 .m-pencil, .m-eraser, .tw-roller, .tw-bail { display: none; }
@@ -341,6 +369,106 @@ body[data-plat="holograma"] .sheet-bg {
   clip-path: polygon(22px 0, 100% 0, 100% calc(100% - 22px), calc(100% - 22px) 100%, 0 100%, 0 22px);
 }
 body[data-plat="holograma"] .title, body[data-plat="holograma"] .body { text-shadow: 0 0 8px rgba(0,240,255,.35); }
+
+/* --- Caderno: espiral e papel pontilhado --- */
+body[data-plat="caderno"] {
+  --m-bg-color: #203b31; --m-ink: #26372d; --m-accent: #b9dbbd; --m-accent-ink: #1e392c; --m-caret: #2d604a;
+  --m-bar: #1e3b31; --m-bar-ink: #f4eedf; --m-line: #5c7a68; --m-soft: #385748;
+  --m-chip-on: #d5e6d6; --m-chip-on-ink: #17392b;
+  --m-pop: #25483b; --m-pop-ink: #f4eedf; --m-sel: #c5dac9;
+}
+body[data-plat="caderno"] .m-bg {
+  background:
+    linear-gradient(120deg, #cbe0bb22 14%, transparent 14.3% 18%, #cbe0bb15 18.3% 28%, transparent 28.3%),
+    radial-gradient(ellipse at 48% 18%, #567261, transparent 68%),
+    repeating-linear-gradient(112deg, #0a161215 0 1px, transparent 1px 4px), #203b31;
+}
+body[data-plat="caderno"] .sheet { padding-inline-start: clamp(42px, 11vw, 96px); }
+body[data-plat="caderno"] .divider { background: #2d604a; }
+body[data-plat="caderno"] .sheet-bg {
+  border-radius: 5px 14px 14px 5px;
+  border-left: 7px solid #32634c;
+  background: radial-gradient(circle, #7eaa902c 0.8px, transparent 1.2px) 34px 0 / 16px 16px, #faf4e6;
+  box-shadow: 4px 5px 0 #ded3b9, 7px 9px 0 #32634c, 0 22px 54px #10291eaa;
+}
+body[data-plat="caderno"] .sheet-bg::before {
+  content: ""; position: absolute; inset: 18px auto 18px -5px; width: 29px;
+  background:
+    radial-gradient(ellipse, #d6d8c9 0 29%, #697367 34% 43%, transparent 49%) left top / 24px 25px repeat-y,
+    radial-gradient(circle, #52564b 0 22%, transparent 28%) right top / 12px 25px repeat-y;
+}
+body[data-plat="caderno"] .sheet-bg::after {
+  content: ""; position: absolute; top: 0; right: clamp(18px, 6vw, 46px);
+  width: 18px; height: 32px; background: #ae613f;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 75%, 0 100%);
+}
+
+/* --- Lousa: ardósia, giz e moldura de madeira --- */
+body[data-plat="lousa"] {
+  --m-bg-color: #30241d; --m-ink: #f2efde; --m-accent: #f1ce84; --m-accent-ink: #2d2618;
+  --m-bar: #2d241d; --m-bar-ink: #f5eadb; --m-line: #846e58; --m-soft: #4b3b2f;
+  --m-chip-on: #f1ce84; --m-chip-on-ink: #2d2618;
+  --m-pop: #322820; --m-pop-ink: #f5eadb; --m-sel: #4b6149;
+}
+body[data-plat="lousa"] .m-bg {
+  background: radial-gradient(ellipse at 47% 14%, #644335, transparent 70%),
+    repeating-linear-gradient(0deg, #100c081c 0 1px, transparent 1px 6px), #30241d;
+}
+body[data-plat="lousa"] .sheet-bg {
+  border: clamp(7px, 2vw, 14px) solid transparent;
+  border-radius: 9px;
+  background:
+    radial-gradient(ellipse at 20% 28%, #a2c9a32a, transparent 48%) padding-box,
+    linear-gradient(115deg, #344d3f, #23372e) padding-box,
+    repeating-linear-gradient(4deg, #99663f 0 3px, #885534 4px 6px, #ae7649 7px 9px) border-box;
+  box-shadow: inset 0 0 20px #101b16, 0 22px 54px #1a140eaa;
+}
+body[data-plat="lousa"] .sheet-bg::after {
+  content: ""; position: absolute; bottom: -9px; right: 9%; width: 90px; height: 9px;
+  background: linear-gradient(90deg, #e6d7ab 0 30%, transparent 30% 50%, #c8dabb 50% 80%, transparent 80%),
+    linear-gradient(#91623e, #5c3c2a);
+  border-radius: 2px;
+  box-shadow: 0 4px 2px #20161199;
+}
+body[data-plat="lousa"] .divider {
+  height: 3px; border-radius: 60% 30% 50% 30%;
+  background: linear-gradient(90deg, #eee9d4, #eee9d444);
+}
+
+/* --- Leitor digital: tela fosca com moldura de e-reader --- */
+body[data-plat="leitor"] {
+  --m-bg-color: #c5c0b8; --m-ink: #272623; --m-accent: #504c44; --m-caret: #362f26;
+  --m-bar: #f2efe6; --m-bar-ink: #2c2923; --m-line: #b9b2a2; --m-soft: #e4dfd2;
+  --m-chip-on: #504c44; --m-chip-on-ink: #fff;
+  --m-pop: #f4f0e6; --m-pop-ink: #272623; --m-sel: #d6cbb3;
+}
+body[data-plat="leitor"] .m-bg {
+  background: radial-gradient(ellipse at 50% 8%, #e2ddd4, transparent 68%), #c5c0b8;
+}
+body[data-plat="leitor"] .sheet {
+  --sheet-w: 680px;
+  padding-inline: clamp(34px, 10vw, 78px);
+  padding-bottom: 66px;
+}
+body[data-plat="leitor"] .sheet-bg {
+  border: clamp(12px, 4vw, 26px) solid #444348;
+  border-bottom-width: 39px;
+  border-radius: 22px;
+  background: #ece9df;
+  box-shadow: inset 0 0 18px #4b463626, 0 0 0 1px #2e2d30, 0 18px 40px #4c453c55;
+}
+body[data-plat="leitor"] .sheet-bg::before {
+  content: ""; position: absolute; top: 12px; left: 4%; right: 4%; height: 20px;
+  background:
+    radial-gradient(circle, #7a776d 0 1px, transparent 2px) left top / 20px 7px no-repeat,
+    linear-gradient(#aaa79a, #aaa79a) right 4px top 2px / 14px 5px no-repeat,
+    linear-gradient(#aaa79a, #aaa79a) right top 3px / 2px 3px no-repeat,
+    linear-gradient(#c5c2b7, #c5c2b7) left bottom / 100% 1px no-repeat;
+}
+body[data-plat="leitor"] .sheet-bg::after {
+  content: ""; position: absolute; bottom: -21px; left: calc(50% - 16px);
+  width: 32px; height: 2px; border-radius: 2px; background: #9b9894;
+}
 
 /* ==========================================================
    Home: o portal do Meu Ambiente
