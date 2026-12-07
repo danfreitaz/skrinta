@@ -16,12 +16,12 @@
 
   /* ---------------- Meu Ambiente: catálogo ---------------- */
   const PLATS = [
-    { id: 'pergaminho', name: 'Pergaminho' },
-    { id: 'maquina',    name: 'Máquina de escrever' },
-    { id: 'papel',      name: 'Papel' },
-    { id: 'terminal',   name: 'Terminal' },
-    { id: 'computador', name: 'Computador' },
-    { id: 'holograma',  name: 'Holograma' },
+    { id: 'pergaminho', name: 'Pergaminho',         preset: { font: 'garamond', keys: 'pergaminho', amb: 'lareira' } },
+    { id: 'maquina',    name: 'Máquina de escrever', preset: { font: 'courier', keys: 'maquina', amb: 'chuva' } },
+    { id: 'papel',      name: 'Papel',              preset: { font: 'caveat', keys: 'lapis', amb: 'biblioteca' } },
+    { id: 'terminal',   name: 'Terminal',           preset: { font: 'plex', keys: 'retro', amb: 'ventoinha' } },
+    { id: 'computador', name: 'Computador',         preset: { font: 'calibri', keys: 'membrana', amb: 'ventoinha' } },
+    { id: 'holograma',  name: 'Holograma',          preset: { font: 'plex', keys: 'orbita', amb: 'nave' } },
     { id: 'caderno',    name: 'Caderno',        preset: { font: 'kalam', keys: 'caneta', amb: 'janela' } },
     { id: 'lousa',      name: 'Lousa',          preset: { font: 'patrick', keys: 'giz-macio', amb: 'sala-vazia' } },
     { id: 'leitor',     name: 'Leitor digital', preset: { font: 'literata', keys: 'toque', amb: 'ruido-marrom' } },
@@ -544,9 +544,8 @@
     const m = prefs.meu, f = fontOf(m.font);
     if (current === 'meu') { body.dataset.plat = m.plat; loadFont(f); }
     else delete body.dataset.plat;
-    const st = document.documentElement.style;
-    st.setProperty('--m-font', f.css);
-    st.setProperty('--m-size', m.size + 'px');
+    body.style.setProperty('--m-font', f.css);
+    body.style.setProperty('--m-size', m.size + 'px');
     const name = document.querySelector('.m-fontname'), size = document.querySelector('.m-fontsize');
     if (name) { name.textContent = f.name; name.style.fontFamily = f.css; size.textContent = m.size; }
     const wt = document.querySelector('.m-wtitle');
