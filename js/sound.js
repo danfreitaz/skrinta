@@ -40,10 +40,20 @@
     g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
   }
 
+  function position(node, dest, pan) {
+    if (pan === undefined || !ctx.createStereoPanner) {
+      node.connect(dest);
+      return;
+    }
+    const stereo = ctx.createStereoPanner();
+    stereo.pan.value = pan;
+    node.connect(stereo).connect(dest);
+  }
+
   /* Ruído filtrado: arranhados, cliques, atrito */
   function noise(t, o) {
     const src = ctx.createBufferSource();
-    src.buffer = noiseBuf;
+    src.buffer = o.dest ? loop('white') : noiseBuf;
     const f = ctx.createBiquadFilter();
     f.type = o.type || 'bandpass';
     f.frequency.setValueAtTime(o.freq, t);
@@ -51,8 +61,10 @@
     f.Q.value = o.Q || 1;
     const g = ctx.createGain();
     env(g, t, o.gain, o.attack || 0.002, o.dur);
-    src.connect(f).connect(g).connect(o.dest || out);
-    src.start(t, Math.random() * 0.8, o.dur + 0.05);
+    src.connect(f).connect(g);
+    position(g, o.dest || out, o.pan);
+    const maxOffset = o.dest ? src.buffer.duration - o.dur - 0.05 : 0.8;
+    src.start(t, r(0, Math.max(0, maxOffset)), o.dur + 0.05);
   }
 
   /* Tom simples: bipes, pulsos, corpo da tecla */
@@ -69,7 +81,8 @@
       f.type = 'lowpass'; f.frequency.value = o.lowpass;
       node = osc.connect(f);
     }
-    node.connect(g).connect(o.dest || out);
+    node.connect(g);
+    position(g, o.dest || out, o.pan);
     osc.start(t); osc.stop(t + o.dur + 0.05);
   }
 
@@ -240,7 +253,11 @@
   /* ================= Ambiente: cada sala tem seu som de fundo ================= */
   function loop(kind) {
     if (loops[kind]) return loops[kind];
-    const len = ctx.sampleRate * 4, buf = ctx.createBuffer(1, len, ctx.sampleRate), d = buf.getChannelData(0);
+    const rate = 22050;
+    const seconds = { white: 29, pink: 37, brown: 47 }[kind];
+    const len = rate * seconds;
+    const buf = ctx.createBuffer(1, len, rate);
+    const d = buf.getChannelData(0);
     let b0 = 0, b1 = 0, b2 = 0, last = 0;
     for (let i = 0; i < len; i++) {
       const w = Math.random() * 2 - 1;
@@ -248,14 +265,25 @@
       else if (kind === 'pink') { b0 = 0.997 * b0 + w * 0.029; b1 = 0.985 * b1 + w * 0.032; b2 = 0.95 * b2 + w * 0.048; d[i] = (b0 + b1 + b2 + w * 0.05) * 2.2; }
       else d[i] = w;
     }
+    // O fim mistura com o início. O ponto de retorno pula o trecho já ouvido.
+    const overlap = rate / 2;
+    for (let i = 0; i < overlap; i++) {
+      const blend = i / (overlap - 1);
+      const index = len - overlap + i;
+      d[index] = d[index] * (1 - blend) + d[i] * blend;
+    }
     return (loops[kind] = buf);
   }
-  function bed(A, kind, filt, gain) {             // ruído contínuo filtrado
-    const src = ctx.createBufferSource(); src.buffer = loop(kind); src.loop = true;
+  function bed(A, kind, filt, gain, pan) {
+    const src = ctx.createBufferSource();
+    src.buffer = loop(kind);
+    src.loop = true;
+    src.loopStart = 0.5;
     const f = ctx.createBiquadFilter(); f.type = filt.type || 'lowpass'; f.frequency.value = filt.freq; f.Q.value = filt.Q || 0.7;
     const g = ctx.createGain(); g.gain.value = gain;
-    src.connect(f).connect(g).connect(A.bus);
-    src.start(ctx.currentTime, Math.random() * 3);
+    src.connect(f).connect(g);
+    position(g, A.bus, pan);
+    src.start(ctx.currentTime, r(src.loopStart, src.buffer.duration));
     A.nodes.push(src);
     return { f, g };
   }
@@ -274,7 +302,9 @@
     const go = () => {
       const timer = setTimeout(() => {
         A.timers.delete(timer);
-        if (A.alive) { fn(ctx.currentTime + 0.02); go(); }
+        if (!A.alive) return;
+        if (ctx.state === 'running') fn(ctx.currentTime + 0.02);
+        go();
       }, r(min, max));
       A.timers.add(timer);
     };
@@ -282,116 +312,249 @@
   }
 
   const AMBIENTS = {
-    lareira(A) {      // lareira crepitando e vento na janela
-      bed(A, 'brown', { freq: 420 }, 0.22);
-      const wind = bed(A, 'pink', { type: 'bandpass', freq: 700, Q: 0.6 }, 0.05);
-      lfo(A, wind.g.gain, 0.06, 0.04); lfo(A, wind.f.frequency, 0.045, 250);
-      every(A, 60, 420, (t) => noise(t, { type: 'highpass', freq: r(1200, 4200), gain: r(0.03, 0.16), dur: r(0.004, 0.02), attack: 0.0008, dest: A.bus }));
-      every(A, 2500, 7000, (t) => { noise(t, { freq: r(500, 900), Q: 1, gain: 0.22, dur: 0.05, attack: 0.001, dest: A.bus }); });
+    lareira(A) {
+      bed(A, 'brown', { freq: 330 }, 0.17);
+      const brasas = bed(A, 'white', { type: 'bandpass', freq: 2400, Q: 0.7 }, 0.025);
+      lfo(A, brasas.g.gain, 0.031, 0.012);
+      every(A, 650, 4100, (t) => {
+        const pan = r(-0.4, 0.4);
+        const count = pick([1, 1, 2, 4, 7]);
+        for (let i = 0; i < count; i++) {
+          noise(t, { type: 'highpass', freq: r(900, 4700), gain: r(0.045, 0.18),
+            dur: r(0.008, 0.035), attack: 0.0007, pan, dest: A.bus });
+          t += r(0.035, 0.29);
+        }
+      });
+      every(A, 14000, 48000, (t) => {
+        noise(t, { type: 'lowpass', freq: 620, freqEnd: 160, gain: 0.22, dur: 0.8, attack: 0.04, dest: A.bus });
+        noise(t + 0.3, { freq: 1450, gain: 0.13, dur: 1.9, attack: 0.32, dest: A.bus });
+      });
     },
-    nave(A) {         // motor da nave, ar circulando, telemetria
-      const d = ctx.createBiquadFilter(); d.type = 'lowpass'; d.frequency.value = 260; d.connect(A.bus);
-      [[55, 0.09], [82.6, 0.05], [110.4, 0.03]].forEach(([f, g]) => { hum({ ...A, bus: d }, f, g, 'sawtooth'); });
-      lfo(A, d.frequency, 0.05, 90);
-      bed(A, 'white', { type: 'bandpass', freq: 2600, Q: 0.4 }, 0.012);
-      every(A, 2500, 8000, (t) => { const f = r(1200, 2400); const n = 1 + ((Math.random() * 3) | 0);
-        for (let i = 0; i < n; i++) tone(t + i * 0.09, { freq: f * (1 + i * 0.25), gain: 0.025, dur: 0.06, dest: A.bus }); });
-      every(A, 12000, 22000, (t) => tone(t, { freq: 880, freqEnd: 860, gain: 0.03, dur: 2.2, attack: 0.005, dest: A.bus }));
-    },
-    ventoinha(A) {    // ventoinha, zumbido da rede e o HD procurando arquivos
-      bed(A, 'brown', { freq: 240 }, 0.2);
-      bed(A, 'white', { type: 'bandpass', freq: 1300, Q: 2 }, 0.008);
-      hum(A, 60, 0.018); hum(A, 120, 0.008);
-      every(A, 3500, 11000, (t) => { const n = 3 + ((Math.random() * 7) | 0); let at = t;
-        for (let i = 0; i < n; i++) { noise(at, { type: 'highpass', freq: r(1800, 3600), gain: r(0.04, 0.09), dur: 0.006, attack: 0.0005, dest: A.bus }); at += r(0.03, 0.1); } });
-    },
-    cafeteria(A) {    // burburinho da cafeteria, xícaras e a máquina de espresso
-      bed(A, 'pink', { type: 'bandpass', freq: 520, Q: 0.8 }, 0.07);
-      for (let v = 0; v < 3; v++) {               // vozes ao longe: sílabas sem palavras
-        const voice = bed(A, 'pink', { type: 'bandpass', freq: r(320, 900), Q: 4 }, 0);
-        every(A, 120, 320, (t) => { voice.g.gain.setTargetAtTime(Math.random() < 0.35 ? 0 : r(0.02, 0.08), t, 0.05);
-          voice.f.frequency.setTargetAtTime(r(320, 950), t, 0.1); });
-      }
-      every(A, 3000, 9000, (t) => { const f = r(2400, 3600);
-        tone(t, { freq: f, gain: r(0.02, 0.05), dur: 0.3, attack: 0.001, dest: A.bus });
-        tone(t, { freq: f * 2.71, gain: 0.012, dur: 0.15, attack: 0.001, dest: A.bus });
-        if (Math.random() < 0.4) tone(t + r(0.08, 0.2), { freq: f * 1.1, gain: 0.025, dur: 0.25, attack: 0.001, dest: A.bus }); });
-      every(A, 22000, 50000, (t) => noise(t, { type: 'highpass', freq: 3200, gain: 0.05, dur: 2.6, attack: 0.4, dest: A.bus }));
-    },
-    chuva(A) {        // chuva no telhado, gotas na calha e trovão distante
-      bed(A, 'pink', { type: 'highpass', freq: 900 }, 0.12);
-      bed(A, 'brown', { freq: 300 }, 0.1);
-      every(A, 20, 90, (t) => noise(t, { freq: r(2500, 6000), Q: 3, gain: r(0.01, 0.05), dur: 0.01, attack: 0.001, dest: A.bus }));
-      every(A, 400, 1400, (t) => tone(t, { freq: r(900, 1600), freqEnd: r(400, 700), gain: 0.03, dur: 0.06, attack: 0.001, dest: A.bus }));
-      every(A, 25000, 60000, (t) => noise(t, { type: 'lowpass', freq: 160, freqEnd: 60, gain: 0.5, dur: 4, attack: 0.6, dest: A.bus }));
-    },
-    mar(A) {          // ondas indo e vindo, gaivota ao longe
-      const w = bed(A, 'pink', { type: 'lowpass', freq: 700 }, 0.05);
-      lfo(A, w.g.gain, 0.09, 0.05); lfo(A, w.f.frequency, 0.09, 450);
-      const w2 = bed(A, 'white', { type: 'bandpass', freq: 2400, Q: 0.5 }, 0.01);
-      lfo(A, w2.g.gain, 0.09, 0.01);
-      every(A, 14000, 30000, (t) => { [0, 0.22].forEach((d) => tone(t + d, { freq: 1900, freqEnd: 1300, gain: 0.012, dur: 0.2, attack: 0.02, dest: A.bus })); });
-    },
-    floresta(A) {     // vento nas folhas, riacho e passarinhos
-      const leaves = bed(A, 'pink', { type: 'bandpass', freq: 1500, Q: 0.5 }, 0.03);
-      lfo(A, leaves.g.gain, 0.07, 0.025);
-      bed(A, 'white', { type: 'bandpass', freq: 4200, Q: 1.5 }, 0.006);
-      every(A, 1800, 6000, (t) => { const base = r(2600, 4200), n = 2 + ((Math.random() * 4) | 0);
-        for (let i = 0; i < n; i++) tone(t + i * r(0.08, 0.14), { freq: base * r(0.9, 1.2), freqEnd: base * r(1.2, 1.5), gain: 0.02, dur: 0.07, attack: 0.005, dest: A.bus }); });
-      every(A, 9000, 20000, (t) => { tone(t, { freq: 620, gain: 0.02, dur: 0.25, attack: 0.03, dest: A.bus }); tone(t + 0.3, { freq: 520, gain: 0.02, dur: 0.35, attack: 0.03, dest: A.bus }); });
-    },
-    janela(A) {
-      const breeze = bed(A, 'pink', { type: 'bandpass', freq: 980, Q: 0.65 }, 0.09);
-      lfo(A, breeze.g.gain, 0.11, 0.045);
-      lfo(A, breeze.f.frequency, 0.07, 380);
-      const leaves = bed(A, 'white', { type: 'bandpass', freq: 3100, Q: 1.1 }, 0.025);
-      lfo(A, leaves.g.gain, 0.19, 0.018);
-    },
-    'sala-vazia'(A) {
-      bed(A, 'brown', { freq: 330 }, 0.16);
-      hum(A, 120, 0.018);
-      const distant = bed(A, 'pink', { type: 'bandpass', freq: 460, Q: 1.3 }, 0.065);
-      lfo(A, distant.g.gain, 0.044, 0.04);
-      lfo(A, distant.f.frequency, 0.068, 130);
-    },
-    'ruido-marrom'(A) {
-      bed(A, 'brown', { freq: 520 }, 0.36);
-    },
-    'tubo-crt'(A) {
-      hum(A, 60, 0.065, 'triangle');
-      hum(A, 120, 0.016);
-      const statico = bed(A, 'pink', { type: 'bandpass', freq: 1350, Q: 0.8 }, 0.028);
-      lfo(A, statico.g.gain, 0.28, 0.012);
-      every(A, 3500, 8500, (t) => noise(t, {
-        freq: 1900, freqEnd: 1000, gain: 0.045, dur: 0.06, dest: A.bus
+    nave(A) {
+      const drive = hum(A, 54, 0.105, 'triangle');
+      hum(A, 81.2, 0.055);
+      hum(A, 108.7, 0.03);
+      lfo(A, drive.o.frequency, 0.017, 1.9);
+      lfo(A, drive.g.gain, 0.023, 0.024);
+      bed(A, 'pink', { type: 'bandpass', freq: 920, Q: 1.3 }, 0.036, -0.45);
+      every(A, 18000, 53000, (t) => {
+        const count = pick([2, 3, 5]);
+        const base = r(630, 940);
+        for (let i = 0; i < count; i++) {
+          tone(t, { freq: base * pick([1, 1.25, 1.6]), gain: 0.037, dur: r(0.07, 0.2), pan: 0.5, dest: A.bus });
+          t += r(0.13, 0.43);
+        }
+      });
+      every(A, 26000, 69000, (t) => tone(t, {
+        freq: 57, freqEnd: 76, type: 'triangle', gain: 0.1, dur: r(7, 12), attack: 2.8, dest: A.bus
       }));
     },
+    ventoinha(A) {
+      const blades = bed(A, 'pink', { type: 'bandpass', freq: 330, Q: 1.8 }, 0.14);
+      lfo(A, blades.g.gain, 22.7, 0.027);
+      lfo(A, blades.f.frequency, 0.025, 75);
+      const motor = hum(A, 114, 0.045, 'triangle');
+      lfo(A, motor.o.frequency, 0.032, 9);
+      every(A, 11000, 37000, (t) => {
+        const count = r(3, 12);
+        for (let i = 0; i < count; i++) {
+          noise(t, { type: 'highpass', freq: r(1450, 3100), gain: r(0.026, 0.085),
+            dur: 0.018, attack: 0.0007, pan: -0.35, dest: A.bus });
+          t += r(0.028, 0.15);
+        }
+      });
+    },
+    cafeteria(A) {
+      const crowd = bed(A, 'brown', { type: 'bandpass', freq: 380, Q: 0.65 }, 0.18);
+      lfo(A, crowd.g.gain, 0.023, 0.04);
+      for (const pan of [-0.65, 0.25, 0.68]) {
+        const voice = bed(A, 'pink', { type: 'bandpass', freq: r(310, 760), Q: 3 }, 0, pan);
+        every(A, 6200, 14500, (t) => {
+          const phrase = r(1.9, 5.9);
+          const register = r(260, 650);
+          for (let offset = 0; offset < phrase; offset += r(0.12, 0.43)) {
+            voice.g.gain.setTargetAtTime(r(0.01, 0.17), t + offset, 0.08);
+            voice.f.frequency.setTargetAtTime(register * r(0.78, 1.42), t + offset, 0.07);
+          }
+          voice.g.gain.setTargetAtTime(0, t + phrase, 0.15);
+        });
+      }
+      every(A, 5200, 19000, (t) => {
+        const freq = r(1900, 3100), pan = r(-0.55, 0.55);
+        tone(t, { freq, gain: 0.055, dur: 0.46, pan, dest: A.bus });
+        tone(t + r(0.09, 0.23), { freq: freq * 1.63, gain: 0.026, dur: 0.25, pan, dest: A.bus });
+      });
+      every(A, 22000, 71000, (t) => noise(t, {
+        type: 'highpass', freq: 2900, freqEnd: 1550, gain: 0.085, dur: r(2.6, 6), attack: 0.38, pan: 0.6, dest: A.bus
+      }));
+    },
+    chuva(A) {
+      const telhado = bed(A, 'pink', { type: 'highpass', freq: 1100 }, 0.19, -0.2);
+      const vidro = bed(A, 'white', { type: 'bandpass', freq: 3900, Q: 0.9 }, 0.09, 0.32);
+      lfo(A, telhado.g.gain, 0.015, 0.055);
+      lfo(A, vidro.g.gain, 0.023, 0.03);
+      every(A, 500, 2700, (t) => {
+        const pan = r(-0.7, 0.7);
+        const count = pick([1, 1, 2, 3]);
+        for (let i = 0; i < count; i++) {
+          const freq = r(720, 1640);
+          tone(t, { freq, freqEnd: freq * 0.54, gain: r(0.018, 0.052), dur: r(0.06, 0.15), pan, dest: A.bus });
+          t += r(0.08, 0.31);
+        }
+      });
+      every(A, 24000, 77000, (t) => noise(t, {
+        type: 'lowpass', freq: 210, freqEnd: 63, gain: r(0.17, 0.36), dur: r(6, 13), attack: 2, dest: A.bus
+      }));
+    },
+    mar(A) {
+      bed(A, 'brown', { freq: 270 }, 0.09);
+      const onda = (t) => {
+        const dur = r(6.5, 13);
+        const attack = dur * r(0.28, 0.47);
+        const pan = r(-0.45, 0.45);
+        noise(t, { type: 'lowpass', freq: 850, freqEnd: 270, gain: r(0.23, 0.36), dur, attack, pan, dest: A.bus });
+        noise(t + attack * 0.72, { type: 'bandpass', freq: 2250, freqEnd: 870, Q: 0.6,
+          gain: r(0.13, 0.23), dur: dur * 0.72, attack: 0.6, pan, dest: A.bus });
+      };
+      onda(ctx.currentTime + 0.02);
+      every(A, 5500, 14600, onda);
+      every(A, 29000, 76000, (t) => {
+        const freq = r(1060, 1510);
+        tone(t, { freq, freqEnd: freq * 0.72, gain: 0.036, dur: 0.46, attack: 0.09, pan: -0.64, dest: A.bus });
+        tone(t + 0.56, { freq: freq * 0.86, freqEnd: freq * 0.59, gain: 0.022, dur: 0.42, attack: 0.07, pan: -0.5, dest: A.bus });
+      });
+    },
+    floresta(A) {
+      const riacho = bed(A, 'white', { type: 'bandpass', freq: 1860, Q: 0.62 }, 0.115, -0.5);
+      lfo(A, riacho.f.frequency, 0.071, 370);
+      const insetos = bed(A, 'white', { type: 'bandpass', freq: 6400, Q: 9 }, 0.037, 0.65);
+      lfo(A, insetos.g.gain, 2.9, 0.023);
+      every(A, 3400, 18500, (t) => {
+        const base = r(1750, 3400), pan = r(-0.8, 0.8);
+        const call = pick([[1, 1.24], [1.14, 1, 0.87], [1, 1, 1.17, 1.42]]);
+        for (const step of call) {
+          const freq = base * step;
+          tone(t, { freq, freqEnd: freq * r(0.83, 1.27), gain: r(0.025, 0.056),
+            dur: r(0.09, 0.22), attack: 0.013, pan, dest: A.bus });
+          t += r(0.16, 0.4);
+        }
+      });
+      every(A, 17000, 46000, (t) => noise(t, {
+        freq: 3300, freqEnd: 1600, gain: 0.13, dur: r(2.3, 5.8), attack: 0.9, pan: 0.5, dest: A.bus
+      }));
+    },
+    janela(A) {
+      const breeze = bed(A, 'pink', { type: 'bandpass', freq: 470, Q: 1.15 }, 0.064);
+      lfo(A, breeze.g.gain, 0.026, 0.035);
+      const rajada = (t) => {
+        const pan = r(-0.44, 0.44);
+        const dur = r(6.2, 12.8);
+        noise(t, { freq: 880, freqEnd: r(290, 510), Q: 1.4, gain: r(0.14, 0.22),
+          dur, attack: r(1.8, 3.7), pan, dest: A.bus });
+        noise(t + 1.2, { freq: 2850, freqEnd: 1700, gain: 0.083, dur: dur * 0.65, attack: 1.4, pan, dest: A.bus });
+      };
+      rajada(ctx.currentTime + 0.03);
+      every(A, 12500, 37000, rajada);
+      every(A, 19000, 58000, (t) => noise(t, {
+        freq: 1100, freqEnd: 410, Q: 3.3, gain: 0.10, dur: 0.77, attack: 0.11, pan: -0.42, dest: A.bus
+      }));
+    },
+    'sala-vazia'(A) {
+      bed(A, 'brown', { freq: 190 }, 0.11);
+      hum(A, 120, 0.035, 'triangle');
+      const corredor = bed(A, 'pink', { type: 'bandpass', freq: 360, Q: 1.65 }, 0.055, -0.48);
+      lfo(A, corredor.g.gain, 0.017, 0.037);
+      every(A, 9500, 38000, (t) => {
+        const count = pick([2, 3, 5, 6]);
+        for (let i = 0; i < count; i++) {
+          noise(t, { type: 'lowpass', freq: 490, gain: 0.13 - 0.012 * i, dur: 0.28, attack: 0.012, pan: -0.6, dest: A.bus });
+          noise(t + 0.17, { freq: 570, gain: 0.037, dur: 0.42, pan: -0.22, dest: A.bus });
+          t += r(0.32, 0.65);
+        }
+      });
+      every(A, 27000, 70000, (t) => tone(t, {
+        freq: 620, freqEnd: 510, type: 'triangle', gain: 0.026, dur: r(1.8, 3.6), attack: 0.25, pan: 0.5, dest: A.bus
+      }));
+    },
+    'ruido-marrom'(A) {
+      bed(A, 'brown', { freq: 280 }, 0.38);
+      bed(A, 'brown', { freq: 470 }, 0.16, -0.29);
+      bed(A, 'brown', { freq: 470 }, 0.16, 0.29);
+    },
+    'tubo-crt'(A) {
+      hum(A, 60, 0.095, 'triangle');
+      hum(A, 120, 0.027);
+      const flyback = hum(A, 7260, 0.0032);
+      lfo(A, flyback.o.frequency, 0.27, 110);
+      bed(A, 'white', { type: 'bandpass', freq: 3650, Q: 1.6 }, 0.046);
+      every(A, 9800, 36000, (t) => {
+        const count = pick([1, 2, 5]);
+        for (let i = 0; i < count; i++) {
+          noise(t, { type: 'highpass', freq: r(1650, 3800), gain: r(0.045, 0.1),
+            dur: r(0.023, 0.16), attack: 0.006, dest: A.bus });
+          t += r(0.06, 0.28);
+        }
+      });
+    },
     cemiterio(A) {
-      const vento = bed(A, 'pink', { type: 'bandpass', freq: 530, Q: 0.95 }, 0.13);
-      lfo(A, vento.g.gain, 0.11, 0.08);
-      lfo(A, vento.f.frequency, 0.08, 300);
-      bed(A, 'brown', { freq: 180 }, 0.19);
-      every(A, 6500, 14000, (t) => {
-        tone(t, { freq: 176, freqEnd: 139, gain: 0.04, dur: 2.8, attack: 0.9, dest: A.bus });
-        noise(t + 0.15, { freq: 770, freqEnd: 490, Q: 2.2, gain: 0.1, dur: 2.3, attack: 0.55, dest: A.bus });
+      bed(A, 'brown', { freq: 150 }, 0.17);
+      const vento = bed(A, 'pink', { type: 'bandpass', freq: 290, Q: 2.5 }, 0.13);
+      lfo(A, vento.f.frequency, 0.035, 95);
+      lfo(A, vento.g.gain, 0.028, 0.065);
+      every(A, 9300, 33000, (t) => {
+        const root = pick([98, 110, 123.47]), pan = r(-0.7, 0.7);
+        const dur = r(5, 11);
+        for (const [ratio, gain] of [[1, 0.049], [1.49, 0.023], [2.06, 0.012]]) {
+          tone(t, { freq: root * ratio, freqEnd: root * ratio * 0.78, gain, dur, attack: 1.8, pan, dest: A.bus });
+        }
+        noise(t + 0.45, { freq: 920, freqEnd: 460, Q: 2.4, gain: 0.11, dur: dur * 0.8, attack: 1.3, pan, dest: A.bus });
+      });
+      every(A, 30000, 76000, (t) => {
+        const bell = pick([139, 156, 178]);
+        for (const ratio of [1, 2.39, 3.75]) {
+          tone(t, { freq: bell * ratio, gain: 0.047 / ratio, dur: 8 / Math.sqrt(ratio), attack: 0.018, pan: 0.56, dest: A.bus });
+        }
       });
     },
     caixinha(A) {
-      const melody = [523.25, 659.25, 783.99, 880, 783.99, 659.25, 587.33, 523.25];
-      let note = 0;
-      every(A, 410, 480, (t) => {
-        const index = note++ % (melody.length + 3);
-        const freq = melody[index];
-        if (!freq) return;
-        tone(t, { freq, gain: 0.036, dur: 0.68, dest: A.bus });
-        tone(t, { freq: freq * 2.01, gain: 0.009, dur: 0.32, dest: A.bus });
-      });
+      const phrases = [
+        [[72, 0], [76, 1], [79, 1.8], [84, 3.2], [83, 4.8], [79, 5.6]],
+        [[74, 0], [77, 0.75], [81, 2], [86, 3], [84, 4.6], [81, 5.5]],
+        [[76, 0], [79, 1.3], [84, 2.2], [88, 3.5], [86, 5], [84, 6.1]],
+        [[79, 0], [83, 1.15], [86, 2.65], [84, 4], [79, 5.15], [76, 6.2]],
+        [[81, 0], [84, 0.85], [88, 2.45], [86, 3.8], [84, 4.9], [81, 6]]
+      ];
+      let index = Math.floor(r(0, phrases.length));
+      const playPhrase = (t) => {
+        const phrase = phrases[index];
+        index = (index + pick([1, 1, 2])) % phrases.length;
+        const tempo = r(0.92, 1.15);
+        const notes = [[phrase[0][0] - 24, 0.04], ...phrase, [phrase[0][0] - 17, 3.65]];
+        for (const [note, offset] of notes) {
+          const at = t + offset * tempo;
+          const freq = 440 * 2 ** ((note - 69) / 12);
+          const gain = r(0.043, 0.064), pan = r(-0.23, 0.23);
+          tone(at, { freq, gain, dur: r(0.95, 1.65), pan, dest: A.bus });
+          tone(at, { freq: freq * 2.009, gain: gain * 0.25, dur: 0.56, pan, dest: A.bus });
+        }
+      };
+      playPhrase(ctx.currentTime + 0.6);
+      every(A, 9600, 16600, playPhrase);
     },
-    biblioteca(A) {   // silêncio de sala grande, relógio de parede e páginas virando
-      bed(A, 'brown', { freq: 180 }, 0.06);
-      every(A, 1000, 1000, (t) => noise(t, { freq: 3200, Q: 6, gain: 0.03, dur: 0.012, attack: 0.001, dest: A.bus }));
-      every(A, 9000, 22000, (t) => noise(t, { freq: 1600, freqEnd: 3600, Q: 0.8, gain: 0.05, dur: 0.35, attack: 0.08, dest: A.bus }));
-      every(A, 20000, 45000, (t) => noise(t, { type: 'lowpass', freq: 500, gain: 0.08, dur: 0.12, attack: 0.01, dest: A.bus }));
+    biblioteca(A) {
+      bed(A, 'brown', { freq: 160 }, 0.09);
+      every(A, 1650, 2250, (t) => {
+        noise(t, { freq: r(1350, 1880), Q: 4, gain: 0.045, dur: 0.027, pan: -0.5, dest: A.bus });
+        noise(t + r(0.8, 1), { freq: 1160, Q: 3.7, gain: 0.032, dur: 0.03, pan: -0.5, dest: A.bus });
+      });
+      every(A, 6300, 23800, (t) => {
+        const pan = r(-0.22, 0.56);
+        noise(t, { freq: 960, freqEnd: 1950, Q: 0.7, gain: 0.13, dur: r(0.38, 0.58), attack: 0.12, pan, dest: A.bus });
+        noise(t + r(0.28, 0.46), { freq: 2700, freqEnd: 1100, gain: 0.1, dur: 0.45, attack: 0.06, pan, dest: A.bus });
+      });
+      every(A, 26000, 68000, (t) => noise(t, {
+        type: 'lowpass', freq: 390, freqEnd: 165, gain: 0.18, dur: 0.38, attack: 0.019, pan: 0.62, dest: A.bus
+      }));
     }
   };
 
